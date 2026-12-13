@@ -64,10 +64,19 @@ I ritagli e le misure sono definiti in cima a `scripts/images.mjs`. Il file `PRI
 
 ## Pubblicare su GitHub Pages
 
-1. Crea il repository su GitHub e carica il progetto sul branch `main`.
-2. Su GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. Ogni push su `main` (comprese le modifiche salvate da Pages CMS) avvia **Pubblica il sito** (`.github/workflows/deploy.yml`): esegue `node build.mjs` e pubblica `dist/`. Ci vogliono 1-3 minuti; l'avanzamento si vede nella scheda **Actions**.
-4. Il sito sarà su `https://<utente>.github.io/<nome-repository>/`. Per un dominio proprio: **Settings → Pages → Custom domain**, poi i record DNS indicati da GitHub.
+**Come funziona oggi.** GitHub Pages è impostato su *Deploy from a branch: `main` / (root)*. Ogni push su `main` (comprese le modifiche salvate da Pages CMS) avvia **Pubblica il sito** (`.github/workflows/deploy.yml`): esegue `node build.mjs` e copia le pagine generate nella cartella principale di `main` (`index.html`, `assets/`, `en/`, `chi-sono/`, …), poi Pages le pubblica. Ci vogliono 2-4 minuti; l'avanzamento si vede nella scheda **Actions**. Il file `.nojekyll` evita che GitHub mostri il README al posto del sito.
+
+Quei file nella cartella principale sono **generati**: non vanno modificati a mano, vengono riscritti a ogni pubblicazione. Si modificano `content/`, `src/` e `build.mjs`.
+
+Per rigenerarli a mano (per esempio prima di un push):
+
+```bash
+SITE_URL=https://akeronmusclelab.github.io/akml-site node build.mjs && cp -r dist/. .
+```
+
+**Soluzione più pulita (richiede il proprietario dell'account).** Chi ha i diritti di amministrazione può impostare **Settings → Pages → Source: GitHub Actions**. A quel punto si può pubblicare direttamente `dist/` con `actions/upload-pages-artifact` e `actions/deploy-pages` e togliere i file generati da `main`.
+
+**Dominio proprio:** Settings → Pages → Custom domain, poi i record DNS indicati da GitHub; aggiornare i link in cima a questo README e il `SITE_URL` nel workflow.
 
 ## Aggiungere il PT come collaboratore
 
