@@ -186,6 +186,17 @@ function ticker(lang) {
 </div>`;
 }
 
+// Titolo con più frasi: una frase per riga, dalla seconda in arancione.
+const lines = (t) => String(t ?? '').split(/(?<=[.!?])\s+/).filter(Boolean).map((x, i) => `<span class="h1-line${i ? ' h1-accent' : ''}">${esc(x)}</span>`).join(' ');
+
+// Evidenzia il nome del PT nel titolo e lo tiene su una riga sola.
+const nameLine = (t) => {
+  const str = String(t ?? ''), i = str.indexOf(C.nome);
+  if (!has(C.nome) || i < 0) return esc(str);
+  const end = i + C.nome.length + (/[.!?]/.test(str[i + C.nome.length] || '') ? 1 : 0);
+  return `${esc(str.slice(0, i))}<span class="name-hl">${esc(str.slice(i, end))}</span>${esc(str.slice(end))}`;
+};
+
 // ---------- pagine ----------
 function home(lang) {
   const u = UI[lang], h = T[lang].home, from = PAGES.home[lang], s = T[lang].servizi;
@@ -196,7 +207,7 @@ function home(lang) {
  <div class="wrap hero-grid">
   <div class="hero-text" data-enter>
    <p class="kicker">${esc(C.nome)} · ${esc(u.idRoleValue)}</p>
-   <h1 id="h1">${String(h.hero_titolo ?? '').split(/(?<=[.!?])\s+/).filter(Boolean).map((x, i) => `<span class="h1-line${i ? ' h1-accent' : ''}">${esc(x)}</span>`).join(' ')}</h1>
+   <h1 id="h1">${lines(h.hero_titolo)}</h1>
    <p class="lead">${esc(h.hero_testo)}</p>
    <div class="actions">${btn(rel(from, PAGES.consulenza[lang]), u.bookCall)}${contactAction(lang, from)}</div>
   </div>
@@ -211,7 +222,7 @@ ${ticker(lang)}
  <div class="wrap split">
   <div class="split-media" data-reveal>${photo(from, 'hero', { sizes: '(min-width: 1024px) 40vw, 100vw', alt: lang === 'it' ? `${C.nome} in canotta ocra davanti allo sfondo in acciaio con il logo ${C.marchio}` : `${C.nome} in a mustard tank top in front of the steel backdrop with the ${C.marchio} logo` })}</div>
   <div class="split-text">
-   <h2 id="chi-h" data-reveal>${esc(h.chi_titolo)}</h2>
+   <h2 id="chi-h" data-reveal>${nameLine(h.chi_titolo)}</h2>
    <div data-reveal>${paras(h.chi_testo)}</div>
    <article class="scheda scheda-id" data-reveal>
     <span class="clip" aria-hidden="true"></span>
@@ -274,7 +285,7 @@ function chiSono(lang) {
  <div class="wrap hero-grid">
   <div class="hero-text" data-enter>
    <p class="kicker">${esc(u.idRoleValue)}</p>
-   <h1 id="h1">${esc(c.titolo)}</h1>
+   <h1 id="h1">${lines(c.titolo)}</h1>
    <p class="lead">${esc(c.sottotitolo)}</p>
   </div>
   <div class="hero-media develop" data-develop>
@@ -294,7 +305,7 @@ function servizi(lang) {
 <section class="page-hero page-hero-wide" aria-labelledby="h1">
  <div class="wrap">
   <div class="hero-text" data-enter>
-   <h1 id="h1">${esc(s.titolo)}</h1>
+   <h1 id="h1">${lines(s.titolo)}</h1>
    <p class="lead">${esc(s.intro)}</p>
   </div>
   <div class="banner" data-enter-media>${photo(from, 'copertina', { eager: true, sizes: '(min-width: 1280px) 1200px, 100vw', alt: `${C.marchio}, coaching online & personal trainer`, ratio: '16 / 7' })}</div>
@@ -348,7 +359,7 @@ function consulenza(lang) {
 <section class="page-hero page-hero-text" aria-labelledby="h1">
  <div class="wrap">
   <div class="hero-text" data-enter>
-   <h1 id="h1">${esc(c.titolo)}</h1>
+   <h1 id="h1">${lines(c.titolo)}</h1>
    <p class="lead">${esc(c.intro)}</p>
   </div>
   <ol class="steps serie" data-reveal>${(c.passi || []).filter((p) => has(p.titolo)).map((p, i) => `<li style="--i:${i}"><div class="serie-hd">${plate(`<b class="plate-txt">${i + 1}</b>`)}<span class="serie-k">${esc(u.set)} ${i + 1}</span></div><h2>${esc(p.titolo)}</h2><p>${esc(p.testo)}</p></li>`).join('')}</ol>
@@ -400,7 +411,7 @@ function contatti(lang) {
 <section class="page-hero contact" aria-labelledby="h1">
  <div class="wrap hero-grid">
   <div class="hero-text" data-enter>
-   <h1 id="h1">${esc(c.titolo)}</h1>
+   <h1 id="h1">${lines(c.titolo)}</h1>
    <p class="lead">${esc(c.intro)}</p>
    <div class="scheda scheda-ch"><span class="clip" aria-hidden="true"></span>
     <ul class="ch-list">${channels(lang).map((x) => chRow(x, lang)).join('')}</ul>

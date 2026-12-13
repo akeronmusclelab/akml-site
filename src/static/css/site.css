@@ -630,7 +630,7 @@ html:not(.js) .float { opacity: 1; transform: none; pointer-events: auto; }
 .scheda-hd { display: flex; align-items: center; gap: 18px; }
 .scheda-hd h2 { margin: 0; font-size: clamp(30px, 3vw, 42px); }
 .plate { position: relative; display: grid; place-items: center; width: 64px; height: 64px; flex: none; color: var(--brace); }
-.plate-hex { position: absolute; inset: 0; transition: transform 420ms var(--ease-out); }
+.plate-hex { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform 420ms var(--ease-out); }
 .plate .ico { width: 24px; height: 24px; }
 .scheda > p { margin: 0; color: var(--cenere); max-width: 52ch; }
 .scheda-for strong { color: var(--osso); font-weight: 500; }
@@ -821,3 +821,12 @@ h2 { font-size: clamp(42px, 6vw, 92px); line-height: 0.92; margin-bottom: 0.4em;
   .hero-mark { grid-column: 9 / -1; }
 }
 @media (min-width: 1024px) { .page-hero .prose-grid > .hero-text { grid-column: 1 / -1; } .page-hero .prose-grid > .prose { grid-column: 1 / span 8; } }
+/* Titoli delle serie su una riga sola: la grandezza segue la larghezza disponibile */
+.serie h3, .steps.serie h2 { font-size: min(26px, 6.8vw); }
+@media (min-width: 768px) and (max-width: 1023px) { .serie { grid-template-columns: 1fr; } .serie > li { display: grid; grid-template-columns: 200px 1fr; column-gap: 24px; } .serie > li > .serie-hd { grid-row: span 2; margin: 0; } .serie h3, .steps.serie h2 { font-size: 30px; } }
+@media (min-width: 1024px) { .serie h3, .steps.serie h2 { font-size: clamp(22px, 2.2vw, 32px); } }
+/* "Mi chiamo Alessandro Porcari.": il nome su una riga sua, in evidenza */
+.name-hl { display: block; white-space: nowrap; color: var(--brace); font-size: 1.12em; }
+.chi .split-text { container-type: inline-size; }
+/* il nome misura circa 8.8 volte la grandezza del titolo: con 11cqi riempie la colonna senza uscire */
+.chi .split-text h2 { font-size: min(11cqi, 80px); }
