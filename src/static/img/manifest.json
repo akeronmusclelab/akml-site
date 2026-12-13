@@ -1,0 +1,95 @@
+{
+ "hero": {
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "ratio": 0.8,
+  "width": 1200,
+  "height": 1500,
+  "color": "rgb(8 8 8)",
+  "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAACQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JaAC7MoR4HtABwt7y2A9wmMzJdyAA/uyvZO0MHmOpj88NLimScuC8nTEFCB59oBxHmFaowrHXut4YY3AmzlGmG0puy5bqGCL+40hTzbDsnywZkRuLuXZP2Mk3cvw+qxpxDCJttCk8Vh/+D05bv2Vh/gnRwEYxUBDwAA=="
+ },
+ "volto": {
+  "widths": [
+   400,
+   620
+  ],
+  "ratio": 1,
+  "width": 620,
+  "height": 620,
+  "color": "rgb(8 8 8)",
+  "lqip": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADQAQCdASoQABAAA4BaJQBOgCIj3BMo2AD+9XDzT0BqwadXRMqC42+cYxS+6vfZB0RYu0AS01XUk9cvBleOeiQRbLAtrQAA"
+ },
+ "mani": {
+  "widths": [
+   480,
+   720
+  ],
+  "ratio": 1.3846,
+  "width": 720,
+  "height": 520,
+  "color": "rgb(8 8 8)",
+  "lqip": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADQAQCdASoQAAwAA4BaJbACdADDjfbtQAD+3h3GZsmR2NpPzrkK6CDf7bZnP8pYtcsM8dcCJ0pC/ZOrwKxio29VbVp9Wxomdrj4GeudLmak0VWHyNw+l3KDY/0c9QhgxOXUU+1kB+f874K4EnW9CHcAAAA="
+ },
+ "chisono": {
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "ratio": 0.8,
+  "width": 1200,
+  "height": 1500,
+  "color": "rgb(8 8 8)",
+  "lqip": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAAAQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JbACdAYxY7Ye5aE+ImjUWwAD+oxyProsQwz+5T+1D8V4XBKOIfM515p+/7nciFYjSqvKhAMgcDdt3BZmIJjy+dPA9Fhfz7PqNM4KzG029o/A6NBHJxHUOL+Y+AA6jzrW3+Wv36NUg3ZvOquj4zODX0pJrmBxOx0AAAA=="
+ },
+ "figura": {
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "ratio": 0.8789,
+  "width": 1800,
+  "height": 2048,
+  "color": "rgb(8 8 8)",
+  "lqip": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAAAQBACdASoQABIAPu1iqU2ppaOiMAgBMB2JZgCxC8ADAS9PUzZXZe0iAAD+6/Tlo1Tm+APXTMZmmvWSSwpnXvkK2sf1+56h+X3IAgVMW6ywU+ln+U6YEVXScHBA5JLpl5PUXLIMn6gszYuI/P69sMyAniAAAA=="
+ },
+ "copertina": {
+  "widths": [
+   640,
+   1024,
+   1376
+  ],
+  "ratio": 1.7917,
+  "width": 1376,
+  "height": 768,
+  "color": "rgb(8 8 8)",
+  "lqip": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAACQAQCdASoQAAkAA4BaJYwCdACeUEAA/u9mCDsBO7utJydH/f6blQVLEBPg7nbuGZAAAA=="
+ },
+ "contatti": {
+  "widths": [
+   480,
+   800,
+   1200
+  ],
+  "ratio": 0.8002,
+  "width": 1530,
+  "height": 1912,
+  "color": "rgb(8 8 8)",
+  "lqip": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAAAQBACdASoQABQAPu1iqU2ppaOiMAgBMB2JZACsMoAC8DbP4mtxv+K/QAD+8Wys7c1NCzIH9LuLjySqc9WDSsIcSyLv16INQq0ZPc+6y7EsOM1Nfq6iPstHxnOkqRSre/WgMOr59xRukVhD9Mr8w8JIer8klCRUvY2gBiy1AuA0oAAA"
+ },
+ "texture": {
+  "widths": [
+   800,
+   1024
+  ],
+  "ratio": 1,
+  "width": 1024,
+  "height": 1024,
+  "color": "rgb(24 24 24)",
+  "lqip": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAACwAQCdASoQABAAA4BaJaQAAudfTfgAAP73qe8OCn0i92nmp0bomJQAAAA="
+ }
+}

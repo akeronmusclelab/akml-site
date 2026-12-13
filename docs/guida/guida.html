@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Guida: come modificare il sito di Akeron Muscle Lab</title>
+<style>
+@font-face { font-family: "Red Hat Display"; src: url("../../src/static/fonts/red-hat-display.woff2") format("woff2"); font-weight: 300 900; }
+@font-face { font-family: "Red Hat Text"; src: url("../../src/static/fonts/red-hat-text.woff2") format("woff2"); font-weight: 300 700; }
+@page { size: A4; margin: 18mm 18mm 20mm; }
+@page :first { margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; } body { font: 400 11.5pt/1.55 "Red Hat Text", sans-serif; color: #17130F; }
+h1, h2, h3 { font-family: "Red Hat Display", sans-serif; font-weight: 600; line-height: 1.15; margin: 0; }
+h1 { font-size: 30pt; letter-spacing: -0.02em; }
+h2 { font-size: 18pt; margin: 0 0 10pt; padding-top: 4pt; break-after: avoid; }
+h3 { font-size: 12.5pt; margin: 16pt 0 6pt; break-after: avoid; }
+p { margin: 0 0 8pt; }
+ol, ul { margin: 0 0 10pt; padding-left: 18pt; }
+li { margin-bottom: 5pt; }
+b { font-weight: 600; }
+.cover { width: 210mm; height: 296mm; display: flex; flex-direction: column; justify-content: space-between; background: #0D0F11; color: #EEE7DC; padding: 28mm 22mm; break-after: page; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+th, .box { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.shot-todo { height: 48mm !important; }
+.cover img.logo { width: 46mm; }
+.cover p { color: #A59C91; font-size: 13pt; max-width: 120mm; }
+.cover .who { font-size: 11pt; }
+section { break-before: page; }
+.box { border-left: 3pt solid #A63A0E; background: #F3EEE5; padding: 9pt 12pt; margin: 10pt 0 12pt; break-inside: avoid; }
+.box p:last-child { margin: 0; }
+figure { margin: 8pt 0 14pt; break-inside: avoid; }
+figure img { width: 100%; border: 0.75pt solid #C9BEAC; border-radius: 4pt; display: block; }
+figure.narrow img { width: 62mm; }
+figcaption { font-size: 9.5pt; color: #4A4239; margin-top: 4pt; }
+.shot-todo { border: 1.2pt dashed #A63A0E; border-radius: 4pt; height: 62mm; display: grid; place-content: center; text-align: center; color: #A63A0E; padding: 10pt; margin: 8pt 0 14pt; break-inside: avoid; font-size: 10.5pt; }
+.shot-todo b { display: block; font-size: 11.5pt; margin-bottom: 3pt; }
+table { width: 100%; border-collapse: collapse; margin: 6pt 0 14pt; font-size: 10.5pt; break-inside: avoid; }
+th, td { text-align: left; vertical-align: top; padding: 6pt 8pt; border-bottom: 0.75pt solid #C9BEAC; }
+th { font-weight: 600; background: #E7DECF; }
+.toc li { margin-bottom: 3pt; }
+.side { display: grid; grid-template-columns: 62mm 1fr; gap: 10mm; align-items: start; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+ <img class="logo" src="../../src/static/img/logo-400.webp" alt="">
+ <div>
+  <h1>Come modificare il sito<br>di Akeron Muscle Lab</h1>
+  <p style="margin-top:12pt">Una guida passo passo per cambiare da solo contatti, presentazione e servizi, in italiano e in inglese. Non serve sapere niente di programmazione.</p>
+ </div>
+ <p class="who">Per Alessandro Porcari · Versione 1</p>
+</div>
+
+<h2>In breve</h2>
+<div class="box"><p><b>L'indirizzo del sito</b>, da condividere con clienti e sui social:<br><b>akeronmusclelab.github.io/akml-site</b> (italiano)<br><b>akeronmusclelab.github.io/akml-site/en</b> (inglese)</p></div>
+<p>Il sito si modifica da una pagina web chiamata <b>Pages CMS</b>: dentro trovi dei moduli già pronti, con un campo per ogni informazione (il tuo numero WhatsApp, la tua storia, i servizi…). Scrivi, premi <b>Salva</b>, e dopo pochi minuti il sito si aggiorna da solo.</p>
+<p>Per entrare in Pages CMS serve un account <b>GitHub</b>, il servizio che conserva i file del sito. Lo crei una volta sola.</p>
+<ol class="toc">
+ <li>Crea l'account GitHub e accetta l'invito</li>
+ <li>Entra in Pages CMS</li>
+ <li>Modifica contatti e social</li>
+ <li>Modifica la presentazione (Home e Chi sono)</li>
+ <li>Modifica i servizi</li>
+ <li>Testi in inglese</li>
+ <li>Quanto tempo serve perché le modifiche siano online</li>
+ <li>Se qualcosa non va</li>
+</ol>
+<figure>
+ <img src="img/sito-home.png" alt="">
+ <figcaption>La pagina iniziale del sito, come appare oggi su computer.</figcaption>
+</figure>
+
+<section>
+<h2>1. Crea l'account GitHub e accetta l'invito</h2>
+<p>GitHub è il posto dove sono salvati i file del sito. Ti serve solo per entrare in Pages CMS: non dovrai mai usarlo direttamente.</p>
+<h3>Crea l'account</h3>
+<ol>
+ <li>Apri <b>github.com/signup</b> dal computer.</li>
+ <li>Scrivi la tua email, scegli una password e un nome utente (per esempio <i>alessandroporcari</i>).</li>
+ <li>GitHub ti manda un codice via email: copialo nella pagina per confermare.</li>
+ <li>Se ti chiede quale piano vuoi, scegli quello gratuito (<b>Free</b>).</li>
+</ol>
+<div class="shot-todo"><div><b>Screenshot da inserire</b>Pagina di registrazione di GitHub (github.com/signup).<br>Non è stato possibile catturarla in automatico.</div></div>
+<h3>Accetta l'invito</h3>
+<p>Comunica il tuo nome utente GitHub a chi gestisce il sito. Ti arriverà un'email da GitHub con oggetto simile a <i>"invited you to collaborate"</i>.</p>
+<ol>
+ <li>Apri l'email e premi <b>View invitation</b>.</li>
+ <li>Nella pagina che si apre premi <b>Accept invitation</b>.</li>
+</ol>
+<div class="shot-todo"><div><b>Screenshot da inserire</b>Email di invito di GitHub e pulsante "Accept invitation".<br>Richiede un account con un invito attivo.</div></div>
+<div class="box"><p>L'invito scade dopo 7 giorni. Se è scaduto, chiedine uno nuovo.</p></div>
+</section>
+
+<section>
+<h2>2. Entra in Pages CMS</h2>
+<ol>
+ <li>Apri <b>app.pagescms.org</b>.</li>
+ <li>Premi <b>Sign in with GitHub</b> e accedi con l'account appena creato.</li>
+ <li>La prima volta GitHub ti chiede di autorizzare Pages CMS: premi <b>Authorize</b>.</li>
+ <li>Nell'elenco scegli il sito (il progetto <b>akml-site</b>).</li>
+</ol>
+<figure>
+ <img src="img/pagescms-login.png" alt="">
+ <figcaption>La pagina di accesso di Pages CMS. Usa il pulsante "Sign in with GitHub".</figcaption>
+</figure>
+<p>A sinistra vedrai tre voci:</p>
+<table>
+ <tr><th>Voce</th><th>Cosa contiene</th></tr>
+ <tr><td><b>Contatti e social</b></td><td>Nome, email, WhatsApp, telefono, Instagram, Facebook, YouTube, partita IVA. Valgono per tutte e due le lingue.</td></tr>
+ <tr><td><b>Testi in italiano</b></td><td>Tutti i testi delle pagine in italiano: Home, Chi sono, Servizi, Consulenza, Contatti.</td></tr>
+ <tr><td><b>Testi in inglese</b></td><td>Gli stessi campi, per la versione inglese del sito.</td></tr>
+</table>
+<div class="shot-todo"><div><b>Screenshot da inserire</b>Pages CMS dopo l'accesso, con il menu "Contatti e social", "Testi in italiano", "Testi in inglese".<br>Richiede l'accesso con l'account del sito.</div></div>
+</section>
+
+<section>
+<h2>3. Modifica contatti e social</h2>
+<ol>
+ <li>Clicca <b>Contatti e social</b>.</li>
+ <li>Compila o cambia i campi. Sotto ogni campo c'è un esempio di come scriverlo.</li>
+ <li>Premi <b>Save</b> (Salva) in alto a destra.</li>
+</ol>
+<div class="shot-todo"><div><b>Screenshot da inserire</b>Il modulo "Contatti e social" in Pages CMS con il pulsante Save evidenziato.</div></div>
+<table>
+ <tr><th>Campo</th><th>Come scriverlo</th><th>Cosa succede sul sito</th></tr>
+ <tr><td>Numero WhatsApp</td><td>Con il prefisso: <b>+39 333 1234567</b></td><td>Compare il pulsante "Scrivimi su WhatsApp" e il pulsante fisso in basso su telefono.</td></tr>
+ <tr><td>Numero di telefono</td><td>Con il prefisso: <b>+39 333 1234567</b></td><td>Diventa cliccabile: dal telefono parte la chiamata.</td></tr>
+ <tr><td>Email</td><td>info.akeronmusclelab@gmail.com</td><td>Toccandola si apre l'app della posta.</td></tr>
+ <tr><td>Instagram, Facebook, YouTube</td><td>Il link completo, che inizia con <b>https://</b>. Il modo più semplice: apri il tuo profilo, copia l'indirizzo dalla barra in alto e incollalo.</td><td>Compaiono nella pagina Contatti e in fondo a ogni pagina.</td></tr>
+ <tr><td>Partita IVA</td><td>Solo il numero.</td><td>Compare in fondo a ogni pagina.</td></tr>
+</table>
+<div class="box"><p><b>Un campo vuoto non è un errore:</b> se lasci vuoto un contatto, il sito semplicemente non lo mostra. Per esempio oggi il sito mostra solo l'email, perché è l'unico contatto compilato.</p></div>
+<figure>
+ <img src="img/sito-contatti.png" alt="">
+ <figcaption>La pagina Contatti: ogni contatto compilato diventa una riga cliccabile.</figcaption>
+</figure>
+</section>
+
+<section>
+<h2>4. Modifica la presentazione</h2>
+<p>Clicca <b>Testi in italiano</b>. I campi sono divisi per pagina.</p>
+<h3>Pagina iniziale (Home)</h3>
+<ul>
+ <li><b>Titolo grande in alto</b>: la prima frase che si vede. Tienila breve, 6-10 parole.</li>
+ <li><b>Testo sotto il titolo</b>: due o tre frasi su chi sei e come si comincia.</li>
+ <li><b>Perché sceglierti: motivi</b>: una lista. Clicca su un motivo per aprirlo, oppure su <b>Add</b> per aggiungerne uno. Ne bastano tre.</li>
+</ul>
+<h3>Pagina Chi sono</h3>
+<ul>
+ <li><b>La tua storia</b>: scrivila come la racconteresti a un cliente. Per andare a capo e iniziare un nuovo paragrafo lascia una riga vuota.</li>
+ <li><b>Approccio: principi</b>: due o tre idee su come lavori, ognuna con un titolo e una frase.</li>
+ <li><b>Certificazioni</b>: una voce per ogni certificazione, con l'ente e l'anno.</li>
+</ul>
+<div class="box"><p>Finché storia, approccio e certificazioni sono vuoti, la pagina Chi sono mostra "Sezione in preparazione". Appena ne compili uno, compare la sezione vera.</p></div>
+<div class="shot-todo"><div><b>Screenshot da inserire</b>Il modulo "Testi in italiano" aperto sulla parte "Pagina Chi sono".</div></div>
+</section>
+
+<section>
+<h2>5. Modifica i servizi</h2>
+<p>In <b>Testi in italiano</b> scorri fino a <b>Pagina Servizi</b> e apri <b>Servizi</b>. Oggi ce ne sono due: <i>Coaching online</i> e <i>Personal training</i>.</p>
+<ul>
+ <li>Per <b>modificare</b> un servizio, cliccalo e cambia i campi.</li>
+ <li>Per <b>aggiungerne</b> uno, premi <b>Add</b> in fondo alla lista.</li>
+ <li>Per <b>toglierlo</b>, usa il cestino accanto al servizio.</li>
+ <li>Per <b>cambiare l'ordine</b>, trascina il servizio più in alto o più in basso.</li>
+</ul>
+<table>
+ <tr><th>Campo</th><th>A cosa serve</th></tr>
+ <tr><td>Nome del servizio</td><td>Obbligatorio. È il titolo della scheda.</td></tr>
+ <tr><td>Icona</td><td>"Online" (computer) o "In presenza" (manubrio).</td></tr>
+ <tr><td>Per chi è</td><td>Una frase. Compare anche nella Home, sotto il nome del servizio.</td></tr>
+ <tr><td>Descrizione</td><td>Il testo principale della scheda.</td></tr>
+ <tr><td>Cosa comprende</td><td>Una lista di voci brevi, ognuna con una spunta.</td></tr>
+ <tr><td>Come funziona</td><td>Durata, frequenza, modalità.</td></tr>
+</table>
+<p>I prezzi non sono pubblicati: la <b>Nota sui prezzi</b> spiega che si definiscono nella chiamata. Se un giorno vorrai pubblicarli, potrai scriverli nella descrizione.</p>
+<div class="shot-todo"><div><b>Screenshot da inserire</b>La lista "Servizi" in Pages CMS con i due servizi e il pulsante Add.</div></div>
+<figure>
+ <img src="img/sito-servizi.png" alt="">
+ <figcaption>La pagina Servizi sul sito. I campi vuoti non compaiono.</figcaption>
+</figure>
+</section>
+
+<section>
+<h2>6. Testi in inglese</h2>
+<p>La voce <b>Testi in inglese</b> ha esattamente gli stessi campi della versione italiana. Ogni volta che cambi un testo in italiano, ricordati di aggiornare anche quello inglese, altrimenti le due versioni del sito diranno cose diverse.</p>
+<div class="box"><p>Se non sai come tradurre una frase, puoi lasciare il testo inglese com'è e chiedere aiuto: il sito continua a funzionare.</p></div>
+<p>I contatti invece si scrivono una volta sola, in <b>Contatti e social</b>, e valgono per entrambe le lingue.</p>
+<div class="side">
+ <figure class="narrow"><img src="img/sito-telefono.png" alt=""><figcaption>Il sito su telefono. In alto a destra il selettore della lingua (IT / EN).</figcaption></figure>
+ <div>
+  <h3 style="margin-top:0">Google e anteprime</h3>
+  <p>In fondo a ogni lingua c'è la voce <b>Google e anteprime (avanzato)</b>: sono il titolo e la descrizione che compaiono su Google e quando qualcuno condivide il link su WhatsApp o sui social. Cambiali solo se serve.</p>
+ </div>
+</div>
+</section>
+
+<section>
+<h2>7. Quanto tempo serve</h2>
+<p>Dopo che premi <b>Save</b>:</p>
+<table>
+ <tr><th>Cosa succede</th><th>Tempo</th></tr>
+ <tr><td>Pages CMS salva la modifica</td><td>Subito</td></tr>
+ <tr><td>Il sito viene ricostruito e pubblicato</td><td>Di solito 1-3 minuti</td></tr>
+ <tr><td>La modifica si vede su tutti i telefoni e computer</td><td>A volte fino a 10 minuti</td></tr>
+</table>
+<p>Per vedere subito la versione nuova, ricarica la pagina: su computer premi <b>Ctrl + F5</b> (su Mac <b>Cmd + Shift + R</b>), su telefono chiudi e riapri la pagina.</p>
+<div class="box"><p>Puoi fare più modifiche di seguito: ogni salvataggio aggiorna il sito, e l'ultimo vince.</p></div>
+
+<h2 style="margin-top:22pt">8. Se qualcosa non va</h2>
+<table>
+ <tr><th>Problema</th><th>Cosa fare</th></tr>
+ <tr><td>Dopo 10 minuti il sito non è cambiato</td><td>Ricarica la pagina come spiegato sopra. Se ancora niente, controlla in Pages CMS che la modifica sia salvata (riapri il campo).</td></tr>
+ <tr><td>Un link (Instagram, Facebook…) non funziona</td><td>Controlla che inizi con <b>https://</b> e che sia l'indirizzo completo copiato dalla barra del browser.</td></tr>
+ <tr><td>Il pulsante WhatsApp apre una chat sbagliata</td><td>Controlla il numero: deve avere il prefisso, per esempio <b>+39</b>.</td></tr>
+ <tr><td>Ho cancellato un testo per errore</td><td>Niente panico: ogni versione del sito è conservata e si può ripristinare. Scrivi a chi gestisce il sito indicando cosa hai cambiato e più o meno a che ora.</td></tr>
+ <tr><td>Pages CMS dice che non hai accesso</td><td>Probabilmente l'invito GitHub non è stato accettato o è scaduto. Chiedine uno nuovo.</td></tr>
+ <tr><td>Qualcosa sul sito si vede male</td><td>Fai uno screenshot dal telefono o dal computer e mandalo a chi gestisce il sito.</td></tr>
+</table>
+<div class="box"><p><b>Cosa non serve toccare:</b> le altre parti del progetto (cartelle, file di codice) non vanno modificate. Tutto quello che puoi cambiare è dentro i tre moduli di Pages CMS.</p></div>
+</section>
+
+</body>
+</html>

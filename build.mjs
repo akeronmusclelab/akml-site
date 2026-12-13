@@ -1,0 +1,508 @@
+// Genera il sito statico in dist/ a partire da content/*.json e dai template.
+// Nessuna dipendenza esterna: basta Node 20 o superiore.
+//   node build.mjs                     -> dist/ per l'anteprima locale
+//   SITE_URL=https://... node build.mjs -> indirizzi assoluti per canonical, hreflang, Open Graph
+import { readFile, writeFile, mkdir, rm, cp } from 'node:fs/promises';
+import { PAGES, UI } from './src/ui.mjs';
+import { icon } from './src/icons.mjs';
+
+const OUT = 'dist';
+const SITE_URL = (process.env.SITE_URL || 'http://localhost:4173').replace(/\/+$/, '');
+const LANGS = ['it', 'en'];
+
+// ---------- dati ----------
+const readJSON = async (f) => {
+  try { return JSON.parse(await readFile(f, 'utf8')); }
+  catch (e) { throw new Error(`Il file ${f} non è leggibile: ${e.message}`); }
+};
+const C = await readJSON('content/contatti.json');
+const T = { it: await readJSON('content/it.json'), en: await readJSON('content/en.json') };
+const IMG = await readJSON('src/static/img/manifest.json');
+
+// Elenco dei campi vuoti, stampato a fine build come promemoria.
+const empties = [];
+const walk = (o, p) => {
+  if (Array.isArray(o)) { if (!o.length) empties.push(p); o.forEach((v, i) => walk(v, `${p}[${i}]`)); }
+  else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) walk(v, p ? `${p}.${k}` : k);
+  else if (typeof o === 'string' && !o.trim()) empties.push(p);
+};
+walk(C, 'contatti'); walk(T.it, 'it'); walk(T.en, 'en');
+
+// ---------- utilità ----------
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const has = (v) => (Array.isArray(v) ? v.length > 0 : typeof v === 'string' ? v.trim() !== '' : !!v);
+const paras = (t) => String(t ?? '').trim().split(/\n\s*\n/).filter(Boolean).map((p) => `<p>${esc(p.trim()).replace(/\n/g, '<br>')}</p>`).join('');
+const slug = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const rel = (from, to) => { const depth = from.split('/').filter(Boolean).length; return ('../'.repeat(depth) || './') + to; };
+const abs = (p) => `${SITE_URL}/${p}`;
+const digits = (s) => String(s ?? '').replace(/[^\d]/g, '');
+const ext = (href) => /^https?:/.test(href);
+const today = new Date();
+const isoDay = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+
+// Foto responsive con segnaposto del colore dominante e anteprima sfocata.
+function photo(from, name, { alt = '', sizes = '100vw', eager = false, cls = '', ratio } = {}) {
+  const m = IMG[name];
+  const srcset = (type) => m.widths.map((w) => `${rel(from, `assets/img/${name}-${w}.${type}`)} ${w}w`).join(', ');
+  const w = m.widths.at(-1), h = Math.round(w / m.ratio);
+  const r = ratio || `${m.width} / ${m.height}`;
+  return `<figure class="ph ${cls}" style="--ph-c:${m.color};--ph-r:${r};background-image:url(${m.lqip})">
+  <picture>
+   <source type="image/avif" srcset="${srcset('avif')}" sizes="${sizes}">
+   <source type="image/webp" srcset="${srcset('webp')}" sizes="${sizes}">
+   <img src="${rel(from, `assets/img/${name}-${m.widths[1] || w}.webp`)}" width="${w}" height="${h}" alt="${esc(alt)}"${eager ? ' fetchpriority="high" decoding="async"' : ' loading="lazy" decoding="async"'}${eager ? ' data-eager' : ''}>
+  </picture>
+ </figure>`;
+}
+
+// ---------- contatti ----------
+function channels(lang) {
+  const u = UI[lang], out = [];
+  const wa = digits(C.whatsapp);
+  if (wa) out.push({ k: 'whatsapp', label: u.channels.whatsapp, value: C.whatsapp, href: `https://wa.me/${wa}?text=${encodeURIComponent(T[lang].contatti.messaggio_whatsapp || '')}` });
+  if (has(C.telefono)) out.push({ k: 'telefono', label: u.channels.telefono, value: C.telefono, href: `tel:+${digits(C.telefono)}` });
+  if (has(C.email)) out.push({ k: 'email', label: u.channels.email, value: C.email, href: `mailto:${C.email.trim()}` });
+  for (const k of ['instagram', 'facebook', 'youtube']) {
+    if (has(C[k])) out.push({ k, label: u.channels[k], value: C[k].replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''), href: C[k].trim() });
+  }
+  for (const s of C.altri_social || []) if (has(s.url)) out.push({ k: 'link', label: s.nome || 'Link', value: s.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''), href: s.url.trim() });
+  return out;
+}
+const primaryContact = (lang) => {
+  const ch = channels(lang);
+  return ch.find((c) => c.k === 'whatsapp') || ch.find((c) => c.k === 'email') || ch[0];
+};
+const extAttrs = (href, lang) => (ext(href) ? ` target="_blank" rel="noopener"` : '');
+
+// ---------- parti comuni ----------
+const btn = (href, label, kind = 'primary', ico = 'arrow', extra = '') =>
+  `<a class="btn btn-${kind}" href="${esc(href)}"${extra}><span>${esc(label)}</span>${icon(ico)}</a>`;
+
+function contactAction(lang, from, kind = 'ghost') {
+  const u = UI[lang], pc = primaryContact(lang);
+  if (!pc) return btn(rel(from, PAGES.contatti[lang]), u.contactCta, kind);
+  const label = pc.k === 'whatsapp' ? u.writeMe : u.writeMail;
+  return btn(pc.href, label, kind, pc.k, extAttrs(pc.href, lang));
+}
+
+function header(lang, key) {
+  const u = UI[lang], from = PAGES[key][lang], o = u.other;
+  const items = ['chi_sono', 'servizi', 'consulenza', 'contatti'];
+  const link = (k) => `<a href="${rel(from, PAGES[k][lang])}"${k === key ? ' aria-current="page"' : ''}>${esc(u.nav[k])}</a>`;
+  const sw = `<a class="lang" href="${rel(from, PAGES[key][o])}" hreflang="${o}" lang="${o}">${icon('globe')}<span>${u.switchShort}</span><span class="sr"> · ${esc(u.switchTo)}</span></a>`;
+  return `<header class="hd" data-hd>
+ <div class="wrap hd-in">
+  <a class="brand" href="${rel(from, PAGES.home[lang])}" aria-label="${esc(C.marchio)}, home">
+   <img src="${rel(from, 'assets/img/logo-96.webp')}" width="40" height="40" alt="">
+   <span>${esc(C.marchio)}</span>
+  </a>
+  <nav class="nav" aria-label="${esc(u.mainNav)}">${items.map(link).join('')}</nav>
+  <div class="hd-act">
+   ${sw}
+   <a class="btn btn-primary btn-sm hd-cta" href="${rel(from, PAGES.consulenza[lang])}"><span>${esc(u.bookShort)}</span></a>
+   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn>${icon('menu')}${icon('close')}<span class="sr">${esc(u.menu)}</span></button>
+  </div>
+ </div>
+ <div class="menu" id="menu" data-menu hidden>
+  <nav aria-label="${esc(u.mainNav)}">${['home', ...items].map(link).join('')}</nav>
+  <div class="menu-foot">${sw}${contactAction(lang, from, 'primary')}</div>
+ </div>
+</header>`;
+}
+
+function footer(lang, key) {
+  const u = UI[lang], from = PAGES[key][lang];
+  const ch = channels(lang);
+  return `<footer class="ft">
+ <div class="wrap ft-grid">
+  <div class="ft-brand">
+   <img src="${rel(from, 'assets/img/logo-192.webp')}" width="72" height="72" alt="" loading="lazy">
+   <p><strong>${esc(C.marchio)}</strong><br>${esc(C.nome)} · ${esc(u.footerLine)}</p>
+  </div>
+  <div>
+   <h2 class="ft-h">${esc(u.pagesTitle)}</h2>
+   <ul>${['home', 'chi_sono', 'servizi', 'consulenza', 'contatti'].map((k) => `<li><a class="ul" href="${rel(from, PAGES[k][lang])}">${esc(u.nav[k])}</a></li>`).join('')}</ul>
+  </div>
+  <div>
+   <h2 class="ft-h">${esc(u.contactsTitle)}</h2>
+   <ul>${ch.map((c) => `<li><a class="ul" href="${esc(c.href)}"${extAttrs(c.href, lang)}>${(c.k === 'email' || c.k === 'telefono' ? esc(c.value) : esc(c.label)).replace('@', '@<wbr>')}</a></li>`).join('')}</ul>
+  </div>
+ </div>
+ <div class="wrap ft-base">
+  <p>© ${today.getFullYear()} ${esc(C.marchio)}${has(C.partita_iva) ? ` · ${u.vat} ${esc(C.partita_iva)}` : ''}</p>
+  <p>${esc(u.noCookies)} <a class="ul" href="${rel(from, PAGES.privacy[lang])}">${esc(u.nav.privacy)}</a></p>
+ </div>
+</footer>`;
+}
+
+function floatContact(lang, from) {
+  const u = UI[lang], pc = primaryContact(lang);
+  if (!pc) return '';
+  return `<a class="float" href="${esc(pc.href)}"${extAttrs(pc.href, lang)} data-float aria-label="${esc(pc.k === 'whatsapp' ? u.writeMe : u.writeMail)}">${icon(pc.k)}<span>${esc(u.contactFloat)}</span></a>`;
+}
+
+function closeBand(lang, from) {
+  const u = UI[lang], h = T[lang].home;
+  return `<section class="close" aria-labelledby="close-h">
+ <picture class="close-bg" aria-hidden="true">
+  <source type="image/avif" srcset="${IMG.texture.widths.map((w) => `${rel(from, `assets/img/texture-${w}.avif`)} ${w}w`).join(', ')}" sizes="(max-width: 1023px) 220vw, 100vw">
+  <img src="${rel(from, 'assets/img/texture-1024.webp')}" srcset="${IMG.texture.widths.map((w) => `${rel(from, `assets/img/texture-${w}.webp`)} ${w}w`).join(', ')}" sizes="(max-width: 1023px) 220vw, 100vw" alt="" loading="lazy" decoding="async" width="1024" height="1024">
+ </picture>
+ <div class="wrap">
+  <div class="close-box" data-reveal>
+   <h2 id="close-h">${esc(h.consulenza_titolo)}</h2>
+   <p>${esc(h.consulenza_testo)}</p>
+   <div class="actions">${btn(rel(from, PAGES.consulenza[lang]), u.bookCall)}${contactAction(lang, from)}</div>
+  </div>
+ </div>
+</section>`;
+}
+
+const pending = (lang) => `<p class="pending">${esc(UI[lang].pending)}</p>`;
+
+// ---------- pagine ----------
+function home(lang) {
+  const u = UI[lang], h = T[lang].home, from = PAGES.home[lang], s = T[lang].servizi;
+  return `
+<section class="hero" aria-labelledby="h1">
+ <div class="wrap hero-grid">
+  <div class="hero-text" data-enter>
+   <p class="kicker">${esc(C.marchio)} · ${esc(u.firstFree)}</p>
+   <h1 id="h1">${esc(h.hero_titolo)}</h1>
+   <p class="lead">${esc(h.hero_testo)}</p>
+   <div class="actions">${btn(rel(from, PAGES.consulenza[lang]), u.bookCall)}${contactAction(lang, from)}</div>
+  </div>
+  <div class="hero-media" data-enter-media>
+   ${photo(from, 'hero', { eager: true, sizes: '(min-width: 1024px) 46vw, 100vw', alt: lang === 'it' ? `${C.nome} in canotta ocra davanti allo sfondo in acciaio con il logo ${C.marchio}` : `${C.nome} in a mustard tank top in front of the steel backdrop with the ${C.marchio} logo` })}
+  </div>
+ </div>
+</section>
+
+<section class="sec chi" aria-labelledby="chi-h">
+ <div class="wrap split">
+  <div class="split-media" data-reveal>${photo(from, 'volto', { sizes: '(min-width: 1024px) 38vw, 100vw', alt: lang === 'it' ? `Ritratto di ${C.nome}` : `Portrait of ${C.nome}` })}</div>
+  <div class="split-text" data-reveal>
+   <h2 id="chi-h">${esc(h.chi_titolo)}</h2>
+   ${paras(h.chi_testo)}
+   <a class="more" href="${rel(from, PAGES.chi_sono[lang])}"><span>${esc(u.readStory)}</span>${icon('arrow')}</a>
+  </div>
+ </div>
+</section>
+
+<section class="sec svc" aria-labelledby="svc-h">
+ <div class="wrap svc-grid">
+  <div class="svc-intro" data-reveal>
+   <h2 id="svc-h">${esc(h.servizi_titolo)}</h2>
+   ${paras(h.servizi_testo)}
+   <a class="more" href="${rel(from, PAGES.servizi[lang])}"><span>${esc(u.seeServices)}</span>${icon('arrow')}</a>
+  </div>
+  <ul class="svc-list" data-reveal>
+   ${(s.elenco || []).filter((x) => has(x.nome)).map((x) => `<li><a class="svc-row" href="${rel(from, PAGES.servizi[lang])}#${slug(x.nome)}">
+    <span class="svc-ico">${icon(x.icona === 'sala' ? 'sala' : 'online')}</span>
+    <span class="svc-txt"><strong>${esc(x.nome)}</strong><span>${esc(has(x.per_chi) ? x.per_chi : has(x.descrizione) ? String(x.descrizione).split(/\n/)[0] : u.serviceFallback)}</span></span>
+    ${icon('arrow')}</a></li>`).join('')}
+  </ul>
+  <div class="svc-media" data-reveal>${photo(from, 'figura', { sizes: '(min-width: 1024px) 40vw, 100vw', alt: lang === 'it' ? `${C.nome} accanto al logo AKML` : `${C.nome} next to the AKML logo` })}</div>
+ </div>
+</section>
+
+<section class="sec why light" aria-labelledby="why-h">
+ <div class="wrap split split-rev">
+  <div class="split-text" data-reveal>
+   <h2 id="why-h">${esc(h.perche_titolo)}</h2>
+   <dl class="reasons">${(h.perche_motivi || []).filter((m) => has(m.titolo)).map((m) => `<div><dt>${esc(m.titolo)}</dt><dd>${esc(m.testo)}</dd></div>`).join('')}</dl>
+  </div>
+  <div class="split-media" data-reveal>${photo(from, 'mani', { sizes: '(min-width: 1024px) 40vw, 100vw', alt: lang === 'it' ? 'Le mani di Alessandro con le fasce da polso' : 'Alessandro\'s hands in wrist wraps' })}</div>
+ </div>
+</section>
+${closeBand(lang, from)}`;
+}
+
+function chiSono(lang) {
+  const u = UI[lang], c = T[lang].chi_sono, from = PAGES.chi_sono[lang];
+  const blocks = [];
+  if (has(c.storia)) blocks.push(`<section class="sec" aria-labelledby="st-h"><div class="wrap prose-grid"><h2 id="st-h" data-reveal>${esc(u.story)}</h2><div class="prose" data-reveal>${paras(c.storia)}</div></div></section>`);
+  const ap = (c.approccio || []).filter((a) => has(a.titolo));
+  if (ap.length) blocks.push(`<section class="sec light" aria-labelledby="ap-h"><div class="wrap"><h2 id="ap-h" data-reveal>${esc(c.approccio_titolo)}</h2><dl class="cols" data-reveal>${ap.map((a) => `<div><dt>${esc(a.titolo)}</dt><dd>${esc(a.testo)}</dd></div>`).join('')}</dl></div></section>`);
+  const ce = (c.certificazioni || []).filter((x) => has(x.nome));
+  if (ce.length) blocks.push(`<section class="sec" aria-labelledby="ce-h"><div class="wrap prose-grid"><h2 id="ce-h" data-reveal>${esc(u.certs)}</h2><ul class="certs" data-reveal>${ce.map((x) => `<li><strong>${esc(x.nome)}</strong><span>${esc([x.ente, x.anno].filter(has).join(' · '))}</span></li>`).join('')}</ul></div></section>`);
+  if (!blocks.length) blocks.push(`<section class="sec" aria-labelledby="st-h"><div class="wrap prose-grid"><h2 id="st-h" data-reveal>${esc(u.story)}</h2><div class="prose" data-reveal>${pending(lang)}<a class="more" href="${rel(from, PAGES.contatti[lang])}"><span>${esc(u.contactCta)}</span>${icon('arrow')}</a></div></div></section>`);
+  return `
+<section class="page-hero" aria-labelledby="h1">
+ <div class="wrap hero-grid">
+  <div class="hero-text" data-enter>
+   <p class="kicker">${esc(C.marchio)}</p>
+   <h1 id="h1">${esc(c.titolo)}</h1>
+   <p class="lead">${esc(c.sottotitolo)}</p>
+  </div>
+  <div class="hero-media develop" data-develop>
+   ${photo(from, 'chisono', { eager: true, sizes: '(min-width: 1024px) 46vw, 100vw', alt: lang === 'it' ? `${C.nome} davanti al grande logo AKML` : `${C.nome} in front of the large AKML logo` })}
+  </div>
+ </div>
+</section>
+${blocks.join('\n')}
+${closeBand(lang, from)}`;
+}
+
+function servizi(lang) {
+  const u = UI[lang], s = T[lang].servizi, from = PAGES.servizi[lang];
+  const list = (s.elenco || []).filter((x) => has(x.nome));
+  const faq = (s.domande || []).filter((d) => has(d.domanda));
+  return `
+<section class="page-hero page-hero-wide" aria-labelledby="h1">
+ <div class="wrap">
+  <div class="hero-text" data-enter>
+   <h1 id="h1">${esc(s.titolo)}</h1>
+   <p class="lead">${esc(s.intro)}</p>
+  </div>
+  <div class="banner" data-enter-media>${photo(from, 'copertina', { eager: true, sizes: '(min-width: 1280px) 1200px, 100vw', alt: `${C.marchio}, coaching online & personal trainer`, ratio: '16 / 7' })}</div>
+ </div>
+</section>
+
+<section class="sec" aria-label="${esc(s.titolo)}">
+ <div class="wrap svc-page">
+  <div class="svc-aside" data-reveal>${photo(from, 'figura', { sizes: '(min-width: 1024px) 34vw, 100vw', alt: lang === 'it' ? `${C.nome} accanto al logo AKML` : `${C.nome} next to the AKML logo`, ratio: '4 / 5' })}</div>
+  <div class="svc-items">
+   ${list.map((x) => `<article class="svc-item" id="${slug(x.nome)}" data-reveal>
+    <header><span class="svc-ico">${icon(x.icona === 'sala' ? 'sala' : 'online')}</span><h2>${esc(x.nome)}</h2></header>
+    ${has(x.descrizione) ? paras(x.descrizione) : `<p class="muted">${esc(u.serviceFallback)}</p>`}
+    ${has(x.per_chi) || has(x.include) || has(x.modalita) ? `<dl class="svc-facts">
+     ${has(x.per_chi) ? `<div><dt>${esc(u.forWho)}</dt><dd>${esc(x.per_chi)}</dd></div>` : ''}
+     ${has(x.include) ? `<div><dt>${esc(u.includes)}</dt><dd><ul class="ticks">${(x.include || []).filter(has).map((i) => `<li>${icon('check')}${esc(i)}</li>`).join('')}</ul></dd></div>` : ''}
+     ${has(x.modalita) ? `<div><dt>${esc(u.how)}</dt><dd>${esc(x.modalita)}</dd></div>` : ''}
+    </dl>` : ''}
+   </article>`).join('')}
+   <p class="note" data-reveal>${esc(s.nota_prezzi)}</p>
+  </div>
+ </div>
+</section>
+${faq.length ? `<section class="sec light" aria-labelledby="faq-h"><div class="wrap prose-grid"><h2 id="faq-h" data-reveal>${esc(u.faq)}</h2><div class="faq" data-reveal>${faq.map((d) => `<details><summary>${esc(d.domanda)}</summary>${paras(d.risposta)}</details>`).join('')}</div></div></section>` : ''}
+${closeBand(lang, from)}`;
+}
+
+function calendarMock(lang) {
+  const u = UI[lang];
+  const y = today.getFullYear(), mo = today.getMonth();
+  const first = (new Date(y, mo, 1).getDay() + 6) % 7, days = new Date(y, mo + 1, 0).getDate();
+  const month = new Date(y, mo, 1).toLocaleDateString(lang === 'it' ? 'it-IT' : 'en-GB', { month: 'long', year: 'numeric' });
+  const cells = [];
+  for (let i = 0; i < first; i++) cells.push('<span></span>');
+  for (let d = 1; d <= days; d++) cells.push(`<button type="button" disabled tabindex="-1">${d}</button>`);
+  return `<div class="cal" aria-hidden="true">
+   <p class="cal-m">${esc(month)}</p>
+   <div class="cal-g">${u.weekdays.map((w) => `<b>${w}</b>`).join('')}${cells.join('')}</div>
+   <div class="cal-t">${u.times.map((t) => `<button type="button" disabled tabindex="-1">${t}</button>`).join('')}</div>
+  </div>`;
+}
+
+function consulenza(lang) {
+  const u = UI[lang], c = T[lang].consulenza, from = PAGES.consulenza[lang], f = u.f;
+  const ch = channels(lang).filter((x) => ['whatsapp', 'telefono', 'email'].includes(x.k));
+  const tag = `<p class="soon">${icon('lock')}<span>${esc(u.soon)}</span><span class="soon-alt" lang="${u.other}">${esc(u.soonEn)}</span></p>`;
+  return `
+<section class="page-hero page-hero-text" aria-labelledby="h1">
+ <div class="wrap">
+  <div class="hero-text" data-enter>
+   <h1 id="h1">${esc(c.titolo)}</h1>
+   <p class="lead">${esc(c.intro)}</p>
+  </div>
+  <ol class="steps" data-reveal>${(c.passi || []).filter((p) => has(p.titolo)).map((p, i) => `<li><span class="step-n" aria-hidden="true">${i + 1}</span><h2>${esc(p.titolo)}</h2><p>${esc(p.testo)}</p></li>`).join('')}</ol>
+ </div>
+</section>
+
+<section class="sec book" aria-labelledby="book-h">
+ <div class="wrap book-grid">
+  <div class="panel" data-reveal>
+   <div class="panel-hd">${icon('calendar')}<h2 id="book-h">${esc(u.booking)}</h2>${tag}</div>
+   ${calendarMock(lang)}
+   <p class="panel-note">${esc(u.soonBooking)}</p>
+  </div>
+  <form class="panel form" aria-labelledby="form-h" data-reveal onsubmit="return false">
+   <div class="panel-hd">${icon('email')}<h2 id="form-h">${esc(u.form)}</h2>${tag}</div>
+   <fieldset disabled aria-describedby="form-note">
+    <legend class="sr">${esc(u.form)}</legend>
+    <div class="fld"><label for="f-name">${esc(f.name)}</label><input id="f-name" name="nome" type="text" autocomplete="name"></div>
+    <div class="fld"><label for="f-contact">${esc(f.contact)}</label><input id="f-contact" name="contatto" type="text" autocomplete="email"></div>
+    <div class="fld"><label for="f-goal">${esc(f.goal)}</label><select id="f-goal" name="obiettivo">${f.goalOpts.map((o, i) => `<option${i === 0 ? ' value=""' : ''}>${esc(o)}</option>`).join('')}</select></div>
+    <fieldset class="fld fld-group"><legend>${esc(f.avail)}</legend><div class="chips">${f.availOpts.map((o, i) => `<label class="chip"><input type="checkbox" name="disponibilita" value="${esc(o)}"><span>${esc(o)}</span></label>`).join('')}</div></fieldset>
+    <div class="fld"><label for="f-msg">${esc(f.msg)}</label><textarea id="f-msg" name="messaggio" rows="3"></textarea></div>
+    <label class="consent"><input type="checkbox" name="privacy" required><span class="box">${icon('check')}</span><span>${esc(f.privacy)}</span></label>
+    <button class="btn btn-primary" type="submit"><span>${esc(f.send)}</span>${icon('arrow')}</button>
+   </fieldset>
+   <p class="panel-note" id="form-note">${esc(u.soonForm)} <a class="ul" href="${rel(from, PAGES.privacy[lang])}">${esc(f.privacyLink)}</a></p>
+  </form>
+ </div>
+</section>
+
+${ch.length ? `<section class="sec light meanwhile" aria-labelledby="mw-h">
+ <div class="wrap">
+  <h2 id="mw-h" data-reveal>${esc(u.meanwhile)}</h2>
+  <ul class="ch-list" data-reveal>${ch.map((x) => chRow(x, lang)).join('')}</ul>
+ </div>
+</section>` : ''}`;
+}
+
+const chRow = (x, lang) => `<li><a class="ch ch-${x.k}" href="${esc(x.href)}"${extAttrs(x.href, lang)}>
+ <span class="ch-ico">${icon(x.k)}</span>
+ <span class="ch-txt"><span class="ch-l">${esc(x.label)}</span><span class="ch-v">${esc(x.value).replace('@', '@<wbr>')}</span></span>
+ ${icon(ext(x.href) ? 'arrowOut' : 'arrow')}${ext(x.href) ? `<span class="sr"> ${esc(UI[lang].newTab)}</span>` : ''}</a></li>`;
+
+function contatti(lang) {
+  const u = UI[lang], c = T[lang].contatti, from = PAGES.contatti[lang];
+  return `
+<section class="page-hero contact" aria-labelledby="h1">
+ <div class="wrap hero-grid">
+  <div class="hero-text" data-enter>
+   <h1 id="h1">${esc(c.titolo)}</h1>
+   <p class="lead">${esc(c.intro)}</p>
+   <ul class="ch-list">${channels(lang).map((x) => chRow(x, lang)).join('')}</ul>
+   <a class="more" href="${rel(from, PAGES.consulenza[lang])}"><span>${esc(u.bookCall)}</span>${icon('arrow')}</a>
+  </div>
+  <div class="hero-media" data-enter-media>
+   ${photo(from, 'contatti', { eager: true, sizes: '(min-width: 1024px) 46vw, 100vw', alt: lang === 'it' ? `${C.nome} a figura intera sotto il logo ${C.marchio}` : `${C.nome}, full figure, under the ${C.marchio} logo`, ratio: '4 / 5' })}
+  </div>
+ </div>
+</section>`;
+}
+
+function privacy(lang) {
+  const u = UI[lang];
+  return `
+<section class="page-hero page-hero-text" aria-labelledby="h1">
+ <div class="wrap prose-grid">
+  <div class="hero-text" data-enter>
+   <h1 id="h1">${esc(u.privacyTitle)}</h1>
+   <p class="lead">${esc(u.privacyIntro)}</p>
+  </div>
+  <div class="prose">
+   <p>${esc(u.privacyNow)}</p>
+   <h2>${esc(u.privacyTodo)}</h2>
+   <ul>${u.privacyItems.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
+   <p class="muted">${esc(u.privacyUpdated)}: <time datetime="${isoDay}">${today.toLocaleDateString(lang === 'it' ? 'it-IT' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</time></p>
+  </div>
+ </div>
+</section>`;
+}
+
+function notFound(lang) {
+  const u = UI[lang];
+  return `<section class="page-hero page-hero-text" aria-labelledby="h1"><div class="wrap"><div class="hero-text" data-enter>
+  <h1 id="h1">${esc(u.notFound)}</h1><p class="lead">${esc(u.notFoundText)}</p>
+  <div class="actions">${btn('/'.concat(), u.backHome)}</div></div></div></section>`;
+}
+
+// ---------- documento ----------
+function seoFor(lang, key) {
+  const s = T[lang].seo, u = UI[lang];
+  const map = { home: 'home', chi_sono: 'chi_sono', servizi: 'servizi', consulenza: 'consulenza', contatti: 'contatti' };
+  if (map[key]) return { title: s[`${map[key]}_titolo`], desc: s[`${map[key]}_descrizione`] };
+  if (key === 'privacy') return { title: `${u.privacyTitle} · ${C.marchio}`, desc: u.privacyIntro };
+  return { title: `${u.notFound} · ${C.marchio}`, desc: u.notFoundText };
+}
+
+function page(lang, key, body, { noindex = false, from: fromOverride } = {}) {
+  const u = UI[lang], from = fromOverride ?? PAGES[key][lang];
+  const { title, desc } = seoFor(lang, key);
+  const alt = PAGES[key] ? LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${abs(PAGES[key][l])}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${abs(PAGES[key].it)}">` : '';
+  const css = rel(from, 'assets/css/site.css');
+  return `<!DOCTYPE html>
+<html lang="${lang}" data-page="${key}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${abs(PAGES[key][lang])}">\n${alt}`}
+<meta name="theme-color" content="#0D0F11">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${esc(C.marchio)}">
+<meta property="og:locale" content="${u.locale}">
+<meta property="og:locale:alternate" content="${UI[u.other].locale}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+${PAGES[key] ? `<meta property="og:url" content="${abs(PAGES[key][lang])}">` : ''}
+<meta property="og:image" content="${abs('assets/img/og.jpg')}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(C.marchio)}, coaching online &amp; personal trainer">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="${rel(from, 'assets/img/favicon-32.png')}" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="${rel(from, 'assets/img/apple-touch-icon.png')}">
+<link rel="manifest" href="${rel(from, 'site.webmanifest')}">
+<link rel="preload" href="${rel(from, 'assets/fonts/red-hat-display.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${rel(from, 'assets/fonts/red-hat-text.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${css}">
+<script>
+document.documentElement.classList.add('js');
+(function(){var d=document.documentElement,seen;try{seen=localStorage.getItem('akml-intro');localStorage.setItem('akml-intro','1')}catch(e){seen=1}
+if(seen||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var at=0,t=setTimeout(function(){at=Date.now();d.classList.add('intro-on')},300);
+function done(){clearTimeout(t);if(!at)return;setTimeout(function(){d.classList.add('intro-done')},Math.max(0,1150-(Date.now()-at)))}
+addEventListener('load',done);setTimeout(done,4000)})();
+</script>
+<script src="${rel(from, 'assets/js/site.js')}" defer></script>
+${key === 'home' ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'HealthAndBeautyBusiness', name: C.marchio, founder: { '@type': 'Person', name: C.nome }, email: C.email || undefined, url: abs(PAGES.home[lang]), image: abs('assets/img/og.jpg'), sameAs: ['instagram', 'facebook', 'youtube'].map((k) => C[k]).filter(has) })}</script>` : ''}
+</head>
+<body>
+<a class="skip" href="#main">${esc(u.skip)}</a>
+<div class="intro" aria-hidden="true">
+ <div class="intro-mark">
+  <svg viewBox="0 0 120 120" width="120" height="120"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">${[0, 1, 2, 3, 4, 5].map((i) => {
+    const p = (k) => { const a = (Math.PI / 3) * k - Math.PI / 2; return [60 + 52 * Math.cos(a), 60 + 52 * Math.sin(a)].map((n) => n.toFixed(2)); };
+    const [a, b] = [p(i), p(i + 1)];
+    return `<line style="--i:${i}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`;
+  }).join('')}</g></svg>
+  <img src="${rel(from, 'assets/img/logo-192.webp')}" width="96" height="96" alt="">
+ </div>
+ <p class="intro-name">${esc(C.marchio)}</p>
+</div>
+${header(lang, PAGES[key] ? key : 'home')}
+<main id="main">
+${body}
+</main>
+${footer(lang, PAGES[key] ? key : 'home')}
+${floatContact(lang, from)}
+</body>
+</html>
+`;
+}
+
+// ---------- scrittura ----------
+await rm(OUT, { recursive: true, force: true });
+await mkdir(OUT, { recursive: true });
+await cp('src/static', `${OUT}/assets`, { recursive: true, filter: (s) => !s.endsWith('manifest.json') });
+
+const builders = { home, chi_sono: chiSono, servizi, consulenza, contatti, privacy };
+const urls = [];
+for (const lang of LANGS) {
+  for (const [key, fn] of Object.entries(builders)) {
+    const path = PAGES[key][lang];
+    await mkdir(`${OUT}/${path}`, { recursive: true });
+    await writeFile(`${OUT}/${path}index.html`, page(lang, key, fn(lang)));
+    urls.push(abs(path));
+  }
+}
+// 404: GitHub Pages la serve da qualsiasi profondità, quindi usa indirizzi assoluti.
+{
+  const base = new URL(SITE_URL + '/').pathname;
+  let html = page('it', 'notfound', notFound('it'), { noindex: true, from: '' });
+  html = html.replace(/(href|src|srcset)="\.\/(?!\/)/g, `$1="${base}`).replace(/href="\/"/g, `href="${base}"`);
+  await writeFile(`${OUT}/404.html`, html);
+}
+await writeFile(`${OUT}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map((u) => `<url><loc>${u}</loc><lastmod>${isoDay}</lastmod></url>`).join('\n')}
+</urlset>
+`);
+await writeFile(`${OUT}/robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${abs('sitemap.xml')}\n`);
+await writeFile(`${OUT}/site.webmanifest`, JSON.stringify({
+  name: C.marchio, short_name: 'AKML', start_url: './', display: 'browser', background_color: '#0D0F11', theme_color: '#0D0F11',
+  icons: [{ src: 'assets/img/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: 'assets/img/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+}, null, 1));
+await writeFile(`${OUT}/.nojekyll`, '');
+
+console.log(`Sito generato in ${OUT}/ (${urls.length} pagine, indirizzo base ${SITE_URL})`);
+if (empties.length) {
+  console.log(`\nCampi ancora vuoti (il sito li nasconde o mostra un segnaposto):\n  - ${empties.join('\n  - ')}`);
+}

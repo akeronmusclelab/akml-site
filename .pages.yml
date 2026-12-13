@@ -1,0 +1,541 @@
+# Configurazione di Pages CMS (https://app.pagescms.org).
+# Ogni voce del menu a sinistra corrisponde a un file in content/.
+# Dopo ogni salvataggio GitHub ricostruisce e pubblica il sito da solo (2-3 minuti).
+
+content:
+  # ------------------------------------------------------------------
+  - name: contatti
+    label: "Contatti e social"
+    type: file
+    path: content/contatti.json
+    format: json
+    fields:
+      - name: nome
+        label: "Nome e cognome"
+        type: string
+        required: true
+        description: "Come compare sul sito, per esempio **Alessandro Porcari**."
+      - name: marchio
+        label: "Nome del marchio"
+        type: string
+        required: true
+        description: "Il nome dell'attività, per esempio **Akeron Muscle Lab**."
+      - name: email
+        label: "Email"
+        type: string
+        description: "L'indirizzo a cui arrivano i messaggi. Lascia vuoto per nasconderlo."
+      - name: whatsapp
+        label: "Numero WhatsApp"
+        type: string
+        description: "Con il prefisso internazionale, per esempio **+39 333 1234567**. Attiva il pulsante WhatsApp su tutto il sito. Lascia vuoto per nasconderlo."
+      - name: telefono
+        label: "Numero di telefono"
+        type: string
+        description: "Con il prefisso, per esempio **+39 333 1234567**. Se è lo stesso di WhatsApp puoi lasciarlo vuoto."
+      - name: instagram
+        label: "Instagram"
+        type: string
+        description: "Il link completo al profilo, per esempio **https://www.instagram.com/nomeprofilo**. Lascia vuoto per nasconderlo."
+      - name: facebook
+        label: "Facebook"
+        type: string
+        description: "Il link completo alla pagina, per esempio **https://www.facebook.com/nomepagina**."
+      - name: youtube
+        label: "YouTube"
+        type: string
+        description: "Il link completo al canale, per esempio **https://www.youtube.com/@NomeCanale**."
+      - name: altri_social
+        label: "Altri social o link"
+        type: object
+        list: true
+        description: "Per esempio TikTok. Ogni voce compare nella pagina Contatti."
+        fields:
+          - name: nome
+            label: "Nome"
+            type: string
+            description: "Per esempio **TikTok**."
+          - name: url
+            label: "Link completo"
+            type: string
+            description: "Deve iniziare con **https://**."
+      - name: calendly
+        label: "Link di Calendly (prenotazione)"
+        type: string
+        description: "Per ora non viene mostrato: servirà quando si attiva la prenotazione online."
+      - name: questionario
+        label: "Link del questionario"
+        type: string
+        description: "Per ora non viene mostrato: servirà quando si attiva il modulo."
+      - name: partita_iva
+        label: "Partita IVA"
+        type: string
+        description: "Compare in fondo a ogni pagina. Lascia vuoto finché non c'è."
+
+  # ------------------------------------------------------------------
+  - name: testi_it
+    label: "Testi in italiano"
+    type: file
+    path: content/it.json
+    format: json
+    fields:
+      - name: home
+        label: "Pagina iniziale (Home)"
+        type: object
+        fields:
+          - name: hero_titolo
+            label: "Titolo grande in alto"
+            type: string
+            required: true
+            description: "La prima frase che si vede. Meglio breve: 6-10 parole."
+          - name: hero_testo
+            label: "Testo sotto il titolo"
+            type: text
+            description: "Due o tre frasi: chi sei e come si comincia."
+          - name: chi_titolo
+            label: "Sezione 'Chi è': titolo"
+            type: string
+          - name: chi_testo
+            label: "Sezione 'Chi è': testo"
+            type: text
+            description: "Una o due frasi. La storia completa va nella pagina Chi sono."
+          - name: servizi_titolo
+            label: "Sezione servizi: titolo"
+            type: string
+          - name: servizi_testo
+            label: "Sezione servizi: testo"
+            type: text
+          - name: perche_titolo
+            label: "Sezione 'Perché sceglierti': titolo"
+            type: string
+          - name: perche_motivi
+            label: "Sezione 'Perché sceglierti': motivi"
+            type: object
+            list:
+              max: 4
+              collapsible:
+                collapsed: true
+                summary: "{fields.titolo}"
+            description: "Ideale tre motivi, ognuno con un titolo breve e una frase."
+            fields:
+              - name: titolo
+                label: "Titolo"
+                type: string
+              - name: testo
+                label: "Testo"
+                type: text
+          - name: consulenza_titolo
+            label: "Invito alla consulenza: titolo"
+            type: string
+            description: "Compare in fondo a quasi tutte le pagine."
+          - name: consulenza_testo
+            label: "Invito alla consulenza: testo"
+            type: text
+      - name: chi_sono
+        label: "Pagina Chi sono"
+        type: object
+        fields:
+          - name: titolo
+            label: "Titolo"
+            type: string
+            description: "Di solito il tuo nome."
+          - name: sottotitolo
+            label: "Frase sotto il titolo"
+            type: string
+          - name: storia
+            label: "La tua storia"
+            type: text
+            description: "Lascia una riga vuota tra un paragrafo e l'altro. Se resta vuota il sito mostra 'Sezione in preparazione'."
+          - name: approccio_titolo
+            label: "Approccio: titolo della sezione"
+            type: string
+          - name: approccio
+            label: "Approccio: principi"
+            type: object
+            list:
+              max: 6
+              collapsible:
+                collapsed: true
+                summary: "{fields.titolo}"
+            description: "Ideale tre principi. Se la lista è vuota la sezione non compare."
+            fields:
+              - name: titolo
+                label: "Titolo"
+                type: string
+              - name: testo
+                label: "Testo"
+                type: text
+          - name: certificazioni
+            label: "Certificazioni"
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.nome}"
+            description: "Una voce per ogni certificazione. Se la lista è vuota la sezione non compare."
+            fields:
+              - name: nome
+                label: "Nome della certificazione"
+                type: string
+              - name: ente
+                label: "Ente che l'ha rilasciata"
+                type: string
+              - name: anno
+                label: "Anno"
+                type: string
+                description: "Per esempio **2024**."
+      - name: servizi
+        label: "Pagina Servizi"
+        type: object
+        fields:
+          - name: titolo
+            label: "Titolo"
+            type: string
+          - name: intro
+            label: "Testo introduttivo"
+            type: text
+          - name: nota_prezzi
+            label: "Nota sui prezzi"
+            type: text
+            description: "Compare sotto l'elenco dei servizi."
+          - name: elenco
+            label: "Servizi"
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.nome}"
+            description: "Ogni servizio ha la sua scheda. I campi vuoti non compaiono sul sito."
+            fields:
+              - name: nome
+                label: "Nome del servizio"
+                type: string
+                required: true
+              - name: icona
+                label: "Icona"
+                type: select
+                options:
+                  values:
+                    - value: online
+                      label: "Online (computer)"
+                    - value: sala
+                      label: "In presenza (manubrio)"
+              - name: per_chi
+                label: "Per chi è"
+                type: text
+                description: "Una frase. Compare anche nella pagina iniziale."
+              - name: descrizione
+                label: "Descrizione"
+                type: text
+                description: "Lascia una riga vuota tra un paragrafo e l'altro."
+              - name: include
+                label: "Cosa comprende"
+                type: string
+                list: true
+                description: "Una voce per riga, per esempio **Programma personalizzato**."
+              - name: modalita
+                label: "Come funziona"
+                type: text
+          - name: domande
+            label: "Domande frequenti"
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.domanda}"
+            description: "Facoltative. Se la lista è vuota la sezione non compare."
+            fields:
+              - name: domanda
+                label: "Domanda"
+                type: string
+              - name: risposta
+                label: "Risposta"
+                type: text
+      - name: consulenza
+        label: "Pagina Consulenza gratuita"
+        type: object
+        fields:
+          - name: titolo
+            label: "Titolo"
+            type: string
+          - name: intro
+            label: "Testo introduttivo"
+            type: text
+          - name: passi
+            label: "Come funziona (passaggi)"
+            type: object
+            list:
+              max: 4
+              collapsible:
+                collapsed: true
+                summary: "{fields.titolo}"
+            fields:
+              - name: titolo
+                label: "Titolo"
+                type: string
+              - name: testo
+                label: "Testo"
+                type: text
+      - name: contatti
+        label: "Pagina Contatti"
+        type: object
+        fields:
+          - name: titolo
+            label: "Titolo"
+            type: string
+          - name: intro
+            label: "Testo introduttivo"
+            type: text
+          - name: messaggio_whatsapp
+            label: "Messaggio WhatsApp già scritto"
+            type: string
+            description: "Il testo che compare già pronto quando qualcuno apre WhatsApp dal sito."
+      - name: seo
+        label: "Google e anteprime (avanzato)"
+        type: object
+        description: "Titolo e descrizione che compaiono su Google e quando si condivide un link. Cambiali solo se serve."
+        fields:
+          - { name: home_titolo, label: "Home: titolo", type: string }
+          - { name: home_descrizione, label: "Home: descrizione", type: text }
+          - { name: chi_sono_titolo, label: "Chi sono: titolo", type: string }
+          - { name: chi_sono_descrizione, label: "Chi sono: descrizione", type: text }
+          - { name: servizi_titolo, label: "Servizi: titolo", type: string }
+          - { name: servizi_descrizione, label: "Servizi: descrizione", type: text }
+          - { name: consulenza_titolo, label: "Consulenza: titolo", type: string }
+          - { name: consulenza_descrizione, label: "Consulenza: descrizione", type: text }
+          - { name: contatti_titolo, label: "Contatti: titolo", type: string }
+          - { name: contatti_descrizione, label: "Contatti: descrizione", type: text }
+
+  # ------------------------------------------------------------------
+  - name: testi_en
+    label: "Testi in inglese"
+    type: file
+    path: content/en.json
+    format: json
+    fields:
+      - name: home
+        label: "Pagina iniziale (Home)"
+        type: object
+        fields:
+          - name: hero_titolo
+            label: "Titolo grande in alto"
+            type: string
+            required: true
+            description: "La prima frase che si vede. Meglio breve: 6-10 parole."
+          - name: hero_testo
+            label: "Testo sotto il titolo"
+            type: text
+            description: "Due o tre frasi: chi sei e come si comincia."
+          - name: chi_titolo
+            label: "Sezione 'Chi è': titolo"
+            type: string
+          - name: chi_testo
+            label: "Sezione 'Chi è': testo"
+            type: text
+            description: "Una o due frasi. La storia completa va nella pagina Chi sono."
+          - name: servizi_titolo
+            label: "Sezione servizi: titolo"
+            type: string
+          - name: servizi_testo
+            label: "Sezione servizi: testo"
+            type: text
+          - name: perche_titolo
+            label: "Sezione 'Perché sceglierti': titolo"
+            type: string
+          - name: perche_motivi
+            label: "Sezione 'Perché sceglierti': motivi"
+            type: object
+            list:
+              max: 4
+              collapsible:
+                collapsed: true
+                summary: "{fields.titolo}"
+            description: "Ideale tre motivi, ognuno con un titolo breve e una frase."
+            fields:
+              - name: titolo
+                label: "Titolo"
+                type: string
+              - name: testo
+                label: "Testo"
+                type: text
+          - name: consulenza_titolo
+            label: "Invito alla consulenza: titolo"
+            type: string
+            description: "Compare in fondo a quasi tutte le pagine."
+          - name: consulenza_testo
+            label: "Invito alla consulenza: testo"
+            type: text
+      - name: chi_sono
+        label: "Pagina Chi sono"
+        type: object
+        fields:
+          - name: titolo
+            label: "Titolo"
+            type: string
+            description: "Di solito il tuo nome."
+          - name: sottotitolo
+            label: "Frase sotto il titolo"
+            type: string
+          - name: storia
+            label: "La tua storia"
+            type: text
+            description: "Lascia una riga vuota tra un paragrafo e l'altro. Se resta vuota il sito mostra 'Sezione in preparazione'."
+          - name: approccio_titolo
+            label: "Approccio: titolo della sezione"
+            type: string
+          - name: approccio
+            label: "Approccio: principi"
+            type: object
+            list:
+              max: 6
+              collapsible:
+                collapsed: true
+                summary: "{fields.titolo}"
+            description: "Ideale tre principi. Se la lista è vuota la sezione non compare."
+            fields:
+              - name: titolo
+                label: "Titolo"
+                type: string
+              - name: testo
+                label: "Testo"
+                type: text
+          - name: certificazioni
+            label: "Certificazioni"
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.nome}"
+            description: "Una voce per ogni certificazione. Se la lista è vuota la sezione non compare."
+            fields:
+              - name: nome
+                label: "Nome della certificazione"
+                type: string
+              - name: ente
+                label: "Ente che l'ha rilasciata"
+                type: string
+              - name: anno
+                label: "Anno"
+                type: string
+                description: "Per esempio **2024**."
+      - name: servizi
+        label: "Pagina Servizi"
+        type: object
+        fields:
+          - name: titolo
+            label: "Titolo"
+            type: string
+          - name: intro
+            label: "Testo introduttivo"
+            type: text
+          - name: nota_prezzi
+            label: "Nota sui prezzi"
+            type: text
+            description: "Compare sotto l'elenco dei servizi."
+          - name: elenco
+            label: "Servizi"
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.nome}"
+            description: "Ogni servizio ha la sua scheda. I campi vuoti non compaiono sul sito."
+            fields:
+              - name: nome
+                label: "Nome del servizio"
+                type: string
+                required: true
+              - name: icona
+                label: "Icona"
+                type: select
+                options:
+                  values:
+                    - value: online
+                      label: "Online (computer)"
+                    - value: sala
+                      label: "In presenza (manubrio)"
+              - name: per_chi
+                label: "Per chi è"
+                type: text
+                description: "Una frase. Compare anche nella pagina iniziale."
+              - name: descrizione
+                label: "Descrizione"
+                type: text
+                description: "Lascia una riga vuota tra un paragrafo e l'altro."
+              - name: include
+                label: "Cosa comprende"
+                type: string
+                list: true
+                description: "Una voce per riga, per esempio **Programma personalizzato**."
+              - name: modalita
+                label: "Come funziona"
+                type: text
+          - name: domande
+            label: "Domande frequenti"
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.domanda}"
+            description: "Facoltative. Se la lista è vuota la sezione non compare."
+            fields:
+              - name: domanda
+                label: "Domanda"
+                type: string
+              - name: risposta
+                label: "Risposta"
+                type: text
+      - name: consulenza
+        label: "Pagina Consulenza gratuita"
+        type: object
+        fields:
+          - name: titolo
+            label: "Titolo"
+            type: string
+          - name: intro
+            label: "Testo introduttivo"
+            type: text
+          - name: passi
+            label: "Come funziona (passaggi)"
+            type: object
+            list:
+              max: 4
+              collapsible:
+                collapsed: true
+                summary: "{fields.titolo}"
+            fields:
+              - name: titolo
+                label: "Titolo"
+                type: string
+              - name: testo
+                label: "Testo"
+                type: text
+      - name: contatti
+        label: "Pagina Contatti"
+        type: object
+        fields:
+          - name: titolo
+            label: "Titolo"
+            type: string
+          - name: intro
+            label: "Testo introduttivo"
+            type: text
+          - name: messaggio_whatsapp
+            label: "Messaggio WhatsApp già scritto"
+            type: string
+            description: "Il testo che compare già pronto quando qualcuno apre WhatsApp dal sito."
+      - name: seo
+        label: "Google e anteprime (avanzato)"
+        type: object
+        description: "Titolo e descrizione che compaiono su Google e quando si condivide un link. Cambiali solo se serve."
+        fields:
+          - { name: home_titolo, label: "Home: titolo", type: string }
+          - { name: home_descrizione, label: "Home: descrizione", type: text }
+          - { name: chi_sono_titolo, label: "Chi sono: titolo", type: string }
+          - { name: chi_sono_descrizione, label: "Chi sono: descrizione", type: text }
+          - { name: servizi_titolo, label: "Servizi: titolo", type: string }
+          - { name: servizi_descrizione, label: "Servizi: descrizione", type: text }
+          - { name: consulenza_titolo, label: "Consulenza: titolo", type: string }
+          - { name: consulenza_descrizione, label: "Consulenza: descrizione", type: text }
+          - { name: contatti_titolo, label: "Contatti: titolo", type: string }
+          - { name: contatti_descrizione, label: "Contatti: descrizione", type: text }
+

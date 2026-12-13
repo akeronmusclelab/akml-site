@@ -1,0 +1,94 @@
+{
+  "seo": {
+    "home_titolo": "Akeron Muscle Lab · Personal trainer e coaching online",
+    "home_descrizione": "Alessandro Porcari, personal trainer e coach online di Akeron Muscle Lab. Si comincia con una chiamata conoscitiva gratuita.",
+    "chi_sono_titolo": "Chi sono · Akeron Muscle Lab",
+    "chi_sono_descrizione": "La storia, l'approccio e le certificazioni di Alessandro Porcari, personal trainer di Akeron Muscle Lab.",
+    "servizi_titolo": "Servizi · Akeron Muscle Lab",
+    "servizi_descrizione": "Coaching online e personal training con Alessandro Porcari. I costi si definiscono nella chiamata gratuita.",
+    "consulenza_titolo": "Consulenza gratuita · Akeron Muscle Lab",
+    "consulenza_descrizione": "Prenota la chiamata conoscitiva gratuita con Alessandro Porcari di Akeron Muscle Lab.",
+    "contatti_titolo": "Contatti · Akeron Muscle Lab",
+    "contatti_descrizione": "Scrivi ad Alessandro Porcari di Akeron Muscle Lab: email, WhatsApp e social."
+  },
+  "home": {
+    "hero_titolo": "Personal trainer e coaching online, su misura per te.",
+    "hero_testo": "Mi chiamo Alessandro Porcari e alleno con Akeron Muscle Lab, di persona e a distanza. Si parte da una chiamata gratuita: obiettivi, tempo a disposizione, punto di partenza.",
+    "chi_titolo": "Alessandro Porcari, il coach dietro Akeron Muscle Lab.",
+    "chi_testo": "Storia, metodo e certificazioni sono raccolti nella pagina dedicata.",
+    "servizi_titolo": "Due modi di allenarsi insieme.",
+    "servizi_testo": "In presenza o a distanza: il percorso si costruisce sulla tua settimana, non su una scheda uguale per tutti.",
+    "perche_titolo": "Cosa trovi lavorando con me.",
+    "perche_motivi": [
+      {
+        "titolo": "Prima ascolto, poi propongo",
+        "testo": "Un breve questionario e una chiamata servono a capire da dove parti e dove vuoi arrivare, prima di parlare di programmi."
+      },
+      {
+        "titolo": "Costi chiari, detti a voce",
+        "testo": "Niente listini da decifrare: durata e costo del percorso li definiamo insieme nella chiamata."
+      },
+      {
+        "titolo": "Di persona o online",
+        "testo": "Personal training di persona oppure coaching a distanza, con lo stesso metodo e le stesse verifiche."
+      }
+    ],
+    "consulenza_titolo": "La prima chiamata è gratuita.",
+    "consulenza_testo": "Ci conosciamo, parliamo dei tuoi obiettivi e capisci se il mio modo di lavorare fa per te. Nessun impegno."
+  },
+  "chi_sono": {
+    "titolo": "Alessandro Porcari",
+    "sottotitolo": "Personal trainer e coach online, fondatore di Akeron Muscle Lab.",
+    "storia": "",
+    "approccio_titolo": "Il mio approccio",
+    "approccio": [],
+    "certificazioni": []
+  },
+  "servizi": {
+    "titolo": "Servizi",
+    "intro": "Due percorsi, un unico metodo. Quale sia il più adatto lo decidiamo insieme nella chiamata gratuita.",
+    "nota_prezzi": "I costi non sono pubblicati: li definiamo nella chiamata, in base al percorso.",
+    "elenco": [
+      {
+        "nome": "Coaching online",
+        "icona": "online",
+        "per_chi": "",
+        "descrizione": "",
+        "include": [],
+        "modalita": ""
+      },
+      {
+        "nome": "Personal training",
+        "icona": "sala",
+        "per_chi": "",
+        "descrizione": "",
+        "include": [],
+        "modalita": ""
+      }
+    ],
+    "domande": []
+  },
+  "consulenza": {
+    "titolo": "Consulenza gratuita",
+    "intro": "Una chiamata conoscitiva per capire obiettivi, tempi e punto di partenza. È gratuita e senza impegno.",
+    "passi": [
+      {
+        "titolo": "Compila il questionario",
+        "testo": "Poche domande su obiettivi, esperienza e disponibilità, così la chiamata parte già dal concreto."
+      },
+      {
+        "titolo": "Scegli giorno e ora",
+        "testo": "Prenoti la chiamata nel calendario, nell'orario che ti è più comodo."
+      },
+      {
+        "titolo": "Ricevi la proposta",
+        "testo": "Dopo la chiamata ti propongo il percorso più adatto, con durata e costo."
+      }
+    ]
+  },
+  "contatti": {
+    "titolo": "Contatti",
+    "intro": "Per domande, informazioni o per fissare la consulenza gratuita scrivimi dove preferisci.",
+    "messaggio_whatsapp": "Ciao Alessandro, ti scrivo dal sito di Akeron Muscle Lab."
+  }
+}

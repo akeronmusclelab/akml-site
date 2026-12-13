@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.taste-skill/
+.DS_Store
+# Listino privato: non deve mai finire nel repository (che con GitHub Pages può essere pubblico)
+immagini/**/PRIVATO*
