@@ -596,7 +596,7 @@ html:not(.js) .float { opacity: 1; transform: none; pointer-events: auto; }
   .hero-type h1 { font-size: clamp(56px, 6.2vw, 92px); max-width: 13ch; }
   .hero-type .lead { max-width: 44ch; }
   .hero-mark { display: grid; place-items: center; grid-column: 9 / -1; align-self: center; }
-  .hero-mark img { width: 100%; max-width: 420px; height: auto; -webkit-mask-image: radial-gradient(closest-side, #000 80%, transparent 100%); mask-image: radial-gradient(closest-side, #000 80%, transparent 100%); }
+  .hero-mark img { width: 100%; max-width: 440px; height: auto; filter: drop-shadow(0 0 48px rgb(255 91 31 / 0.14)); }
 }
 
 /* ---------- Servizi: schede di allenamento ---------- */
@@ -773,3 +773,4 @@ html:not(.js) .float { opacity: 1; transform: none; pointer-events: auto; }
 /* Le sezioni della home con le schede crescono col contenuto */
 [data-page="home"] .sec.chi { min-height: 0; padding-block: clamp(80px, 9vw, 136px); }
 .barbell { overflow: hidden; }
+@media (min-width: 1024px) { .hero-type > .wrap.hero-grid { display: grid; } .hero-mark { place-items: center end; } .hero-mark img { width: min(100%, 440px); } }

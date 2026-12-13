@@ -93,7 +93,7 @@ function header(lang, key) {
   return `<header class="hd" data-hd>
  <div class="wrap hd-in">
   <a class="brand" href="${rel(from, PAGES.home[lang])}" aria-label="${esc(C.marchio)}, home">
-   <img src="${rel(from, 'assets/img/logo-96.webp')}" width="40" height="40" alt="">
+   <img src="${rel(from, 'assets/img/logo-mark.svg')}" width="40" height="40" alt="">
    <span>${esc(C.marchio)}</span>
   </a>
   <nav class="nav" aria-label="${esc(u.mainNav)}">${items.map(link).join('')}</nav>
@@ -116,7 +116,7 @@ function footer(lang, key) {
   return `<footer class="ft">
  <div class="wrap ft-grid">
   <div class="ft-brand">
-   <img src="${rel(from, 'assets/img/logo-192.webp')}" width="72" height="72" alt="" loading="lazy">
+   <img src="${rel(from, 'assets/img/logo.svg')}" width="72" height="72" alt="" loading="lazy">
    <p><strong>${esc(C.marchio)}</strong><br>${esc(C.nome)} · ${esc(u.footerLine)}</p>
   </div>
   <div>
@@ -201,7 +201,7 @@ function home(lang) {
    <div class="actions">${btn(rel(from, PAGES.consulenza[lang]), u.bookCall)}${contactAction(lang, from)}</div>
   </div>
   <div class="hero-mark" aria-hidden="true">
-   <img src="${rel(from, 'assets/img/logo-400.webp')}" width="400" height="400" alt="" fetchpriority="high">
+   <img src="${rel(from, 'assets/img/logo.svg')}" width="400" height="400" alt="" fetchpriority="high">
   </div>
  </div>
 </section>
@@ -476,6 +476,7 @@ ${PAGES[key] ? `<meta property="og:url" content="${abs(PAGES[key][lang])}">` : '
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(C.marchio)}, coaching online &amp; personal trainer">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="${rel(from, 'assets/img/logo-mark.svg')}" type="image/svg+xml">
 <link rel="icon" href="${rel(from, 'assets/img/favicon-32.png')}" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="${rel(from, 'assets/img/apple-touch-icon.png')}">
 <link rel="manifest" href="${rel(from, 'site.webmanifest')}">
@@ -502,7 +503,7 @@ ${key === 'home' ? `<script type="application/ld+json">${JSON.stringify({ '@cont
     const [a, b] = [p(i), p(i + 1)];
     return `<line style="--i:${i}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`;
   }).join('')}</g></svg>
-  <img src="${rel(from, 'assets/img/logo-192.webp')}" width="96" height="96" alt="">
+  <img src="${rel(from, 'assets/img/logo.svg')}" width="96" height="96" alt="">
  </div>
  <p class="intro-name">${esc(C.marchio)}</p>
 </div>

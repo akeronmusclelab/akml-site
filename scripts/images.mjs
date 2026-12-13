@@ -8,6 +8,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 
 const SRC = 'immagini/AKML_Graphics/';
 const OUT = 'src/static/img/';
+const SRC_LOGO = OUT;
 
 // name: [file sorgente, ritaglio {left, top, width, height} o null, larghezze, regolazioni]
 const PHOTOS = {
@@ -55,31 +56,17 @@ for (const [name, [file, crop, widths, adj]] of Object.entries(PHOTOS)) {
 await sharp(SRC + 'akml_banner_copertina.png').removeAlpha()
   .resize({ width: 1200, height: 630, fit: 'cover' }).jpeg({ quality: 82, mozjpeg: true }).toFile(OUT + 'og.jpg');
 
-// Logo: il PNG ha il fondo nero pieno. Lo trasformiamo in un'immagine con
-// trasparenza (alfa = canale più luminoso) così il neon si posa su qualsiasi grigio.
+// Logo: vettoriale ricostruito (scripts/logo.mjs). Da qui le icone in PNG.
 {
-  const { data, info } = await sharp(SRC + 'logo_akml_finale_HD.png')
-    .extract({ left: 90, top: 90, width: 844, height: 844 }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
-  const out = Buffer.alloc(info.width * info.height * 4);
-  for (let i = 0, j = 0; i < data.length; i += 3, j += 4) {
-    const r = data[i], g = data[i + 1], b = data[i + 2];
-    const a = Math.max(r, g, b);
-    const k = a ? 255 / a : 0;
-    out[j] = Math.min(255, r * k); out[j + 1] = Math.min(255, g * k); out[j + 2] = Math.min(255, b * k);
-    out[j + 3] = a < 14 ? 0 : a;
+  const mark = SRC_LOGO + 'logo-mark.svg', full = SRC_LOGO + 'logo.svg';
+  await sharp(full, { density: 600 }).resize(192).png().toFile(OUT + 'logo-192.png');
+  await sharp(mark, { density: 600 }).resize(32).png().toFile(OUT + 'favicon-32.png');
+  // Icone del telefono: fondo pieno (iOS non vuole trasparenze), logo completo.
+  for (const [file, size] of [['apple-touch-icon.png', 180], ['icon-512.png', 512]]) {
+    const logo = await sharp(full, { density: 600 }).resize(Math.round(size * 0.86)).png().toBuffer();
+    await sharp({ create: { width: size, height: size, channels: 3, background: '#0D0F11' } })
+      .composite([{ input: logo, gravity: 'center' }]).png({ compressionLevel: 9, palette: true }).toFile(OUT + file);
   }
-  const logo = sharp(out, { raw: { width: info.width, height: info.height, channels: 4 } });
-  for (const w of [96, 192, 400]) {
-    await logo.clone().resize({ width: w }).webp({ quality: 85, alphaQuality: 90 }).toFile(`${OUT}logo-${w}.webp`);
-  }
-  await logo.clone().resize({ width: 192 }).png().toFile(`${OUT}logo-192.png`);
-}
-
-// Favicon e icone per telefono (logo su fondo ferro).
-for (const [file, size] of [['favicon-32.png', 32], ['apple-touch-icon.png', 180], ['icon-512.png', 512]]) {
-  await sharp(SRC + 'logo_akml_finale_HD.png').removeAlpha()
-    .extract({ left: 120, top: 120, width: 784, height: 784 })
-    .resize({ width: size }).png().toFile(OUT + file);
 }
 
 await writeFile(OUT + 'manifest.json', JSON.stringify(manifest, null, 1));
