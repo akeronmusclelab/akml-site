@@ -83,8 +83,18 @@
     loaded(img, () => requestAnimationFrame(() => box.classList.add('is-developed')));
   });
 
+  // Nastro scorrevole: pulsante pausa (obbligatorio per contenuti che si muovono più di 5 s).
+  document.querySelectorAll('[data-ticker]').forEach((t) => {
+    const b = t.querySelector('[data-ticker-btn]');
+    b?.addEventListener('click', () => {
+      const paused = t.toggleAttribute('data-paused');
+      b.setAttribute('aria-pressed', String(paused));
+      b.setAttribute('aria-label', paused ? b.dataset.lPlay : b.dataset.lPause);
+    });
+  });
+
   // Entrate allo scroll: una volta sola per blocco.
-  const items = document.querySelectorAll('[data-reveal]');
+  const items = document.querySelectorAll('[data-reveal], [data-bar]');
   if (!('IntersectionObserver' in window)) { items.forEach((el) => el.classList.add('is-in')); return; }
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) {

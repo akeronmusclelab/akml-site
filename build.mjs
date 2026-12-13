@@ -160,9 +160,37 @@ function closeBand(lang, from) {
 
 const pending = (lang) => `<p class="pending">${esc(UI[lang].pending)}</p>`;
 
+
+// ---------- componenti "palestra" ----------
+const HEX = '<path d="M32 3 57 17.5v29L32 61 7 46.5v-29Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M32 11 50 21.5v21L32 53 14 42.5v-21Z" fill="none" stroke="currentColor" stroke-width="1" opacity=".45"/>';
+// Disco esagonale (come il logo) con dentro un'icona o un numero.
+const plate = (inner, cls = '') => `<span class="plate ${cls}" aria-hidden="true"><svg class="plate-hex" viewBox="0 0 64 64" width="64" height="64">${HEX}</svg>${inner}</span>`;
+// Bilanciere usato come separatore: i dischi si caricano quando entra nello schermo.
+const barbell = (cls = '') => `<div class="barbell ${cls}" aria-hidden="true" data-bar>
+   <span class="bb-side bb-l"><i class="p1"></i><i class="p2"></i><i class="p3"></i><i class="cl"></i></span>
+   <span class="bb-bar"></span>
+   <span class="bb-side bb-r"><i class="cl"></i><i class="p3"></i><i class="p2"></i><i class="p1"></i></span>
+  </div>`;
+// Righe da registro di allenamento. rows: [[voce, html già sicuro]]
+const logTable = (rows) => (rows.length ? `<table class="log"><tbody>${rows.map(([k, v], i) => `<tr style="--r:${i}"><th scope="row">${esc(k)}</th><td>${v}</td></tr>`).join('')}</tbody></table>` : '');
+const schedaRows = (x) => (x.scheda || []).filter((r) => has(r.voce)).map((r) => [r.voce, esc(r.dettaglio)]);
+// Nastro scorrevole stile tabellone della palestra.
+function ticker(lang) {
+  const u = UI[lang], s = T[lang].servizi;
+  const words = [...(s.elenco || []).filter((x) => has(x.nome)).map((x) => x.nome), u.firstFree, u.where, C.marchio];
+  const row = words.map((w) => `<span>${esc(w)}</span><svg class="tk-hex" viewBox="0 0 64 64" width="18" height="18" aria-hidden="true">${HEX}</svg>`).join('');
+  return `<div class="ticker" data-ticker>
+ <div class="ticker-track" aria-hidden="true"><div class="ticker-row">${row}</div><div class="ticker-row">${row}</div></div>
+ <p class="sr">${esc(words.join(' · '))}</p>
+ <button class="ticker-btn" type="button" data-ticker-btn aria-pressed="false" aria-label="${esc(u.tickerPause)}" data-l-pause="${esc(u.tickerPause)}" data-l-play="${esc(u.tickerPlay)}"><span class="tk-pause" aria-hidden="true"></span></button>
+</div>`;
+}
+
 // ---------- pagine ----------
 function home(lang) {
   const u = UI[lang], h = T[lang].home, from = PAGES.home[lang], s = T[lang].servizi;
+  const list = (s.elenco || []).filter((x) => has(x.nome));
+  const reasons = (h.perche_motivi || []).filter((m) => has(m.titolo));
   return `
 <section class="hero hero-type" aria-labelledby="h1">
  <div class="wrap hero-grid">
@@ -172,43 +200,53 @@ function home(lang) {
    <p class="lead">${esc(h.hero_testo)}</p>
    <div class="actions">${btn(rel(from, PAGES.consulenza[lang]), u.bookCall)}${contactAction(lang, from)}</div>
   </div>
-  <div class="hero-mark" data-enter-media aria-hidden="true">
+  <div class="hero-mark" aria-hidden="true">
    <img src="${rel(from, 'assets/img/logo-400.webp')}" width="400" height="400" alt="" fetchpriority="high">
   </div>
  </div>
 </section>
+${ticker(lang)}
 
 <section class="sec chi" aria-labelledby="chi-h">
  <div class="wrap split">
-  <div class="split-media" data-reveal>${photo(from, 'hero', { sizes: '(min-width: 1024px) 46vw, 100vw', alt: lang === 'it' ? `${C.nome} in canotta ocra davanti allo sfondo in acciaio con il logo ${C.marchio}` : `${C.nome} in a mustard tank top in front of the steel backdrop with the ${C.marchio} logo` })}</div>
-  <div class="split-text" data-reveal>
-   <h2 id="chi-h">${esc(h.chi_titolo)}</h2>
-   ${paras(h.chi_testo)}
-   <a class="more" href="${rel(from, PAGES.chi_sono[lang])}"><span>${esc(u.readStory)}</span>${icon('arrow')}</a>
+  <div class="split-media" data-reveal>${photo(from, 'hero', { sizes: '(min-width: 1024px) 40vw, 100vw', alt: lang === 'it' ? `${C.nome} in canotta ocra davanti allo sfondo in acciaio con il logo ${C.marchio}` : `${C.nome} in a mustard tank top in front of the steel backdrop with the ${C.marchio} logo` })}</div>
+  <div class="split-text">
+   <h2 id="chi-h" data-reveal>${esc(h.chi_titolo)}</h2>
+   <div data-reveal>${paras(h.chi_testo)}</div>
+   <article class="scheda scheda-id" data-reveal>
+    <span class="clip" aria-hidden="true"></span>
+    <header class="scheda-hd">${plate('<b class="plate-txt">AK</b>')}<p class="scheda-k">${esc(u.idCard)}</p></header>
+    ${logTable([[u.idName, esc(C.nome)], [u.idRole, esc(u.idRoleValue)], [u.idWhere, esc(u.where)], [u.idBrand, esc(C.marchio)]])}
+    <a class="more" href="${rel(from, PAGES.chi_sono[lang])}"><span>${esc(u.readStory)}</span>${icon('arrow')}</a>
+   </article>
   </div>
  </div>
 </section>
 
 <section class="sec svc" aria-labelledby="svc-h">
- <div class="wrap svc-grid">
-  <div class="svc-intro" data-reveal>
-   <h2 id="svc-h">${esc(h.servizi_titolo)}</h2>
-   ${paras(h.servizi_testo)}
-   <a class="more" href="${rel(from, PAGES.servizi[lang])}"><span>${esc(u.seeServices)}</span>${icon('arrow')}</a>
+ <div class="wrap">
+  <div class="svc-head">
+   <h2 id="svc-h" data-reveal>${esc(h.servizi_titolo)}</h2>
+   <div data-reveal>${paras(h.servizi_testo)}<a class="more" href="${rel(from, PAGES.servizi[lang])}"><span>${esc(u.seeServices)}</span>${icon('arrow')}</a></div>
   </div>
-  <ul class="svc-list" data-reveal>
-   ${(s.elenco || []).filter((x) => has(x.nome)).map((x) => `<li><a class="svc-row" href="${rel(from, PAGES.servizi[lang])}#${slug(x.nome)}">
-    <span class="svc-ico">${icon(x.icona === 'sala' ? 'sala' : 'online')}</span>
-    <span class="svc-txt"><strong>${esc(x.nome)}</strong><span>${esc(has(x.per_chi) ? x.per_chi : has(x.descrizione) ? String(x.descrizione).split(/\n/)[0] : u.serviceFallback)}</span></span>
-    ${icon('arrow')}</a></li>`).join('')}
-  </ul>
+  ${barbell()}
+  <div class="schede">
+   ${list.map((x) => `<article class="scheda" data-reveal>
+    <span class="clip" aria-hidden="true"></span>
+    <header class="scheda-hd">${plate(icon(x.icona === 'sala' ? 'sala' : 'online'))}<h3>${esc(x.nome)}</h3></header>
+    ${logTable(schedaRows(x).slice(0, 2)) || `<p class="muted">${esc(u.serviceFallback)}</p>`}
+    <a class="more" href="${rel(from, PAGES.servizi[lang])}#${slug(x.nome)}"><span>${esc(u.seeDetails)}</span>${icon('arrow')}</a>
+   </article>`).join('')}
+  </div>
  </div>
 </section>
 
 <section class="sec why light" aria-labelledby="why-h">
  <div class="wrap why-in">
   <h2 id="why-h" data-reveal>${esc(h.perche_titolo)}</h2>
-  <dl class="reasons" data-reveal>${(h.perche_motivi || []).filter((m) => has(m.titolo)).map((m) => `<div><dt>${esc(m.titolo)}</dt><dd>${esc(m.testo)}</dd></div>`).join('')}</dl>
+  <ol class="serie" data-reveal>${reasons.map((m, i) => `<li style="--i:${i}">
+   <div class="serie-hd">${plate(`<b class="plate-txt">${i + 1}</b>`)}<span class="serie-k">${esc(u.set)} ${i + 1}</span></div>
+   <h3>${esc(m.titolo)}</h3><p>${esc(m.testo)}</p></li>`).join('')}</ol>
  </div>
 </section>
 ${closeBand(lang, from)}`;
@@ -223,6 +261,14 @@ function chiSono(lang) {
   const ce = (c.certificazioni || []).filter((x) => has(x.nome));
   if (ce.length) blocks.push(`<section class="sec" aria-labelledby="ce-h"><div class="wrap prose-grid"><h2 id="ce-h" data-reveal>${esc(u.certs)}</h2><ul class="certs" data-reveal>${ce.map((x) => `<li><strong>${esc(x.nome)}</strong><span>${esc([x.ente, x.anno].filter(has).join(' · '))}</span></li>`).join('')}</ul></div></section>`);
   if (!blocks.length) blocks.push(`<section class="sec" aria-labelledby="st-h"><div class="wrap prose-grid"><h2 id="st-h" data-reveal>${esc(u.story)}</h2><div class="prose" data-reveal>${pending(lang)}<a class="more" href="${rel(from, PAGES.contatti[lang])}"><span>${esc(u.contactCta)}</span>${icon('arrow')}</a></div></div></section>`);
+  const card = `<section class="sec idsec" aria-labelledby="id-h"><div class="wrap">${barbell()}<div class="id-grid">
+   <h2 id="id-h" data-reveal>${esc(u.idCard)}</h2>
+   <article class="scheda scheda-id" data-reveal><span class="clip" aria-hidden="true"></span>
+    <header class="scheda-hd">${plate('<b class="plate-txt">AK</b>')}<p class="scheda-k">${esc(C.marchio)}</p></header>
+    ${logTable([[u.idName, esc(C.nome)], [u.idRole, esc(u.idRoleValue)], [u.idWhere, esc(u.where)], [u.idBrand, esc(C.marchio)]])}
+    <a class="more" href="${rel(from, PAGES.consulenza[lang])}"><span>${esc(u.bookCall)}</span>${icon('arrow')}</a>
+   </article></div></div></section>`;
+  blocks.splice(1, 0, card);
   return `
 <section class="page-hero" aria-labelledby="h1">
  <div class="wrap hero-grid">
@@ -257,27 +303,22 @@ function servizi(lang) {
 
 <section class="sec schede-sec" aria-label="${esc(s.titolo)}">
  <div class="wrap">
-  <div class="barbell" aria-hidden="true" data-bar>
-   <span class="bb-side bb-l"><i class="p1"></i><i class="p2"></i><i class="p3"></i><i class="cl"></i></span>
-   <span class="bb-bar"></span>
-   <span class="bb-side bb-r"><i class="cl"></i><i class="p3"></i><i class="p2"></i><i class="p1"></i></span>
-  </div>
+  ${barbell()}
   <div class="schede">
    ${list.map((x) => `<article class="scheda" id="${slug(x.nome)}" data-reveal>
     <span class="clip" aria-hidden="true"></span>
     <header class="scheda-hd">
-     <span class="plate" aria-hidden="true"><svg class="plate-hex" viewBox="0 0 64 64" width="64" height="64"><path d="M32 3 57 17.5v29L32 61 7 46.5v-29Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M32 11 50 21.5v21L32 53 14 42.5v-21Z" fill="none" stroke="currentColor" stroke-width="1" opacity=".45"/></svg>${icon(x.icona === 'sala' ? 'sala' : 'online')}</span>
+     ${plate(icon(x.icona === 'sala' ? 'sala' : 'online'))}
      <h2>${esc(x.nome)}</h2>
     </header>
     ${has(x.descrizione) ? paras(x.descrizione) : ''}
     ${has(x.per_chi) ? `<p class="scheda-for"><strong>${esc(u.forWho)}:</strong> ${esc(x.per_chi)}</p>` : ''}
-    ${(x.scheda || []).filter((r) => has(r.voce)).length ? `<table class="log"><tbody>${(x.scheda || []).filter((r) => has(r.voce)).map((r) => `<tr><th scope="row">${esc(r.voce)}</th><td>${esc(r.dettaglio)}</td></tr>`).join('')}</tbody></table>` : (has(x.descrizione) ? '' : `<p class="muted">${esc(u.serviceFallback)}</p>`)}
+    ${logTable(schedaRows(x)) || (has(x.descrizione) ? '' : `<p class="muted">${esc(u.serviceFallback)}</p>`)}
     ${has(x.include) ? `<h3 class="scheda-sub">${esc(u.includes)}</h3><ul class="ticks">${(x.include || []).filter(has).map((i) => `<li>${icon('check')}${esc(i)}</li>`).join('')}</ul>` : ''}
     ${has(x.modalita) ? `<h3 class="scheda-sub">${esc(u.how)}</h3>${paras(x.modalita)}` : ''}
     <a class="more" href="${rel(from, PAGES.consulenza[lang])}"><span>${esc(u.bookCall)}</span>${icon('arrow')}</a>
    </article>`).join('')}
   </div>
-  <p class="note" data-reveal>${esc(s.nota_prezzi)}</p>
  </div>
 </section>
 ${faq.length ? `<section class="sec light" aria-labelledby="faq-h"><div class="wrap prose-grid"><h2 id="faq-h" data-reveal>${esc(u.faq)}</h2><div class="faq" data-reveal>${faq.map((d) => `<details><summary>${esc(d.domanda)}</summary>${paras(d.risposta)}</details>`).join('')}</div></div></section>` : ''}
@@ -310,18 +351,20 @@ function consulenza(lang) {
    <h1 id="h1">${esc(c.titolo)}</h1>
    <p class="lead">${esc(c.intro)}</p>
   </div>
-  <ol class="steps" data-reveal>${(c.passi || []).filter((p) => has(p.titolo)).map((p, i) => `<li><span class="step-n" aria-hidden="true">${i + 1}</span><h2>${esc(p.titolo)}</h2><p>${esc(p.testo)}</p></li>`).join('')}</ol>
+  <ol class="steps serie" data-reveal>${(c.passi || []).filter((p) => has(p.titolo)).map((p, i) => `<li style="--i:${i}"><div class="serie-hd">${plate(`<b class="plate-txt">${i + 1}</b>`)}<span class="serie-k">${esc(u.set)} ${i + 1}</span></div><h2>${esc(p.titolo)}</h2><p>${esc(p.testo)}</p></li>`).join('')}</ol>
  </div>
 </section>
 
 <section class="sec book" aria-labelledby="book-h">
  <div class="wrap book-grid">
   <div class="panel" data-reveal>
+   <span class="clip" aria-hidden="true"></span>
    <div class="panel-hd">${icon('calendar')}<h2 id="book-h">${esc(u.booking)}</h2>${tag}</div>
    ${calendarMock(lang)}
    <p class="panel-note">${esc(u.soonBooking)}</p>
   </div>
   <form class="panel form" aria-labelledby="form-h" data-reveal onsubmit="return false">
+   <span class="clip" aria-hidden="true"></span>
    <div class="panel-hd">${icon('email')}<h2 id="form-h">${esc(u.form)}</h2>${tag}</div>
    <fieldset disabled aria-describedby="form-note">
     <legend class="sr">${esc(u.form)}</legend>
@@ -359,8 +402,10 @@ function contatti(lang) {
   <div class="hero-text" data-enter>
    <h1 id="h1">${esc(c.titolo)}</h1>
    <p class="lead">${esc(c.intro)}</p>
-   <ul class="ch-list">${channels(lang).map((x) => chRow(x, lang)).join('')}</ul>
-   <a class="more" href="${rel(from, PAGES.consulenza[lang])}"><span>${esc(u.bookCall)}</span>${icon('arrow')}</a>
+   <div class="scheda scheda-ch"><span class="clip" aria-hidden="true"></span>
+    <ul class="ch-list">${channels(lang).map((x) => chRow(x, lang)).join('')}</ul>
+    <a class="more" href="${rel(from, PAGES.consulenza[lang])}"><span>${esc(u.bookCall)}</span>${icon('arrow')}</a>
+   </div>
   </div>
   <div class="hero-media" data-enter-media>
    ${photo(from, 'contatti', { eager: true, sizes: '(min-width: 1024px) 46vw, 100vw', alt: lang === 'it' ? `${C.nome} a figura intera sotto il logo ${C.marchio}` : `${C.nome}, full figure, under the ${C.marchio} logo`, ratio: '4 / 5' })}

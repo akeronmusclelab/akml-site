@@ -653,3 +653,123 @@ html:not(.js) .float { opacity: 1; transform: none; pointer-events: auto; }
   .scheda:hover .plate-hex { transform: none; }
 }
 .page-hero-wide { padding-bottom: 0; }
+
+/* =====================================================================
+   Linguaggio "palestra" su tutto il sito: dischi, bilancieri, schede
+   ===================================================================== */
+
+/* Disco esagonale: icona o numero dentro */
+.plate-txt { position: relative; font: 600 20px/1 var(--f-display); letter-spacing: -0.02em; color: var(--brace); }
+.light .plate { color: var(--brace-scura); }
+.light .plate-txt { color: var(--brace-scura); }
+.js [data-reveal] .plate-hex { opacity: 0; transform: rotate(-90deg) scale(0.9); }
+.js [data-reveal].is-in .plate-hex { opacity: 1; transform: none; transition: opacity 500ms var(--ease-out), transform 900ms var(--ease-out); transition-delay: calc(var(--i, 0) * 90ms + 120ms); }
+.js [data-reveal].is-in .scheda:hover .plate-hex, .js .scheda[data-reveal].is-in:hover .plate-hex { transform: rotate(30deg); transition-delay: 0ms; transition-duration: 420ms; }
+
+/* Bilanciere: la barra si allunga dal centro, poi si caricano i dischi */
+.js [data-bar] .bb-bar { transform: scaleX(0.15); opacity: 0; }
+.js [data-bar].is-in .bb-bar { transform: none; opacity: 1; transition: transform 700ms var(--ease-in-out), opacity 300ms ease; }
+.js [data-bar].is-in .bb-side { transition-delay: 380ms; }
+.bb-side .p1 { box-shadow: 0 0 0 0 rgb(255 91 31 / 0); }
+
+/* Scheda: righe del registro che entrano una dopo l'altra */
+.js .scheda[data-reveal] .log tr, .js [data-reveal] .scheda .log tr { opacity: 0; transform: translateX(-10px); }
+.js .scheda[data-reveal].is-in .log tr, .js [data-reveal].is-in .scheda .log tr { opacity: 1; transform: none; transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out); transition-delay: calc(var(--r) * 70ms + 260ms); }
+.scheda-k { margin: 0; font: 500 15px/1.3 var(--f-text); color: var(--cenere); }
+.scheda h3 { margin: 0; font: 500 clamp(26px, 2.4vw, 34px)/1.05 var(--f-display); letter-spacing: -0.02em; }
+.scheda-hd .plate { width: 56px; height: 56px; }
+
+/* Nastro scorrevole stile tabellone */
+.ticker { position: relative; overflow: hidden; border-block: 1px solid var(--acciaio); background: var(--ferro-2); padding: 18px 0; }
+.ticker-track { display: flex; width: max-content; }
+.ticker-row { display: flex; align-items: center; gap: 28px; padding-right: 28px; flex: none; }
+.ticker-row span { font: 500 clamp(22px, 2.6vw, 34px)/1 var(--f-display); letter-spacing: -0.015em; white-space: nowrap; color: var(--osso); }
+.ticker-row span:nth-of-type(odd) { color: transparent; -webkit-text-stroke: 1px var(--cenere); }
+.tk-hex { color: var(--brace); flex: none; }
+.js .ticker-track { animation: tick 38s linear infinite; }
+.ticker[data-paused] .ticker-track { animation-play-state: paused; }
+@media (hover: hover) and (pointer: fine) { .ticker:hover .ticker-track { animation-play-state: paused; } }
+@keyframes tick { to { transform: translateX(-50%); } }
+.ticker-btn {
+  position: absolute; right: max(12px, env(safe-area-inset-right)); top: 50%; margin-top: -22px; width: 44px; height: 44px;
+  display: grid; place-items: center; border-radius: var(--r); border: 1px solid var(--acciaio); background: var(--ferro); color: var(--osso); cursor: pointer;
+  transition: background-color 200ms ease, transform 160ms var(--ease-out);
+}
+.ticker-btn:active { transform: scale(0.95); }
+.tk-pause { width: 10px; height: 12px; border-inline: 3px solid currentColor; }
+.ticker[data-paused] .tk-pause { width: 0; height: 0; border-inline: 0; border-left: 10px solid currentColor; border-block: 6px solid transparent; margin-left: 3px; }
+@media (hover: hover) and (pointer: fine) { .ticker-btn:hover { background: var(--grafite); } }
+
+/* Home: chi sono con scheda del coach */
+.chi .split-text h2 { margin-bottom: 0.4em; }
+.chi .split-text > div > p { color: var(--cenere); font-size: 18px; max-width: 48ch; }
+.scheda-id { margin-top: 28px; }
+.chi .ph { aspect-ratio: 4 / 5; }
+
+/* Home: servizi come schede */
+.svc-head { display: grid; gap: 8px 24px; margin-bottom: 8px; }
+.svc-head p { color: var(--cenere); font-size: 18px; max-width: 46ch; }
+@media (min-width: 1024px) {
+  .svc-head { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; }
+  .svc-head > h2 { grid-column: 1 / span 6; margin: 0; }
+  .svc-head > div { grid-column: 8 / -1; }
+}
+.svc .barbell { margin-block: clamp(32px, 5vw, 56px); }
+
+/* Serie numerate (perché sceglierti, passi della consulenza) */
+.serie { display: grid; gap: 0; margin-top: 32px; counter-reset: none; }
+.serie > li { padding: 24px 0; border-top: 1px solid var(--rule-light); }
+.serie-hd { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.serie-hd .plate { width: 56px; height: 56px; }
+.serie-k { font-size: 14.5px; font-weight: 500; color: var(--sabbia-mut); }
+.serie h3, .steps.serie h2 { font: 500 clamp(22px, 2vw, 28px)/1.15 var(--f-display); letter-spacing: -0.01em; margin: 0 0 8px; }
+.serie p { margin: 0; color: var(--sabbia-mut); max-width: 44ch; }
+@media (min-width: 768px) { .serie { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; } }
+.js .serie[data-reveal] > li { opacity: 0; transform: translateY(14px); }
+.js .serie[data-reveal].is-in > li { opacity: 1; transform: none; transition: opacity 520ms var(--ease-out), transform 520ms var(--ease-out); transition-delay: calc(var(--i) * 90ms); }
+.js .serie[data-reveal] { opacity: 1; transform: none; }
+
+/* Consulenza: passi su fondo scuro */
+.steps.serie > li { border-color: var(--acciaio); }
+.steps.serie .serie-k, .steps.serie p { color: var(--cenere); }
+.panel { position: relative; }
+.panel .clip, .scheda-ch .clip { display: block; }
+.panel .clip { position: absolute; top: -9px; left: 50%; width: 84px; height: 18px; margin-left: -42px; border-radius: 6px; background: var(--acciaio); border: 1px solid #4a4c51; }
+.panel .clip::after { content: ""; position: absolute; left: 50%; top: 5px; width: 24px; height: 6px; margin-left: -12px; border-radius: 3px; background: var(--ferro); }
+.panel { padding-top: clamp(28px, 3.5vw, 40px); }
+
+/* Chi sono: scheda del coach */
+.idsec { padding-top: clamp(40px, 6vw, 72px); }
+.id-grid { display: grid; gap: 24px; margin-top: clamp(32px, 5vw, 56px); }
+@media (min-width: 1024px) {
+  .id-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
+  .id-grid > h2 { grid-column: 1 / span 5; }
+  .id-grid > .scheda { grid-column: 7 / -1; }
+}
+
+/* Contatti dentro una scheda */
+.scheda-ch { margin-top: 32px; gap: 8px; max-width: 600px; }
+.scheda-ch .ch-list { margin-top: 0; border-bottom: 0; }
+.scheda-ch .ch:first-child, .scheda-ch li:first-child .ch { border-top: 0; }
+.contact .scheda-ch .more { margin-top: 8px; }
+
+/* Hero: il logo entra come un disco che viene caricato sul bilanciere */
+.js .hero-mark img { animation: plate-load 1300ms var(--ease-out) 120ms both; }
+@keyframes plate-load { from { opacity: 0; transform: rotate(-75deg) scale(0.86); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] .plate-hex, .js [data-reveal].is-in .plate-hex { transform: none; transition: opacity 240ms ease; }
+  .js .scheda[data-reveal] .log tr, .js [data-reveal] .scheda .log tr, .js .serie[data-reveal] > li { transform: none; }
+  .js .scheda[data-reveal].is-in .log tr, .js [data-reveal].is-in .scheda .log tr, .js .serie[data-reveal].is-in > li { transition: opacity 240ms ease; transition-delay: 0ms; }
+  .js [data-bar] .bb-bar { transform: none; }
+  .js .ticker-track { animation: none; }
+  .ticker-track { flex-wrap: wrap; width: auto; padding-inline: var(--gut); }
+  .ticker-row:nth-child(2), .ticker-btn { display: none; }
+  .ticker-row { flex-wrap: wrap; row-gap: 12px; }
+  .js .hero-mark img { animation: fade 400ms ease both; }
+}
+/* La prima schermata lascia vedere il nastro scorrevole in fondo */
+@media (min-width: 1024px) { .hero-type { height: calc(100svh - 72px); min-height: 600px; } }
+/* Le sezioni della home con le schede crescono col contenuto */
+[data-page="home"] .sec.chi { min-height: 0; padding-block: clamp(80px, 9vw, 136px); }
+.barbell { overflow: hidden; }
