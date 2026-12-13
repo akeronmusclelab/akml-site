@@ -93,6 +93,21 @@
     });
   });
 
+  // Omini: fanno una serie (3 ripetizioni) quando entrano nello schermo,
+  // e ne rifanno una se ci passi sopra col mouse. Fermi con "riduci movimento".
+  const omini = document.querySelectorAll('[data-omino]');
+  const rep = (el) => { el.classList.remove('go'); void el.offsetWidth; el.classList.add('go'); };
+  if ('IntersectionObserver' in window && !reduce.matches) {
+    const oo = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { setTimeout(() => rep(e.target), 350); oo.unobserve(e.target); }
+    }, { threshold: 0.6 });
+    omini.forEach((el) => {
+      oo.observe(el);
+      el.addEventListener('animationend', (ev) => { if (ev.target === el.querySelector('.o-main, .o-sq-up, .o-curl, .o-raise-l, .o-pump, .o-wave')) el.classList.remove('go'); });
+      if (matchMedia('(hover: hover) and (pointer: fine)').matches) el.addEventListener('mouseenter', () => { if (!el.classList.contains('go')) rep(el); });
+    });
+  }
+
   // Entrate allo scroll: una volta sola per blocco.
   const items = document.querySelectorAll('[data-reveal], [data-bar]');
   if (!('IntersectionObserver' in window)) { items.forEach((el) => el.classList.add('is-in')); return; }
