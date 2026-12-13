@@ -13,8 +13,9 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-  pages: write   # per chiedere a GitHub Pages di ripubblicare (vedi l'ultimo passo)
+  contents: write   # per salvare le pagine pronte in main
+  pages: write      # per pubblicare con GitHub Actions
+  id-token: write   # richiesto da actions/deploy-pages
 
 concurrency:
   group: pubblica-sito
@@ -23,6 +24,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -39,7 +43,6 @@ jobs:
           rm -f index.html 404.html sitemap.xml robots.txt site.webmanifest .nojekyll
           cp -r dist/. .
       - name: Salva se qualcosa è cambiato
-        id: salva
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -49,13 +52,16 @@ jobs:
           else
             git commit -m "Aggiorna le pagine del sito"
             git push
-            echo "cambiato=si" >> "$GITHUB_OUTPUT"
           fi
-      # GitHub non avvia la pubblicazione di Pages per i commit fatti da questo
-      # workflow (sono firmati con il GITHUB_TOKEN). Senza questo passo le modifiche
-      # fatte da Pages CMS resterebbero nel repository ma non andrebbero online.
-      - name: Chiedi a GitHub Pages di ripubblicare
-        if: steps.salva.outputs.cambiato == 'si'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent && echo "Pubblicazione richiesta."
+      # Funziona con tutte e due le impostazioni di Settings → Pages → Source:
+      # - "Deploy from a branch: main / (root)": pubblica GitHub dalle pagine
+      #   salvate qui sopra, e il passo seguente viene rifiutato senza danni;
+      # - "GitHub Actions": le pagine vengono pubblicate da questi passi.
+      - name: Prepara le pagine per GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - name: Pubblica con GitHub Actions
+        id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
