@@ -1,24 +1,24 @@
 {
   "seo": {
-    "home_titolo": "Akeron Muscle Lab · Personal trainer and online coaching",
-    "home_descrizione": "Alessandro Porcari, personal trainer and online coach at Akeron Muscle Lab. It all starts with a free intro call.",
-    "chi_sono_titolo": "About · Akeron Muscle Lab",
-    "chi_sono_descrizione": "The story, approach and certifications of Alessandro Porcari, personal trainer at Akeron Muscle Lab.",
-    "servizi_titolo": "Services · Akeron Muscle Lab",
+    "home_titolo": "Alessandro Porcari · Personal trainer and online coach",
+    "home_descrizione": "Alessandro Porcari, personal trainer: in-person training and online coaching. It all starts with a free intro call.",
+    "chi_sono_titolo": "About · Alessandro Porcari, personal trainer",
+    "chi_sono_descrizione": "The story, approach and certifications of Alessandro Porcari, personal trainer and online coach.",
+    "servizi_titolo": "Personal training and online coaching · Alessandro Porcari",
     "servizi_descrizione": "Online coaching and personal training with Alessandro Porcari. Pricing is agreed on the free call.",
-    "consulenza_titolo": "Free consultation · Akeron Muscle Lab",
-    "consulenza_descrizione": "Book a free intro call with Alessandro Porcari of Akeron Muscle Lab.",
-    "contatti_titolo": "Contact · Akeron Muscle Lab",
-    "contatti_descrizione": "Get in touch with Alessandro Porcari of Akeron Muscle Lab: email, WhatsApp and social."
+    "consulenza_titolo": "Free consultation · Alessandro Porcari",
+    "consulenza_descrizione": "Book a free intro call with Alessandro Porcari, personal trainer.",
+    "contatti_titolo": "Contact · Alessandro Porcari",
+    "contatti_descrizione": "Get in touch with Alessandro Porcari, personal trainer: email, WhatsApp and social."
   },
   "home": {
-    "hero_titolo": "Personal training and online coaching, built around you.",
-    "hero_testo": "I coach under Akeron Muscle Lab, in person and remotely. We start with a free call: your goals, the time you have, where you're starting from.",
+    "hero_titolo": "Every set has a reason. I'll tell you why.",
+    "hero_testo": "I'm Alessandro Porcari, a personal trainer. I coach in person or online, and it all starts with a free call: your goals, the time you have, where you're starting from.",
     "chi_titolo": "My name is Alessandro Porcari.",
-    "chi_testo": "I'm the coach behind Akeron Muscle Lab. My story, my method and my certifications are all on the about page.",
-    "servizi_titolo": "Two ways to train together.",
-    "servizi_testo": "In person or remote: the plan is shaped around your week, not a one-size-fits-all routine.",
-    "perche_titolo": "What working with me looks like.",
+    "chi_testo": "Akeron Muscle Lab is the name I gave my work. My story, my method and my certifications are on the about page.",
+    "servizi_titolo": "Next to you in the gym, or from a distance.",
+    "servizi_testo": "Your programme is written around your week, not photocopied from someone else’s.",
+    "perche_titolo": "Three rules I never skip.",
     "perche_motivi": [
       {
         "titolo": "I listen first, then plan",
@@ -29,23 +29,23 @@
         "testo": "No price lists to decode: we agree the length and cost of your plan together on the call."
       },
       {
-        "titolo": "In person or online",
+        "titolo": "Same method, wherever you train",
         "testo": "One-to-one sessions face to face, or coaching from a distance, with the same method and the same check-ins."
       }
     ],
-    "consulenza_titolo": "The first call is free.",
+    "consulenza_titolo": "First set: a free call.",
     "consulenza_testo": "We get to know each other, talk through your goals, and you see whether the way I work suits you. No strings attached."
   },
   "chi_sono": {
     "titolo": "Alessandro Porcari",
-    "sottotitolo": "Personal trainer and online coach, founder of Akeron Muscle Lab.",
+    "sottotitolo": "Personal trainer and online coach. Akeron Muscle Lab is the name of my work.",
     "storia": "",
-    "approccio_titolo": "My approach",
+    "approccio_titolo": "How I work",
     "approccio": [],
     "certificazioni": []
   },
   "servizi": {
-    "titolo": "Services",
+    "titolo": "How I train you",
     "intro": "Two ways in, one method. We'll work out which one fits you best on the free call.",
     "nota_prezzi": "Prices aren't published: we agree them on the call, based on your plan.",
     "elenco": [
@@ -105,7 +105,7 @@
     "domande": []
   },
   "consulenza": {
-    "titolo": "Free consultation",
+    "titolo": "Before we train, we talk.",
     "intro": "An intro call to understand your goals, timing and starting point. Free, and no commitment.",
     "passi": [
       {
@@ -123,8 +123,8 @@
     ]
   },
   "contatti": {
-    "titolo": "Contact",
+    "titolo": "Write to me.",
     "intro": "Questions, information, or ready to book your free call? Message me wherever suits you.",
-    "messaggio_whatsapp": "Hi Alessandro, I'm writing from the Akeron Muscle Lab website."
+    "messaggio_whatsapp": "Hi Alessandro, I found you through your website."
   }
 }

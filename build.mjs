@@ -92,9 +92,9 @@ function header(lang, key) {
   const sw = `<a class="lang" href="${rel(from, PAGES[key][o])}" hreflang="${o}" lang="${o}">${icon('globe')}<span>${u.switchShort}</span><span class="sr"> · ${esc(u.switchTo)}</span></a>`;
   return `<header class="hd" data-hd>
  <div class="wrap hd-in">
-  <a class="brand" href="${rel(from, PAGES.home[lang])}" aria-label="${esc(C.marchio)}, home">
+  <a class="brand" href="${rel(from, PAGES.home[lang])}" aria-label="${esc(C.nome)}, home">
    <img src="${rel(from, 'assets/img/logo-mark.svg')}" width="40" height="40" alt="">
-   <span>${esc(C.marchio)}</span>
+   <span>${esc(C.nome)}</span>
   </a>
   <nav class="nav" aria-label="${esc(u.mainNav)}">${items.map(link).join('')}</nav>
   <div class="hd-act">
@@ -117,7 +117,7 @@ function footer(lang, key) {
  <div class="wrap ft-grid">
   <div class="ft-brand">
    <img src="${rel(from, 'assets/img/logo.svg')}" width="72" height="72" alt="" loading="lazy">
-   <p><strong>${esc(C.marchio)}</strong><br>${esc(C.nome)} · ${esc(u.footerLine)}</p>
+   <p><strong>${esc(C.nome)}</strong><br>${esc(u.footerLine)} · ${esc(C.marchio)}</p>
   </div>
   <div>
    <h2 class="ft-h">${esc(u.pagesTitle)}</h2>
@@ -129,7 +129,7 @@ function footer(lang, key) {
   </div>
  </div>
  <div class="wrap ft-base">
-  <p>© ${today.getFullYear()} ${esc(C.marchio)}${has(C.partita_iva) ? ` · ${u.vat} ${esc(C.partita_iva)}` : ''}</p>
+  <p>© ${today.getFullYear()} ${esc(C.nome)}${has(C.partita_iva) ? ` · ${u.vat} ${esc(C.partita_iva)}` : ''}</p>
   <p>${esc(u.noCookies)} <a class="ul" href="${rel(from, PAGES.privacy[lang])}">${esc(u.nav.privacy)}</a></p>
  </div>
 </footer>`;
@@ -177,7 +177,7 @@ const schedaRows = (x) => (x.scheda || []).filter((r) => has(r.voce)).map((r) =>
 // Nastro scorrevole stile tabellone della palestra.
 function ticker(lang) {
   const u = UI[lang], s = T[lang].servizi;
-  const words = [...(s.elenco || []).filter((x) => has(x.nome)).map((x) => x.nome), u.firstFree, u.where, C.marchio];
+  const words = [...(s.elenco || []).filter((x) => has(x.nome)).map((x) => x.nome), u.firstFree, u.where, C.nome];
   const row = words.map((w) => `<span>${esc(w)}</span><svg class="tk-hex" viewBox="0 0 64 64" width="18" height="18" aria-hidden="true">${HEX}</svg>`).join('');
   return `<div class="ticker" data-ticker>
  <div class="ticker-track" aria-hidden="true"><div class="ticker-row">${row}</div><div class="ticker-row">${row}</div></div>
@@ -195,8 +195,8 @@ function home(lang) {
 <section class="hero hero-type" aria-labelledby="h1">
  <div class="wrap hero-grid">
   <div class="hero-text" data-enter>
-   <p class="kicker">${esc(C.marchio)} · ${esc(u.firstFree)}</p>
-   <h1 id="h1">${esc(h.hero_titolo)}</h1>
+   <p class="kicker">${esc(C.nome)} · ${esc(u.idRoleValue)}</p>
+   <h1 id="h1">${String(h.hero_titolo ?? '').split(/(?<=[.!?])\s+/).filter(Boolean).map((x, i) => `<span class="h1-line${i ? ' h1-accent' : ''}">${esc(x)}</span>`).join(' ')}</h1>
    <p class="lead">${esc(h.hero_testo)}</p>
    <div class="actions">${btn(rel(from, PAGES.consulenza[lang]), u.bookCall)}${contactAction(lang, from)}</div>
   </div>
@@ -215,8 +215,8 @@ ${ticker(lang)}
    <div data-reveal>${paras(h.chi_testo)}</div>
    <article class="scheda scheda-id" data-reveal>
     <span class="clip" aria-hidden="true"></span>
-    <header class="scheda-hd">${plate('<b class="plate-txt">AK</b>')}<p class="scheda-k">${esc(u.idCard)}</p></header>
-    ${logTable([[u.idName, esc(C.nome)], [u.idRole, esc(u.idRoleValue)], [u.idWhere, esc(u.where)], [u.idBrand, esc(C.marchio)]])}
+    <header class="scheda-hd">${plate('<b class="plate-txt">AP</b>')}<p class="scheda-k">${esc(u.idCard)}</p></header>
+    ${logTable([[u.idName, esc(C.nome)], [u.idRole, esc(u.idRoleValue)], [u.idWhere, esc(u.where)]])}
     <a class="more" href="${rel(from, PAGES.chi_sono[lang])}"><span>${esc(u.readStory)}</span>${icon('arrow')}</a>
    </article>
   </div>
@@ -264,8 +264,8 @@ function chiSono(lang) {
   const card = `<section class="sec idsec" aria-labelledby="id-h"><div class="wrap">${barbell()}<div class="id-grid">
    <h2 id="id-h" data-reveal>${esc(u.idCard)}</h2>
    <article class="scheda scheda-id" data-reveal><span class="clip" aria-hidden="true"></span>
-    <header class="scheda-hd">${plate('<b class="plate-txt">AK</b>')}<p class="scheda-k">${esc(C.marchio)}</p></header>
-    ${logTable([[u.idName, esc(C.nome)], [u.idRole, esc(u.idRoleValue)], [u.idWhere, esc(u.where)], [u.idBrand, esc(C.marchio)]])}
+    <header class="scheda-hd">${plate('<b class="plate-txt">AP</b>')}<p class="scheda-k">${esc(C.nome)}</p></header>
+    ${logTable([[u.idName, esc(C.nome)], [u.idRole, esc(u.idRoleValue)], [u.idWhere, esc(u.where)]])}
     <a class="more" href="${rel(from, PAGES.consulenza[lang])}"><span>${esc(u.bookCall)}</span>${icon('arrow')}</a>
    </article></div></div></section>`;
   blocks.splice(1, 0, card);
@@ -273,7 +273,7 @@ function chiSono(lang) {
 <section class="page-hero" aria-labelledby="h1">
  <div class="wrap hero-grid">
   <div class="hero-text" data-enter>
-   <p class="kicker">${esc(C.marchio)}</p>
+   <p class="kicker">${esc(u.idRoleValue)}</p>
    <h1 id="h1">${esc(c.titolo)}</h1>
    <p class="lead">${esc(c.sottotitolo)}</p>
   </div>
@@ -445,8 +445,8 @@ function seoFor(lang, key) {
   const s = T[lang].seo, u = UI[lang];
   const map = { home: 'home', chi_sono: 'chi_sono', servizi: 'servizi', consulenza: 'consulenza', contatti: 'contatti' };
   if (map[key]) return { title: s[`${map[key]}_titolo`], desc: s[`${map[key]}_descrizione`] };
-  if (key === 'privacy') return { title: `${u.privacyTitle} · ${C.marchio}`, desc: u.privacyIntro };
-  return { title: `${u.notFound} · ${C.marchio}`, desc: u.notFoundText };
+  if (key === 'privacy') return { title: `${u.privacyTitle} · ${C.nome}`, desc: u.privacyIntro };
+  return { title: `${u.notFound} · ${C.nome}`, desc: u.notFoundText };
 }
 
 function page(lang, key, body, { noindex = false, from: fromOverride } = {}) {
@@ -465,7 +465,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta name="theme-color" content="#0D0F11">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="${esc(C.marchio)}">
+<meta property="og:site_name" content="${esc(C.nome)}">
 <meta property="og:locale" content="${u.locale}">
 <meta property="og:locale:alternate" content="${UI[u.other].locale}">
 <meta property="og:title" content="${esc(title)}">
@@ -480,7 +480,7 @@ ${PAGES[key] ? `<meta property="og:url" content="${abs(PAGES[key][lang])}">` : '
 <link rel="icon" href="${rel(from, 'assets/img/favicon-32.png')}" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="${rel(from, 'assets/img/apple-touch-icon.png')}">
 <link rel="manifest" href="${rel(from, 'site.webmanifest')}">
-<link rel="preload" href="${rel(from, 'assets/fonts/red-hat-display.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${rel(from, 'assets/fonts/big-shoulders-display.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${rel(from, 'assets/fonts/red-hat-text.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${css}">
 <script>
@@ -492,7 +492,7 @@ function done(){clearTimeout(t);if(!at)return;setTimeout(function(){d.classList.
 addEventListener('load',done);setTimeout(done,4000)})();
 </script>
 <script src="${rel(from, 'assets/js/site.js')}" defer></script>
-${key === 'home' ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'HealthAndBeautyBusiness', name: C.marchio, founder: { '@type': 'Person', name: C.nome }, email: C.email || undefined, url: abs(PAGES.home[lang]), image: abs('assets/img/og.jpg'), sameAs: ['instagram', 'facebook', 'youtube'].map((k) => C[k]).filter(has) })}</script>` : ''}
+${key === 'home' ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: C.nome, jobTitle: u.idRoleValue, brand: { '@type': 'Brand', name: C.marchio }, email: C.email || undefined, url: abs(PAGES.home[lang]), image: abs('assets/img/og.jpg'), sameAs: ['instagram', 'facebook', 'youtube'].map((k) => C[k]).filter(has) })}</script>` : ''}
 </head>
 <body>
 <a class="skip" href="#main">${esc(u.skip)}</a>
@@ -505,7 +505,7 @@ ${key === 'home' ? `<script type="application/ld+json">${JSON.stringify({ '@cont
   }).join('')}</g></svg>
   <img src="${rel(from, 'assets/img/logo.svg')}" width="96" height="96" alt="">
  </div>
- <p class="intro-name">${esc(C.marchio)}</p>
+ <p class="intro-name">${esc(C.nome)}</p>
 </div>
 ${header(lang, PAGES[key] ? key : 'home')}
 <main id="main">
@@ -547,7 +547,7 @@ ${urls.map((u) => `<url><loc>${u}</loc><lastmod>${isoDay}</lastmod></url>`).join
 `);
 await writeFile(`${OUT}/robots.txt`, `User-agent: *\nAllow: /\nSitemap: ${abs('sitemap.xml')}\n`);
 await writeFile(`${OUT}/site.webmanifest`, JSON.stringify({
-  name: C.marchio, short_name: 'AKML', start_url: './', display: 'browser', background_color: '#0D0F11', theme_color: '#0D0F11',
+  name: C.nome, short_name: 'A. Porcari', start_url: './', display: 'browser', background_color: '#0D0F11', theme_color: '#0D0F11',
   icons: [{ src: 'assets/img/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: 'assets/img/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
 }, null, 1));
 await writeFile(`${OUT}/.nojekyll`, '');

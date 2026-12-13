@@ -1,24 +1,24 @@
 {
   "seo": {
-    "home_titolo": "Akeron Muscle Lab · Personal trainer e coaching online",
-    "home_descrizione": "Alessandro Porcari, personal trainer e coach online di Akeron Muscle Lab. Si comincia con una chiamata conoscitiva gratuita.",
-    "chi_sono_titolo": "Chi sono · Akeron Muscle Lab",
-    "chi_sono_descrizione": "La storia, l'approccio e le certificazioni di Alessandro Porcari, personal trainer di Akeron Muscle Lab.",
-    "servizi_titolo": "Servizi · Akeron Muscle Lab",
+    "home_titolo": "Alessandro Porcari · Personal trainer e coach online",
+    "home_descrizione": "Alessandro Porcari, personal trainer: allenamento di persona e coaching online. Si comincia con una chiamata conoscitiva gratuita.",
+    "chi_sono_titolo": "Chi sono · Alessandro Porcari, personal trainer",
+    "chi_sono_descrizione": "La storia, l'approccio e le certificazioni di Alessandro Porcari, personal trainer e coach online.",
+    "servizi_titolo": "Personal training e coaching online · Alessandro Porcari",
     "servizi_descrizione": "Coaching online e personal training con Alessandro Porcari. I costi si definiscono nella chiamata gratuita.",
-    "consulenza_titolo": "Consulenza gratuita · Akeron Muscle Lab",
-    "consulenza_descrizione": "Prenota la chiamata conoscitiva gratuita con Alessandro Porcari di Akeron Muscle Lab.",
-    "contatti_titolo": "Contatti · Akeron Muscle Lab",
-    "contatti_descrizione": "Scrivi ad Alessandro Porcari di Akeron Muscle Lab: email, WhatsApp e social."
+    "consulenza_titolo": "Consulenza gratuita · Alessandro Porcari",
+    "consulenza_descrizione": "Prenota la chiamata conoscitiva gratuita con Alessandro Porcari, personal trainer.",
+    "contatti_titolo": "Contatti · Alessandro Porcari",
+    "contatti_descrizione": "Scrivi ad Alessandro Porcari, personal trainer: email, WhatsApp e social."
   },
   "home": {
-    "hero_titolo": "Personal trainer e coaching online, su misura per te.",
-    "hero_testo": "Alleno con Akeron Muscle Lab, di persona e a distanza. Si parte da una chiamata gratuita: obiettivi, tempo a disposizione, punto di partenza.",
+    "hero_titolo": "Ogni serie ha un motivo. Te lo spiego io.",
+    "hero_testo": "Sono Alessandro Porcari, personal trainer. Ti seguo di persona o online, e si parte da una chiamata gratuita: obiettivi, tempo a disposizione, punto di partenza.",
     "chi_titolo": "Mi chiamo Alessandro Porcari.",
-    "chi_testo": "Sono il coach dietro Akeron Muscle Lab. La mia storia, il mio metodo e le certificazioni sono raccolti nella pagina dedicata.",
-    "servizi_titolo": "Due modi di allenarsi insieme.",
-    "servizi_testo": "In presenza o a distanza: il percorso si costruisce sulla tua settimana, non su una scheda uguale per tutti.",
-    "perche_titolo": "Cosa trovi lavorando con me.",
+    "chi_testo": "Akeron Muscle Lab è il nome che ho dato al mio lavoro. La mia storia, il metodo e le certificazioni li trovi nella pagina dedicata.",
+    "servizi_titolo": "Al tuo fianco in sala, o a distanza.",
+    "servizi_testo": "Il programma si scrive sulla tua settimana, non su una scheda fotocopiata uguale per tutti.",
+    "perche_titolo": "Tre regole che non salto mai.",
     "perche_motivi": [
       {
         "titolo": "Prima ascolto, poi propongo",
@@ -29,23 +29,23 @@
         "testo": "Niente listini da decifrare: durata e costo del percorso li definiamo insieme nella chiamata."
       },
       {
-        "titolo": "Di persona o online",
+        "titolo": "Stesso metodo, ovunque ti alleni",
         "testo": "Personal training di persona oppure coaching a distanza, con lo stesso metodo e le stesse verifiche."
       }
     ],
-    "consulenza_titolo": "La prima chiamata è gratuita.",
+    "consulenza_titolo": "Prima serie: una chiamata gratuita.",
     "consulenza_testo": "Ci conosciamo, parliamo dei tuoi obiettivi e capisci se il mio modo di lavorare fa per te. Nessun impegno."
   },
   "chi_sono": {
     "titolo": "Alessandro Porcari",
-    "sottotitolo": "Personal trainer e coach online, fondatore di Akeron Muscle Lab.",
+    "sottotitolo": "Personal trainer e coach online. Akeron Muscle Lab è il nome del mio lavoro.",
     "storia": "",
-    "approccio_titolo": "Il mio approccio",
+    "approccio_titolo": "Come lavoro",
     "approccio": [],
     "certificazioni": []
   },
   "servizi": {
-    "titolo": "Servizi",
+    "titolo": "Come ti alleno",
     "intro": "Due percorsi, un unico metodo. Quale sia il più adatto lo decidiamo insieme nella chiamata gratuita.",
     "nota_prezzi": "I costi non sono pubblicati: li definiamo nella chiamata, in base al percorso.",
     "elenco": [
@@ -105,7 +105,7 @@
     "domande": []
   },
   "consulenza": {
-    "titolo": "Consulenza gratuita",
+    "titolo": "Prima di allenarci, parliamo.",
     "intro": "Una chiamata conoscitiva per capire obiettivi, tempi e punto di partenza. È gratuita e senza impegno.",
     "passi": [
       {
@@ -123,8 +123,8 @@
     ]
   },
   "contatti": {
-    "titolo": "Contatti",
+    "titolo": "Scrivimi.",
     "intro": "Per domande, informazioni o per fissare la consulenza gratuita scrivimi dove preferisci.",
-    "messaggio_whatsapp": "Ciao Alessandro, ti scrivo dal sito di Akeron Muscle Lab."
+    "messaggio_whatsapp": "Ciao Alessandro, ti scrivo dal tuo sito."
   }
 }
