@@ -855,10 +855,6 @@ h2 { font-size: clamp(42px, 6vw, 92px); line-height: 0.92; margin-bottom: 0.4em;
 .sec-hd h2 { margin-bottom: 0.2em; }
 .svc-head > .om-svc { justify-self: end; }
 @media (min-width: 1024px) { .svc-head > .om-svc { grid-column: 10 / -1; grid-row: 2; align-self: end; } }
-.close > .wrap { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
-.close .close-box { flex: 1 1 auto; }
-.om-close { width: clamp(150px, 16vw, 230px); filter: drop-shadow(0 12px 30px rgb(0 0 0 / 0.5)); }
-@media (max-width: 767px) { .om-close { display: none; } }
 .id-grid > .om-id { justify-self: end; }
 @media (min-width: 1024px) { .id-grid > .om-id { grid-column: 10 / -1; grid-row: 2; justify-self: center; align-self: end; width: clamp(130px, 13vw, 190px); } }
 .page-hero-text .om-cons { margin: 8px 0 0 auto; }

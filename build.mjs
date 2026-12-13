@@ -161,7 +161,6 @@ function closeBand(lang, from) {
    <p>${esc(h.consulenza_testo)}</p>
    <div class="actions">${btn(rel(from, PAGES.consulenza[lang]), u.bookCall)}${contactAction(lang, from)}</div>
   </div>
-  ${omino('flex', 'om-close')}
  </div>
 </section>`;
 }
