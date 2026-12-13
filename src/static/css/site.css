@@ -830,3 +830,86 @@ h2 { font-size: clamp(42px, 6vw, 92px); line-height: 0.92; margin-bottom: 0.4em;
 .chi .split-text { container-type: inline-size; }
 /* il nome misura circa 8.8 volte la grandezza del titolo: con 11cqi riempie la colonna senza uscire */
 .chi .split-text h2 { font-size: min(11cqi, 80px); }
+
+/* =====================================================================
+   Omini che si allenano (src/omino.mjs)
+   ===================================================================== */
+.omino { width: clamp(118px, 12.5vw, 190px); flex: none; }
+.omino svg { display: block; width: 100%; height: auto; overflow: visible; }
+.o-curl { transform-box: view-box; transform-origin: 83px 80px; }
+.o-raise-l { transform-box: view-box; transform-origin: 42px 55px; }
+.o-raise-r { transform-box: view-box; transform-origin: 78px 55px; }
+.o-pump { transform-box: fill-box; transform-origin: 50% 80%; }
+.omino.go .o-curl { animation: o-curl 1500ms var(--ease-in-out) 3; }
+.omino.go .o-raise-l { animation: o-raise-l 1600ms var(--ease-in-out) 3; }
+.omino.go .o-raise-r { animation: o-raise-r 1600ms var(--ease-in-out) 3; }
+.omino.go .o-pump { animation: o-pump 1100ms var(--ease-in-out) 3; }
+@keyframes o-curl { 0%, 100% { transform: none; } 45%, 58% { transform: rotate(142deg); } }
+@keyframes o-raise-l { 0%, 100% { transform: none; } 45%, 58% { transform: rotate(72deg); } }
+@keyframes o-raise-r { 0%, 100% { transform: none; } 45%, 58% { transform: rotate(-72deg); } }
+@keyframes o-pump { 0%, 100% { transform: none; } 40%, 60% { transform: scale(1.25); } }
+@media (prefers-reduced-motion: reduce) { .omino.go * { animation: none !important; } }
+
+/* Dove stanno */
+.sec-hd { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.sec-hd h2 { margin-bottom: 0.2em; }
+.svc-head > .om-svc { justify-self: end; }
+@media (min-width: 1024px) { .svc-head > .om-svc { grid-column: 10 / -1; grid-row: 2; align-self: end; } }
+.close > .wrap { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.close .close-box { flex: 1 1 auto; }
+.om-close { width: clamp(150px, 16vw, 230px); filter: drop-shadow(0 12px 30px rgb(0 0 0 / 0.5)); }
+@media (max-width: 767px) { .om-close { display: none; } }
+.id-grid > .om-id { justify-self: end; }
+@media (min-width: 1024px) { .id-grid > .om-id { grid-column: 10 / -1; grid-row: 2; justify-self: center; align-self: end; width: clamp(130px, 13vw, 190px); } }
+.page-hero-text .om-cons { margin: 8px 0 0 auto; }
+@media (min-width: 1024px) {
+  .page-hero-text > .wrap:has(.om-cons) { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
+  .page-hero-text > .wrap > .hero-text { grid-column: 1 / span 9; }
+  .page-hero-text > .wrap > .om-cons { grid-column: 10 / -1; justify-self: end; align-self: end; margin: 0; }
+  .page-hero-text > .wrap > .steps { grid-column: 1 / -1; }
+}
+.page-hero-text > .wrap:has(.om-404) { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+@media (max-width: 767px) { .sec-hd .omino, .om-svc, .om-cons { width: 96px; } }
+/* Omino che saluta (Chi sono, La mia storia) */
+.o-wave { transform-box: view-box; transform-origin: 97px 42px; }
+.omino.go .o-wave { animation: o-wave 1300ms var(--ease-in-out) 3; }
+@keyframes o-wave { 0%, 100% { transform: none; } 25%, 75% { transform: rotate(-22deg); } 50% { transform: rotate(14deg); } }
+.st-hd { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.st-hd h2 { margin: 0; }
+@media (min-width: 1024px) { .st-hd { flex-direction: column; align-items: flex-start; gap: 28px; } .om-wave { width: clamp(140px, 13vw, 190px); } }
+@media (max-width: 767px) { .om-wave { width: 96px; } }
+
+/* Scene a due: in presenza e a distanza (home, accanto ai servizi) */
+.duo { display: flex; gap: 16px; justify-content: flex-end; margin-top: 12px; }
+.duo .scena { width: 50%; max-width: 300px; }
+.svc-head > .duo { grid-column: 1 / -1; }
+@media (min-width: 1024px) { .svc-head > .duo { grid-column: 8 / -1; grid-row: 2; align-self: end; margin: 0; } .duo .scena { width: 50%; max-width: 280px; } }
+.o-count { transform-box: view-box; transform-origin: 26px 66px; }
+.o-wave2 { transform-box: view-box; transform-origin: 97px 42px; }
+.omino.go .o-count { animation: o-count 750ms var(--ease-in-out) 6; }
+.omino.go .o-wave2 { animation: o-wave2 1600ms var(--ease-in-out) 3; }
+.omino.go .o-sig { animation: o-sig 1600ms ease 3; }
+.omino.go .o-sig2 { animation-delay: 200ms; }
+@keyframes o-count { 0%, 100% { transform: none; } 50% { transform: rotate(12deg); } }
+@keyframes o-wave2 { 0%, 50%, 100% { transform: none; } 12.5%, 62.5% { transform: rotate(-22deg); } 37.5%, 87.5% { transform: rotate(14deg); } }
+@keyframes o-sig { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
+
+/* Squat (Scheda del coach, Chi sono) */
+.o-sq-legs { transform-box: view-box; transform-origin: 60px 157px; }
+.omino.go .o-sq-legs { animation: o-sq-legs 1800ms var(--ease-in-out) 3; }
+.omino.go .o-sq-up { animation: o-sq-up 1800ms var(--ease-in-out) 3; }
+@keyframes o-sq-legs { 0%, 100% { transform: none; } 45%, 58% { transform: scaleY(0.6); } }
+@keyframes o-sq-up { 0%, 100% { transform: none; } 45%, 58% { transform: translateY(18px); } }
+/* L'omino sta accanto alla scheda, centrato in verticale sul riquadro; su telefono sotto, centrato */
+.id-grid > .om-id { justify-self: center; width: clamp(130px, 34vw, 170px); }
+@media (min-width: 1024px) { .id-grid > .om-id { grid-column: 9 / -1; grid-row: 2; justify-self: center; align-self: center; width: clamp(170px, 15vw, 220px); } }
+/* L'omino dello squat: stesso margine in alto della scheda, così è centrato sul riquadro */
+@media (min-width: 1024px) { .id-grid > .om-id { margin-top: 28px; } }
+/* Menu: le voci non vanno mai a capo; tra 1024 e 1199 px un po' più compatte */
+.nav a, .hd-cta { white-space: nowrap; }
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .nav { gap: 0; }
+  .nav a { padding-inline: 8px; font-size: 14.5px; }
+  .nav a::after { left: 8px; right: 8px; }
+  .brand span { font-size: 18px; }
+}

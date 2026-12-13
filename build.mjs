@@ -5,6 +5,7 @@
 import { readFile, writeFile, mkdir, rm, cp } from 'node:fs/promises';
 import { PAGES, UI } from './src/ui.mjs';
 import { icon } from './src/icons.mjs';
+import { omino, scena } from './src/omino.mjs';
 
 const OUT = 'dist';
 const SITE_URL = (process.env.SITE_URL || 'http://localhost:4173').replace(/\/+$/, '');
@@ -154,6 +155,7 @@ function closeBand(lang, from) {
    <p>${esc(h.consulenza_testo)}</p>
    <div class="actions">${btn(rel(from, PAGES.consulenza[lang]), u.bookCall)}${contactAction(lang, from)}</div>
   </div>
+  ${omino('flex', 'om-close')}
  </div>
 </section>`;
 }
@@ -239,6 +241,7 @@ ${ticker(lang)}
   <div class="svc-head">
    <h2 id="svc-h" data-reveal>${esc(h.servizi_titolo)}</h2>
    <div data-reveal>${paras(h.servizi_testo)}<a class="more" href="${rel(from, PAGES.servizi[lang])}"><span>${esc(u.seeServices)}</span>${icon('arrow')}</a></div>
+   <div class="duo">${scena('presenza')}${scena('distanza')}</div>
   </div>
   ${barbell()}
   <div class="schede">
@@ -254,7 +257,7 @@ ${ticker(lang)}
 
 <section class="sec why light" aria-labelledby="why-h">
  <div class="wrap why-in">
-  <h2 id="why-h" data-reveal>${esc(h.perche_titolo)}</h2>
+  <div class="sec-hd"><h2 id="why-h" data-reveal>${esc(h.perche_titolo)}</h2>${omino('curl', 'om-why')}</div>
   <ol class="serie" data-reveal>${reasons.map((m, i) => `<li style="--i:${i}">
    <div class="serie-hd">${plate(`<b class="plate-txt">${i + 1}</b>`)}<span class="serie-k">${esc(u.set)} ${i + 1}</span></div>
    <h3>${esc(m.titolo)}</h3><p>${esc(m.testo)}</p></li>`).join('')}</ol>
@@ -266,19 +269,19 @@ ${closeBand(lang, from)}`;
 function chiSono(lang) {
   const u = UI[lang], c = T[lang].chi_sono, from = PAGES.chi_sono[lang];
   const blocks = [];
-  if (has(c.storia)) blocks.push(`<section class="sec" aria-labelledby="st-h"><div class="wrap prose-grid"><h2 id="st-h" data-reveal>${esc(u.story)}</h2><div class="prose" data-reveal>${paras(c.storia)}</div></div></section>`);
+  if (has(c.storia)) blocks.push(`<section class="sec" aria-labelledby="st-h"><div class="wrap prose-grid"><div class="st-hd"><h2 id="st-h" data-reveal>${esc(u.story)}</h2>${omino('wave', 'om-wave')}</div><div class="prose" data-reveal>${paras(c.storia)}</div></div></section>`);
   const ap = (c.approccio || []).filter((a) => has(a.titolo));
   if (ap.length) blocks.push(`<section class="sec light" aria-labelledby="ap-h"><div class="wrap"><h2 id="ap-h" data-reveal>${esc(c.approccio_titolo)}</h2><dl class="cols" data-reveal>${ap.map((a) => `<div><dt>${esc(a.titolo)}</dt><dd>${esc(a.testo)}</dd></div>`).join('')}</dl></div></section>`);
   const ce = (c.certificazioni || []).filter((x) => has(x.nome));
   if (ce.length) blocks.push(`<section class="sec" aria-labelledby="ce-h"><div class="wrap prose-grid"><h2 id="ce-h" data-reveal>${esc(u.certs)}</h2><ul class="certs" data-reveal>${ce.map((x) => `<li><strong>${esc(x.nome)}</strong><span>${esc([x.ente, x.anno].filter(has).join(' · '))}</span></li>`).join('')}</ul></div></section>`);
-  if (!blocks.length) blocks.push(`<section class="sec" aria-labelledby="st-h"><div class="wrap prose-grid"><h2 id="st-h" data-reveal>${esc(u.story)}</h2><div class="prose" data-reveal>${pending(lang)}<a class="more" href="${rel(from, PAGES.contatti[lang])}"><span>${esc(u.contactCta)}</span>${icon('arrow')}</a></div></div></section>`);
+  if (!blocks.length) blocks.push(`<section class="sec" aria-labelledby="st-h"><div class="wrap prose-grid"><div class="st-hd"><h2 id="st-h" data-reveal>${esc(u.story)}</h2>${omino('wave', 'om-wave')}</div><div class="prose" data-reveal>${pending(lang)}<a class="more" href="${rel(from, PAGES.contatti[lang])}"><span>${esc(u.contactCta)}</span>${icon('arrow')}</a></div></div></section>`);
   const card = `<section class="sec idsec" aria-labelledby="id-h"><div class="wrap">${barbell()}<div class="id-grid">
    <h2 id="id-h" data-reveal>${esc(u.idCard)}</h2>
    <article class="scheda scheda-id" data-reveal><span class="clip" aria-hidden="true"></span>
     <header class="scheda-hd">${plate('<b class="plate-txt">AP</b>')}<p class="scheda-k">${esc(C.nome)}</p></header>
     ${logTable([[u.idName, esc(C.nome)], [u.idRole, esc(u.idRoleValue)], [u.idWhere, esc(u.where)]])}
     <a class="more" href="${rel(from, PAGES.consulenza[lang])}"><span>${esc(u.bookCall)}</span>${icon('arrow')}</a>
-   </article></div></div></section>`;
+   </article>${omino('squat', 'om-id')}</div></div></section>`;
   blocks.splice(1, 0, card);
   return `
 <section class="page-hero" aria-labelledby="h1">
@@ -362,6 +365,7 @@ function consulenza(lang) {
    <h1 id="h1">${lines(c.titolo)}</h1>
    <p class="lead">${esc(c.intro)}</p>
   </div>
+  ${omino('raise', 'om-cons')}
   <ol class="steps serie" data-reveal>${(c.passi || []).filter((p) => has(p.titolo)).map((p, i) => `<li style="--i:${i}"><div class="serie-hd">${plate(`<b class="plate-txt">${i + 1}</b>`)}<span class="serie-k">${esc(u.set)} ${i + 1}</span></div><h2>${esc(p.titolo)}</h2><p>${esc(p.testo)}</p></li>`).join('')}</ol>
  </div>
 </section>
@@ -448,7 +452,7 @@ function notFound(lang) {
   const u = UI[lang];
   return `<section class="page-hero page-hero-text" aria-labelledby="h1"><div class="wrap"><div class="hero-text" data-enter>
   <h1 id="h1">${esc(u.notFound)}</h1><p class="lead">${esc(u.notFoundText)}</p>
-  <div class="actions">${btn('/'.concat(), u.backHome)}</div></div></div></section>`;
+  <div class="actions">${btn('/'.concat(), u.backHome)}</div></div>${omino('curl', 'om-404')}</div></section>`;
 }
 
 // ---------- documento ----------
