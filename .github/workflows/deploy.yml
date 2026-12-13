@@ -14,6 +14,7 @@ on:
 
 permissions:
   contents: write
+  pages: write   # per chiedere a GitHub Pages di ripubblicare (vedi l'ultimo passo)
 
 concurrency:
   group: pubblica-sito
@@ -38,6 +39,7 @@ jobs:
           rm -f index.html 404.html sitemap.xml robots.txt site.webmanifest .nojekyll
           cp -r dist/. .
       - name: Salva se qualcosa è cambiato
+        id: salva
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -47,4 +49,13 @@ jobs:
           else
             git commit -m "Aggiorna le pagine del sito"
             git push
+            echo "cambiato=si" >> "$GITHUB_OUTPUT"
           fi
+      # GitHub non avvia la pubblicazione di Pages per i commit fatti da questo
+      # workflow (sono firmati con il GITHUB_TOKEN). Senza questo passo le modifiche
+      # fatte da Pages CMS resterebbero nel repository ma non andrebbero online.
+      - name: Chiedi a GitHub Pages di ripubblicare
+        if: steps.salva.outputs.cambiato == 'si'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent && echo "Pubblicazione richiesta."
