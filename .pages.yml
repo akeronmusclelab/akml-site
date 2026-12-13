@@ -219,6 +219,22 @@ content:
                       label: "Online (computer)"
                     - value: sala
                       label: "In presenza (manubrio)"
+              - name: scheda
+                label: "Scheda (righe del registro)"
+                type: object
+                list:
+                  max: 6
+                  collapsible:
+                    collapsed: true
+                    summary: "{fields.voce}: {fields.dettaglio}"
+                description: "Le righe della scheda del servizio, per esempio **Dove** → **Online, dove ti alleni tu**."
+                fields:
+                  - name: voce
+                    label: "Voce"
+                    type: string
+                  - name: dettaglio
+                    label: "Dettaglio"
+                    type: string
               - name: per_chi
                 label: "Per chi è"
                 type: text
@@ -453,6 +469,22 @@ content:
                       label: "Online (computer)"
                     - value: sala
                       label: "In presenza (manubrio)"
+              - name: scheda
+                label: "Scheda (righe del registro)"
+                type: object
+                list:
+                  max: 6
+                  collapsible:
+                    collapsed: true
+                    summary: "{fields.voce}: {fields.dettaglio}"
+                description: "Le righe della scheda del servizio, per esempio **Dove** → **Online, dove ti alleni tu**."
+                fields:
+                  - name: voce
+                    label: "Voce"
+                    type: string
+                  - name: dettaglio
+                    label: "Dettaglio"
+                    type: string
               - name: per_chi
                 label: "Per chi è"
                 type: text

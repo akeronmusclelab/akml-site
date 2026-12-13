@@ -52,6 +52,24 @@
       {
         "nome": "Coaching online",
         "icona": "online",
+        "scheda": [
+          {
+            "voce": "Dove",
+            "dettaglio": "Online, dove ti alleni tu"
+          },
+          {
+            "voce": "Si parte da",
+            "dettaglio": "Chiamata conoscitiva gratuita"
+          },
+          {
+            "voce": "Programma",
+            "dettaglio": "Su misura: obiettivi, tempo, punto di partenza"
+          },
+          {
+            "voce": "Costi",
+            "dettaglio": "Definiti insieme in chiamata"
+          }
+        ],
         "per_chi": "",
         "descrizione": "",
         "include": [],
@@ -60,6 +78,24 @@
       {
         "nome": "Personal training",
         "icona": "sala",
+        "scheda": [
+          {
+            "voce": "Dove",
+            "dettaglio": "Di persona, uno a uno"
+          },
+          {
+            "voce": "Si parte da",
+            "dettaglio": "Chiamata conoscitiva gratuita"
+          },
+          {
+            "voce": "Programma",
+            "dettaglio": "Su misura: obiettivi, tempo, punto di partenza"
+          },
+          {
+            "voce": "Costi",
+            "dettaglio": "Definiti insieme in chiamata"
+          }
+        ],
         "per_chi": "",
         "descrizione": "",
         "include": [],

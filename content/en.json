@@ -52,6 +52,24 @@
       {
         "nome": "Online coaching",
         "icona": "online",
+        "scheda": [
+          {
+            "voce": "Where",
+            "dettaglio": "Online, wherever you train"
+          },
+          {
+            "voce": "Starts with",
+            "dettaglio": "A free intro call"
+          },
+          {
+            "voce": "Programme",
+            "dettaglio": "Tailored: goals, time, starting point"
+          },
+          {
+            "voce": "Pricing",
+            "dettaglio": "Agreed together on the call"
+          }
+        ],
         "per_chi": "",
         "descrizione": "",
         "include": [],
@@ -60,6 +78,24 @@
       {
         "nome": "Personal training",
         "icona": "sala",
+        "scheda": [
+          {
+            "voce": "Where",
+            "dettaglio": "In person, one to one"
+          },
+          {
+            "voce": "Starts with",
+            "dettaglio": "A free intro call"
+          },
+          {
+            "voce": "Programme",
+            "dettaglio": "Tailored: goals, time, starting point"
+          },
+          {
+            "voce": "Pricing",
+            "dettaglio": "Agreed together on the call"
+          }
+        ],
         "per_chi": "",
         "descrizione": "",
         "include": [],

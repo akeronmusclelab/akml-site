@@ -255,20 +255,29 @@ function servizi(lang) {
  </div>
 </section>
 
-<section class="sec" aria-label="${esc(s.titolo)}">
- <div class="wrap svc-page">
-  <div class="svc-items">
-   ${list.map((x) => `<article class="svc-item" id="${slug(x.nome)}" data-reveal>
-    <header><span class="svc-ico">${icon(x.icona === 'sala' ? 'sala' : 'online')}</span><h2>${esc(x.nome)}</h2></header>
-    ${has(x.descrizione) ? paras(x.descrizione) : `<p class="muted">${esc(u.serviceFallback)}</p>`}
-    ${has(x.per_chi) || has(x.include) || has(x.modalita) ? `<dl class="svc-facts">
-     ${has(x.per_chi) ? `<div><dt>${esc(u.forWho)}</dt><dd>${esc(x.per_chi)}</dd></div>` : ''}
-     ${has(x.include) ? `<div><dt>${esc(u.includes)}</dt><dd><ul class="ticks">${(x.include || []).filter(has).map((i) => `<li>${icon('check')}${esc(i)}</li>`).join('')}</ul></dd></div>` : ''}
-     ${has(x.modalita) ? `<div><dt>${esc(u.how)}</dt><dd>${esc(x.modalita)}</dd></div>` : ''}
-    </dl>` : ''}
-   </article>`).join('')}
-   <p class="note" data-reveal>${esc(s.nota_prezzi)}</p>
+<section class="sec schede-sec" aria-label="${esc(s.titolo)}">
+ <div class="wrap">
+  <div class="barbell" aria-hidden="true" data-bar>
+   <span class="bb-side bb-l"><i class="p1"></i><i class="p2"></i><i class="p3"></i><i class="cl"></i></span>
+   <span class="bb-bar"></span>
+   <span class="bb-side bb-r"><i class="cl"></i><i class="p3"></i><i class="p2"></i><i class="p1"></i></span>
   </div>
+  <div class="schede">
+   ${list.map((x) => `<article class="scheda" id="${slug(x.nome)}" data-reveal>
+    <span class="clip" aria-hidden="true"></span>
+    <header class="scheda-hd">
+     <span class="plate" aria-hidden="true"><svg class="plate-hex" viewBox="0 0 64 64" width="64" height="64"><path d="M32 3 57 17.5v29L32 61 7 46.5v-29Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M32 11 50 21.5v21L32 53 14 42.5v-21Z" fill="none" stroke="currentColor" stroke-width="1" opacity=".45"/></svg>${icon(x.icona === 'sala' ? 'sala' : 'online')}</span>
+     <h2>${esc(x.nome)}</h2>
+    </header>
+    ${has(x.descrizione) ? paras(x.descrizione) : ''}
+    ${has(x.per_chi) ? `<p class="scheda-for"><strong>${esc(u.forWho)}:</strong> ${esc(x.per_chi)}</p>` : ''}
+    ${(x.scheda || []).filter((r) => has(r.voce)).length ? `<table class="log"><tbody>${(x.scheda || []).filter((r) => has(r.voce)).map((r) => `<tr><th scope="row">${esc(r.voce)}</th><td>${esc(r.dettaglio)}</td></tr>`).join('')}</tbody></table>` : (has(x.descrizione) ? '' : `<p class="muted">${esc(u.serviceFallback)}</p>`)}
+    ${has(x.include) ? `<h3 class="scheda-sub">${esc(u.includes)}</h3><ul class="ticks">${(x.include || []).filter(has).map((i) => `<li>${icon('check')}${esc(i)}</li>`).join('')}</ul>` : ''}
+    ${has(x.modalita) ? `<h3 class="scheda-sub">${esc(u.how)}</h3>${paras(x.modalita)}` : ''}
+    <a class="more" href="${rel(from, PAGES.consulenza[lang])}"><span>${esc(u.bookCall)}</span>${icon('arrow')}</a>
+   </article>`).join('')}
+  </div>
+  <p class="note" data-reveal>${esc(s.nota_prezzi)}</p>
  </div>
 </section>
 ${faq.length ? `<section class="sec light" aria-labelledby="faq-h"><div class="wrap prose-grid"><h2 id="faq-h" data-reveal>${esc(u.faq)}</h2><div class="faq" data-reveal>${faq.map((d) => `<details><summary>${esc(d.domanda)}</summary>${paras(d.risposta)}</details>`).join('')}</div></div></section>` : ''}

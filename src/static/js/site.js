@@ -84,7 +84,7 @@
   });
 
   // Entrate allo scroll: una volta sola per blocco.
-  const items = document.querySelectorAll('[data-reveal]');
+  const items = document.querySelectorAll('[data-reveal], [data-bar]');
   if (!('IntersectionObserver' in window)) { items.forEach((el) => el.classList.add('is-in')); return; }
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) {
