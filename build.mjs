@@ -6,6 +6,12 @@ import { readFile, writeFile, mkdir, rm, cp } from 'node:fs/promises';
 import { PAGES, UI } from './src/ui.mjs';
 import { icon } from './src/icons.mjs';
 import { omino, scena } from './src/omino.mjs';
+import { createHash } from 'node:crypto';
+
+// Impronta del contenuto di CSS e JS: cambia quando cambiano i file, così i
+// browser scaricano subito la versione nuova invece di quella in memoria.
+const ver = async (f) => createHash('sha1').update(await readFile(new URL(f, import.meta.url))).digest('hex').slice(0, 10);
+const V = { css: await ver('./src/static/css/site.css'), js: await ver('./src/static/js/site.js') };
 
 const OUT = 'dist';
 const SITE_URL = (process.env.SITE_URL || 'http://localhost:4173').replace(/\/+$/, '');
@@ -468,7 +474,7 @@ function page(lang, key, body, { noindex = false, from: fromOverride } = {}) {
   const u = UI[lang], from = fromOverride ?? PAGES[key][lang];
   const { title, desc } = seoFor(lang, key);
   const alt = PAGES[key] ? LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${abs(PAGES[key][l])}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${abs(PAGES[key].it)}">` : '';
-  const css = rel(from, 'assets/css/site.css');
+  const css = `${rel(from, 'assets/css/site.css')}?v=${V.css}`;
   return `<!DOCTYPE html>
 <html lang="${lang}" data-page="${key}">
 <head>
@@ -506,7 +512,7 @@ var at=0,t=setTimeout(function(){at=Date.now();d.classList.add('intro-on')},300)
 function done(){clearTimeout(t);if(!at)return;setTimeout(function(){d.classList.add('intro-done')},Math.max(0,1150-(Date.now()-at)))}
 addEventListener('load',done);setTimeout(done,4000)})();
 </script>
-<script src="${rel(from, 'assets/js/site.js')}" defer></script>
+<script src="${rel(from, 'assets/js/site.js')}?v=${V.js}" defer></script>
 ${key === 'home' ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: C.nome, jobTitle: u.idRoleValue, brand: { '@type': 'Brand', name: C.marchio }, email: C.email || undefined, url: abs(PAGES.home[lang]), image: abs('assets/img/og.jpg'), sameAs: ['instagram', 'facebook', 'youtube'].map((k) => C[k]).filter(has) })}</script>` : ''}
 </head>
 <body>
