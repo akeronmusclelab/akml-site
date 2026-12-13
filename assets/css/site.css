@@ -2,6 +2,7 @@
    Palette ricavata dalle foto: acciaio freddo e scuro nei fondi, calore (pelle, ocra, neon) nei dettagli. */
 
 @font-face { font-family: "Red Hat Display"; src: url("../fonts/red-hat-display.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: "Big Shoulders Display"; src: url("../fonts/big-shoulders-display.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: "Red Hat Text"; src: url("../fonts/red-hat-text.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
 
 :root {
@@ -20,7 +21,8 @@
   --sabbia-mut: #4A4239;
   --rule-light: #C9BEAC;
 
-  --f-display: "Red Hat Display", "Segoe UI", system-ui, sans-serif;
+  --f-display: "Big Shoulders Display", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --f-ui: "Red Hat Display", "Segoe UI", system-ui, sans-serif;
   --f-text: "Red Hat Text", "Segoe UI", system-ui, sans-serif;
 
   --hd: 64px;
@@ -319,7 +321,7 @@ button.btn { font: inherit; font-weight: 500; }
 .close-bg { position: absolute; inset: 0; z-index: -1; }
 .close-bg img { width: 100%; height: 100%; object-fit: cover; }
 .close-box {
-  max-width: 640px; background: var(--ferro); border: 1px solid var(--acciaio); border-radius: var(--r-lg);
+  max-width: 860px; background: var(--ferro); border: 1px solid var(--acciaio); border-radius: var(--r-lg);
   padding: clamp(28px, 4.5vw, 56px);
 }
 .close-box p { color: var(--cenere); font-size: 18px; max-width: 46ch; }
@@ -774,3 +776,48 @@ html:not(.js) .float { opacity: 1; transform: none; pointer-events: auto; }
 [data-page="home"] .sec.chi { min-height: 0; padding-block: clamp(80px, 9vw, 136px); }
 .barbell { overflow: hidden; }
 @media (min-width: 1024px) { .hero-type > .wrap.hero-grid { display: grid; } .hero-mark { place-items: center end; } .hero-mark img { width: min(100%, 440px); } }
+.h1-line { display: block; text-wrap: balance; }
+.h1-accent { color: var(--brace); }
+@media (min-width: 1024px) { .hero-type h1 { max-width: 15ch; } }
+
+
+/* =====================================================================
+   Titoli: Big Shoulders Display, condensato da segnaletica sportiva.
+   Maiuscolo, pieno, a tutta riga: niente larghezze massime in ch.
+   ===================================================================== */
+h1, h2, h3 { font-weight: 800; text-transform: uppercase; letter-spacing: 0.004em; text-wrap: pretty; max-width: none; }
+h1 { font-size: clamp(52px, 8.4vw, 132px); line-height: 0.9; }
+h2 { font-size: clamp(42px, 6vw, 92px); line-height: 0.92; margin-bottom: 0.4em; }
+.hero h1, .hero-type h1, .why h2 { max-width: none; }
+.hero-type h1 { font-size: clamp(56px, 8.2vw, 136px); }
+.h1-line { text-wrap: pretty; }
+.chi h2 { font-size: clamp(42px, 5vw, 80px); }
+.why h2 { font-size: clamp(42px, 6vw, 92px); }
+@media (min-width: 1024px) { .why h2 { font-size: clamp(42px, 6vw, 92px); } }
+.scheda-hd h2, .scheda h3 { font-size: clamp(32px, 3.4vw, 50px); line-height: 0.95; }
+.serie h3, .steps.serie h2 { font: 800 clamp(26px, 2.4vw, 34px)/1 var(--f-display); text-transform: uppercase; letter-spacing: 0.01em; }
+.panel-hd h2 { font-size: clamp(26px, 2.4vw, 32px); }
+.prose h2 { font-size: clamp(30px, 3vw, 40px); }
+.steps h2 { font-size: 26px; }
+.ticker-row span { font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; font-size: clamp(26px, 3vw, 40px); }
+.brand span { font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; font-size: 20px; }
+.plate-txt { font-weight: 800; font-size: 22px; letter-spacing: 0.02em; }
+.ft-brand strong { font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; font-size: 20px; }
+.intro-name { font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; font-size: 16px; }
+.reasons dt, .cols dt { font-weight: 800; text-transform: uppercase; font-size: 24px; letter-spacing: 0.01em; }
+.certs strong, .faq summary { font-weight: 700; font-size: 22px; }
+/* Dove serve leggere bene parole minuscole (email, calendario) resta il carattere di prima */
+.ch-v, .cal-m, .soon, .svc-txt strong { font-family: var(--f-ui); }
+.menu a, .menu-list a { font-weight: 800; text-transform: uppercase; letter-spacing: 0.01em; }
+
+/* A tutta riga: i titoli di sezione occupano tutta la larghezza, il testo va sotto */
+@media (min-width: 1024px) {
+  .svc-head { grid-template-columns: repeat(12, minmax(0, 1fr)); row-gap: 20px; }
+  .svc-head > h2 { grid-column: 1 / -1; }
+  .svc-head > div { grid-column: 1 / span 7; }
+  .id-grid > h2 { grid-column: 1 / -1; }
+  .id-grid > .scheda { grid-column: 1 / span 8; }
+  .hero-type .hero-text { grid-column: 1 / span 8; }
+  .hero-mark { grid-column: 9 / -1; }
+}
+@media (min-width: 1024px) { .page-hero .prose-grid > .hero-text { grid-column: 1 / -1; } .page-hero .prose-grid > .prose { grid-column: 1 / span 8; } }
