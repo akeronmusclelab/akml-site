@@ -86,7 +86,7 @@ content:
             label: "Titolo grande in alto"
             type: string
             required: true
-            description: "La prima frase che si vede. Meglio breve: 6-10 parole."
+            description: "La prima frase che si vede. Meglio breve: 6-10 parole. Se scrivi due frasi, ognuna va su una riga e la seconda diventa arancione."
           - name: hero_testo
             label: "Testo sotto il titolo"
             type: text
@@ -94,6 +94,7 @@ content:
           - name: chi_titolo
             label: "Sezione 'Chi è': titolo"
             type: string
+            description: "Se contiene il tuo nome (Alessandro Porcari), il nome va su una riga sua ed è evidenziato in arancione."
           - name: chi_testo
             label: "Sezione 'Chi è': testo"
             type: text
@@ -190,13 +191,10 @@ content:
           - name: titolo
             label: "Titolo"
             type: string
+            description: "Se scrivi due frasi, ognuna va su una riga e la seconda diventa arancione."
           - name: intro
             label: "Testo introduttivo"
             type: text
-          - name: nota_prezzi
-            label: "Nota sui prezzi"
-            type: text
-            description: "Compare sotto l'elenco dei servizi."
           - name: elenco
             label: "Servizi"
             type: object
@@ -273,6 +271,7 @@ content:
           - name: titolo
             label: "Titolo"
             type: string
+            description: "Se scrivi due frasi, ognuna va su una riga e la seconda diventa arancione."
           - name: intro
             label: "Testo introduttivo"
             type: text
@@ -298,6 +297,7 @@ content:
           - name: titolo
             label: "Titolo"
             type: string
+            description: "Se scrivi due frasi, ognuna va su una riga e la seconda diventa arancione."
           - name: intro
             label: "Testo introduttivo"
             type: text
@@ -336,7 +336,7 @@ content:
             label: "Titolo grande in alto"
             type: string
             required: true
-            description: "La prima frase che si vede. Meglio breve: 6-10 parole."
+            description: "La prima frase che si vede. Meglio breve: 6-10 parole. Se scrivi due frasi, ognuna va su una riga e la seconda diventa arancione."
           - name: hero_testo
             label: "Testo sotto il titolo"
             type: text
@@ -344,6 +344,7 @@ content:
           - name: chi_titolo
             label: "Sezione 'Chi è': titolo"
             type: string
+            description: "Se contiene il tuo nome (Alessandro Porcari), il nome va su una riga sua ed è evidenziato in arancione."
           - name: chi_testo
             label: "Sezione 'Chi è': testo"
             type: text
@@ -443,10 +444,6 @@ content:
           - name: intro
             label: "Testo introduttivo"
             type: text
-          - name: nota_prezzi
-            label: "Nota sui prezzi"
-            type: text
-            description: "Compare sotto l'elenco dei servizi."
           - name: elenco
             label: "Servizi"
             type: object

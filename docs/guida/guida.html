@@ -48,12 +48,12 @@ th { font-weight: 600; background: #E7DECF; }
   <h1>Come modificare il sito<br>di Akeron Muscle Lab</h1>
   <p style="margin-top:12pt">Una guida passo passo per cambiare da solo contatti, presentazione e servizi, in italiano e in inglese. Non serve sapere niente di programmazione.</p>
  </div>
- <p class="who">Per Alessandro Porcari · Versione 1</p>
+ <p class="who">Per Alessandro Porcari · Versione 2, dicembre 2026</p>
 </div>
 
 <h2>In breve</h2>
 <div class="box"><p><b>L'indirizzo del sito</b>, da condividere con clienti e sui social:<br><b>akeronmusclelab.github.io/akml-site</b> (italiano)<br><b>akeronmusclelab.github.io/akml-site/en</b> (inglese)</p></div>
-<p>Il sito si modifica da una pagina web chiamata <b>Pages CMS</b>: dentro trovi dei moduli già pronti, con un campo per ogni informazione (il tuo numero WhatsApp, la tua storia, i servizi…). Scrivi, premi <b>Salva</b>, e dopo pochi minuti il sito si aggiorna da solo.</p>
+<p>Il sito si modifica da una pagina web chiamata <b>Pages CMS</b>: dentro trovi dei moduli già pronti, con un campo per ogni informazione (il tuo numero WhatsApp, la tua storia, i servizi…). Scrivi, premi <b>Save</b> (Salva), e dopo 1-3 minuti il sito si aggiorna da solo.</p>
 <p>Per entrare in Pages CMS serve un account <b>GitHub</b>, il servizio che conserva i file del sito. Lo crei una volta sola.</p>
 <ol class="toc">
  <li>Crea l'account GitHub e accetta l'invito</li>
@@ -99,6 +99,7 @@ th { font-weight: 600; background: #E7DECF; }
  <li>La prima volta GitHub ti chiede di autorizzare Pages CMS: premi <b>Authorize</b>.</li>
  <li>Nell'elenco scegli il sito (il progetto <b>akml-site</b>).</li>
 </ol>
+<div class="box"><p><b>Non trovi akml-site nell'elenco?</b> La prima volta, chi possiede l'account GitHub <b>akeronmusclelab</b> deve entrare su app.pagescms.org con quell'account e premere <b>Install</b> quando gli viene chiesto di installare Pages CMS, scegliendo il progetto <b>akml-site</b>. Va fatto una volta sola: dopo il progetto compare anche a te.</p></div>
 <figure>
  <img src="img/pagescms-login.png" alt="">
  <figcaption>La pagina di accesso di Pages CMS. Usa il pulsante "Sign in with GitHub".</figcaption>
@@ -138,12 +139,13 @@ th { font-weight: 600; background: #E7DECF; }
 
 <section>
 <h2>4. Modifica la presentazione</h2>
-<p>Clicca <b>Testi in italiano</b>. I campi sono divisi per pagina.</p>
+<p>Clicca <b>Testi in italiano</b>. I campi sono divisi per pagina. Vale per tutti i titoli delle pagine (Servizi, Consulenza gratuita, Contatti): due frasi vanno su due righe, con la seconda in arancione.</p>
 <h3>Pagina iniziale (Home)</h3>
 <ul>
- <li><b>Titolo grande in alto</b>: la prima frase che si vede. Tienila breve, 6-10 parole.</li>
+ <li><b>Titolo grande in alto</b>: la prima frase che si vede. Tienila breve, 6-10 parole. Se scrivi <b>due frasi</b>, ognuna va su una riga sua e la seconda diventa arancione: oggi è "Ogni serie ha un motivo. Te lo spiego io."</li>
+ <li><b>Sezione 'Chi è': titolo</b>: oggi è "Mi chiamo Alessandro Porcari." Se nel titolo c'è il tuo nome, il nome va su una riga sua ed è evidenziato in arancione.</li>
  <li><b>Testo sotto il titolo</b>: due o tre frasi su chi sei e come si comincia.</li>
- <li><b>Perché sceglierti: motivi</b>: una lista. Clicca su un motivo per aprirlo, oppure su <b>Add</b> per aggiungerne uno. Ne bastano tre.</li>
+ <li><b>Perché sceglierti: motivi</b>: una lista. Clicca su un motivo per aprirlo, oppure su <b>Add</b> per aggiungerne uno. Ne bastano tre: sul sito diventano "Serie 1, Serie 2, Serie 3". Tieni i titoli brevi, così stanno su una riga.</li>
 </ul>
 <h3>Pagina Chi sono</h3>
 <ul>
@@ -157,7 +159,7 @@ th { font-weight: 600; background: #E7DECF; }
 
 <section>
 <h2>5. Modifica i servizi</h2>
-<p>In <b>Testi in italiano</b> scorri fino a <b>Pagina Servizi</b> e apri <b>Servizi</b>. Oggi ce ne sono due: <i>Coaching online</i> e <i>Personal training</i>.</p>
+<p>In <b>Testi in italiano</b> scorri fino a <b>Pagina Servizi</b> e apri <b>Servizi</b>. Oggi ce ne sono due: <i>Coaching online</i> e <i>Personal training</i>. Sul sito ogni servizio è una <b>scheda da palestra</b>, con la clip in alto e le righe come un registro degli allenamenti.</p>
 <ul>
  <li>Per <b>modificare</b> un servizio, cliccalo e cambia i campi.</li>
  <li>Per <b>aggiungerne</b> uno, premi <b>Add</b> in fondo alla lista.</li>
@@ -167,17 +169,18 @@ th { font-weight: 600; background: #E7DECF; }
 <table>
  <tr><th>Campo</th><th>A cosa serve</th></tr>
  <tr><td>Nome del servizio</td><td>Obbligatorio. È il titolo della scheda.</td></tr>
- <tr><td>Icona</td><td>"Online" (computer) o "In presenza" (manubrio).</td></tr>
+ <tr><td>Icona</td><td>"Online" (computer) o "In presenza" (manubrio). Compare dentro l'esagono accanto al nome.</td></tr>
+ <tr><td>Scheda (righe del registro)</td><td>Le righe della scheda: a sinistra la voce, a destra il dettaglio. Oggi sono <i>Dove</i>, <i>Si parte da</i>, <i>Programma</i> e <i>Costi</i>. Premi <b>Add</b> per aggiungere una riga, il cestino per toglierla.</td></tr>
  <tr><td>Per chi è</td><td>Una frase. Compare anche nella Home, sotto il nome del servizio.</td></tr>
  <tr><td>Descrizione</td><td>Il testo principale della scheda.</td></tr>
  <tr><td>Cosa comprende</td><td>Una lista di voci brevi, ognuna con una spunta.</td></tr>
  <tr><td>Come funziona</td><td>Durata, frequenza, modalità.</td></tr>
 </table>
-<p>I prezzi non sono pubblicati: la <b>Nota sui prezzi</b> spiega che si definiscono nella chiamata. Se un giorno vorrai pubblicarli, potrai scriverli nella descrizione.</p>
+<p>I prezzi non sono pubblicati: oggi la riga <i>Costi</i> della scheda dice "Definiti insieme in chiamata". Se un giorno vorrai pubblicarli, basta cambiare quella riga.</p>
 <div class="shot-todo"><div><b>Screenshot da inserire</b>La lista "Servizi" in Pages CMS con i due servizi e il pulsante Add.</div></div>
 <figure>
  <img src="img/sito-servizi.png" alt="">
- <figcaption>La pagina Servizi sul sito. I campi vuoti non compaiono.</figcaption>
+ <figcaption>Le schede dei servizi sul sito: nome, icona nell'esagono e righe del registro. I campi vuoti non compaiono.</figcaption>
 </figure>
 </section>
 
@@ -201,20 +204,21 @@ th { font-weight: 600; background: #E7DECF; }
 <table>
  <tr><th>Cosa succede</th><th>Tempo</th></tr>
  <tr><td>Pages CMS salva la modifica</td><td>Subito</td></tr>
- <tr><td>Il sito viene ricostruito e pubblicato</td><td>Di solito 1-3 minuti</td></tr>
- <tr><td>La modifica si vede su tutti i telefoni e computer</td><td>A volte fino a 10 minuti</td></tr>
+ <tr><td>Il sito viene ricostruito e pubblicato</td><td>1-3 minuti</td></tr>
 </table>
-<p>Per vedere subito la versione nuova, ricarica la pagina: su computer premi <b>Ctrl + F5</b> (su Mac <b>Cmd + Shift + R</b>), su telefono chiudi e riapri la pagina.</p>
+<p>Poi ricarica la pagina del sito e vedi la modifica. Se dopo 5 minuti vedi ancora la versione vecchia, ricaricala ancora: su computer con <b>Ctrl + F5</b> (su Mac <b>Cmd + Shift + R</b>), su telefono chiudendo e riaprendo la pagina.</p>
 <div class="box"><p>Puoi fare più modifiche di seguito: ogni salvataggio aggiorna il sito, e l'ultimo vince.</p></div>
 
 <h2 style="margin-top:22pt">8. Se qualcosa non va</h2>
 <table>
  <tr><th>Problema</th><th>Cosa fare</th></tr>
- <tr><td>Dopo 10 minuti il sito non è cambiato</td><td>Ricarica la pagina come spiegato sopra. Se ancora niente, controlla in Pages CMS che la modifica sia salvata (riapri il campo).</td></tr>
+ <tr><td>Dopo 5 minuti il sito non è cambiato</td><td>Ricarica la pagina come spiegato sopra. Se ancora niente, controlla in Pages CMS che la modifica sia salvata (riapri il campo). Se è salvata, scrivi a chi gestisce il sito: probabilmente la pubblicazione si è fermata.</td></tr>
  <tr><td>Un link (Instagram, Facebook…) non funziona</td><td>Controlla che inizi con <b>https://</b> e che sia l'indirizzo completo copiato dalla barra del browser.</td></tr>
  <tr><td>Il pulsante WhatsApp apre una chat sbagliata</td><td>Controlla il numero: deve avere il prefisso, per esempio <b>+39</b>.</td></tr>
  <tr><td>Ho cancellato un testo per errore</td><td>Niente panico: ogni versione del sito è conservata e si può ripristinare. Scrivi a chi gestisce il sito indicando cosa hai cambiato e più o meno a che ora.</td></tr>
  <tr><td>Pages CMS dice che non hai accesso</td><td>Probabilmente l'invito GitHub non è stato accettato o è scaduto. Chiedine uno nuovo.</td></tr>
+ <tr><td>In Pages CMS non compare il progetto akml-site</td><td>Manca l'installazione di Pages CMS sull'account <b>akeronmusclelab</b>: vedi il riquadro nel capitolo 2.</td></tr>
+ <tr><td>Un titolo va a capo in un punto strano</td><td>Accorcialo di qualche parola, oppure dividilo in due frasi con un punto.</td></tr>
  <tr><td>Qualcosa sul sito si vede male</td><td>Fai uno screenshot dal telefono o dal computer e mandalo a chi gestisce il sito.</td></tr>
 </table>
 <div class="box"><p><b>Cosa non serve toccare:</b> le altre parti del progetto (cartelle, file di codice) non vanno modificate. Tutto quello che puoi cambiare è dentro i tre moduli di Pages CMS.</p></div>
