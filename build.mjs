@@ -164,7 +164,7 @@ const pending = (lang) => `<p class="pending">${esc(UI[lang].pending)}</p>`;
 function home(lang) {
   const u = UI[lang], h = T[lang].home, from = PAGES.home[lang], s = T[lang].servizi;
   return `
-<section class="hero" aria-labelledby="h1">
+<section class="hero hero-type" aria-labelledby="h1">
  <div class="wrap hero-grid">
   <div class="hero-text" data-enter>
    <p class="kicker">${esc(C.marchio)} · ${esc(u.firstFree)}</p>
@@ -172,15 +172,15 @@ function home(lang) {
    <p class="lead">${esc(h.hero_testo)}</p>
    <div class="actions">${btn(rel(from, PAGES.consulenza[lang]), u.bookCall)}${contactAction(lang, from)}</div>
   </div>
-  <div class="hero-media" data-enter-media>
-   ${photo(from, 'hero', { eager: true, sizes: '(min-width: 1024px) 46vw, 100vw', alt: lang === 'it' ? `${C.nome} in canotta ocra davanti allo sfondo in acciaio con il logo ${C.marchio}` : `${C.nome} in a mustard tank top in front of the steel backdrop with the ${C.marchio} logo` })}
+  <div class="hero-mark" data-enter-media aria-hidden="true">
+   <img src="${rel(from, 'assets/img/logo-400.webp')}" width="400" height="400" alt="" fetchpriority="high">
   </div>
  </div>
 </section>
 
 <section class="sec chi" aria-labelledby="chi-h">
  <div class="wrap split">
-  <div class="split-media" data-reveal>${photo(from, 'volto', { sizes: '(min-width: 1024px) 38vw, 100vw', alt: lang === 'it' ? `Ritratto di ${C.nome}` : `Portrait of ${C.nome}` })}</div>
+  <div class="split-media" data-reveal>${photo(from, 'hero', { sizes: '(min-width: 1024px) 46vw, 100vw', alt: lang === 'it' ? `${C.nome} in canotta ocra davanti allo sfondo in acciaio con il logo ${C.marchio}` : `${C.nome} in a mustard tank top in front of the steel backdrop with the ${C.marchio} logo` })}</div>
   <div class="split-text" data-reveal>
    <h2 id="chi-h">${esc(h.chi_titolo)}</h2>
    ${paras(h.chi_testo)}
@@ -202,17 +202,13 @@ function home(lang) {
     <span class="svc-txt"><strong>${esc(x.nome)}</strong><span>${esc(has(x.per_chi) ? x.per_chi : has(x.descrizione) ? String(x.descrizione).split(/\n/)[0] : u.serviceFallback)}</span></span>
     ${icon('arrow')}</a></li>`).join('')}
   </ul>
-  <div class="svc-media" data-reveal>${photo(from, 'figura', { sizes: '(min-width: 1024px) 40vw, 100vw', alt: lang === 'it' ? `${C.nome} accanto al logo AKML` : `${C.nome} next to the AKML logo` })}</div>
  </div>
 </section>
 
 <section class="sec why light" aria-labelledby="why-h">
- <div class="wrap split split-rev">
-  <div class="split-text" data-reveal>
-   <h2 id="why-h">${esc(h.perche_titolo)}</h2>
-   <dl class="reasons">${(h.perche_motivi || []).filter((m) => has(m.titolo)).map((m) => `<div><dt>${esc(m.titolo)}</dt><dd>${esc(m.testo)}</dd></div>`).join('')}</dl>
-  </div>
-  <div class="split-media" data-reveal>${photo(from, 'mani', { sizes: '(min-width: 1024px) 40vw, 100vw', alt: lang === 'it' ? 'Le mani di Alessandro con le fasce da polso' : 'Alessandro\'s hands in wrist wraps' })}</div>
+ <div class="wrap why-in">
+  <h2 id="why-h" data-reveal>${esc(h.perche_titolo)}</h2>
+  <dl class="reasons" data-reveal>${(h.perche_motivi || []).filter((m) => has(m.titolo)).map((m) => `<div><dt>${esc(m.titolo)}</dt><dd>${esc(m.testo)}</dd></div>`).join('')}</dl>
  </div>
 </section>
 ${closeBand(lang, from)}`;
@@ -261,7 +257,6 @@ function servizi(lang) {
 
 <section class="sec" aria-label="${esc(s.titolo)}">
  <div class="wrap svc-page">
-  <div class="svc-aside" data-reveal>${photo(from, 'figura', { sizes: '(min-width: 1024px) 34vw, 100vw', alt: lang === 'it' ? `${C.nome} accanto al logo AKML` : `${C.nome} next to the AKML logo`, ratio: '4 / 5' })}</div>
   <div class="svc-items">
    ${list.map((x) => `<article class="svc-item" id="${slug(x.nome)}" data-reveal>
     <header><span class="svc-ico">${icon(x.icona === 'sala' ? 'sala' : 'online')}</span><h2>${esc(x.nome)}</h2></header>
