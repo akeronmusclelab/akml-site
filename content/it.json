@@ -1,21 +1,9 @@
 {
-  "seo": {
-    "home_titolo": "Alessandro Porcari · Personal trainer e coach online",
-    "home_descrizione": "Alessandro Porcari, personal trainer: allenamento di persona e coaching online. Si comincia con una chiamata conoscitiva gratuita.",
-    "chi_sono_titolo": "Chi sono · Alessandro Porcari, personal trainer",
-    "chi_sono_descrizione": "La storia, l'approccio e le certificazioni di Alessandro Porcari, personal trainer e coach online.",
-    "servizi_titolo": "Personal training e coaching online · Alessandro Porcari",
-    "servizi_descrizione": "Coaching online e personal training con Alessandro Porcari. I costi si definiscono nella chiamata gratuita.",
-    "consulenza_titolo": "Consulenza gratuita · Alessandro Porcari",
-    "consulenza_descrizione": "Prenota la chiamata conoscitiva gratuita con Alessandro Porcari, personal trainer.",
-    "contatti_titolo": "Contatti · Alessandro Porcari",
-    "contatti_descrizione": "Scrivi ad Alessandro Porcari, personal trainer: email, WhatsApp e social."
-  },
   "home": {
     "hero_titolo": "Ogni serie ha un motivo. Te lo spiego io.",
-    "hero_testo": "Sono Alessandro Porcari, personal trainer. Ti seguo di persona o online, e si parte da una chiamata gratuita: obiettivi, tempo a disposizione, punto di partenza.",
+    "hero_testo": "Sono Alessandro Porcari, personal trainer pluricertificato. Ti seguo di persona o online, e si parte da una chiamata gratuita: obiettivi, tempo a disposizione, punto di partenza.",
     "chi_titolo": "Mi chiamo Alessandro Porcari.",
-    "chi_testo": "Akeron Muscle Lab è il nome che ho dato al mio lavoro. La mia storia, il metodo e le certificazioni li trovi nella pagina dedicata.",
+    "chi_testo": "Akeron Muscle Lab è il nome che ho dato al mio progetto. La mia storia, il metodo e le certificazioni li trovi nella pagina dedicata.",
     "servizi_titolo": "Al tuo fianco in sala, o a distanza.",
     "servizi_testo": "Il programma si scrive sulla tua settimana, non su una scheda fotocopiata uguale per tutti.",
     "perche_titolo": "Tre regole che non salto mai.",
@@ -26,28 +14,24 @@
       },
       {
         "titolo": "Costi chiari, detti a voce",
-        "testo": "Niente listini da decifrare: durata e costo del percorso li definiamo insieme nella chiamata."
+        "testo": "Niente listini da decifrare: durata e investimento del percorso li definiamo insieme nella chiamata."
       },
       {
         "titolo": "Cambia il posto, non il metodo.",
-        "testo": "Personal training di persona oppure coaching a distanza, con lo stesso metodo e le stesse verifiche."
+        "testo": "Personal training di persona oppure coaching a distanza, con lo stesso metodo e le stesse verifiche progressive."
       }
     ],
     "consulenza_titolo": "Prima serie: una chiamata gratuita.",
-    "consulenza_testo": "Ci conosciamo, parliamo dei tuoi obiettivi e capisci se il mio modo di lavorare fa per te. Nessun impegno."
+    "consulenza_testo": "Ci conosciamo, parliamo dei tuoi obiettivi e capiamo se il mio modo di lavorare fa per te. Nessun impegno."
   },
   "chi_sono": {
     "titolo": "Alessandro Porcari",
-    "sottotitolo": "Personal trainer e coach online. Akeron Muscle Lab è il nome del mio lavoro.",
-    "storia": "",
-    "approccio_titolo": "Come lavoro",
-    "approccio": [],
-    "certificazioni": []
+    "sottotitolo": "Personal trainer e coach online. Akeron Muscle Lab è il nome del mio progetto.",
+    "approccio_titolo": "Come lavoro"
   },
   "servizi": {
     "titolo": "Scegli dove. Al resto penso io.",
     "intro": "Due percorsi, un unico metodo. Quale sia il più adatto lo decidiamo insieme nella chiamata gratuita.",
-    "nota_prezzi": "I costi non sono pubblicati: li definiamo nella chiamata, in base al percorso.",
     "elenco": [
       {
         "nome": "Coaching online",
@@ -69,11 +53,7 @@
             "voce": "Costi",
             "dettaglio": "Definiti insieme in chiamata"
           }
-        ],
-        "per_chi": "",
-        "descrizione": "",
-        "include": [],
-        "modalita": ""
+        ]
       },
       {
         "nome": "Personal training",
@@ -95,14 +75,9 @@
             "voce": "Costi",
             "dettaglio": "Definiti insieme in chiamata"
           }
-        ],
-        "per_chi": "",
-        "descrizione": "",
-        "include": [],
-        "modalita": ""
+        ]
       }
-    ],
-    "domande": []
+    ]
   },
   "consulenza": {
     "titolo": "Prima di allenarci, parliamo.",
@@ -126,5 +101,17 @@
     "titolo": "Scrivimi.",
     "intro": "Per domande, informazioni o per fissare la consulenza gratuita scrivimi dove preferisci.",
     "messaggio_whatsapp": "Ciao Alessandro, ti scrivo dal tuo sito."
+  },
+  "seo": {
+    "home_titolo": "Alessandro Porcari · Personal trainer e coach online",
+    "home_descrizione": "Alessandro Porcari, personal trainer: allenamento di persona e coaching online. Si comincia con una chiamata conoscitiva gratuita.",
+    "chi_sono_titolo": "Chi sono · Alessandro Porcari, personal trainer",
+    "chi_sono_descrizione": "La storia, l'approccio e le certificazioni di Alessandro Porcari, personal trainer e coach online.",
+    "servizi_titolo": "Personal training e coaching online · Alessandro Porcari",
+    "servizi_descrizione": "Coaching online e personal training con Alessandro Porcari. I costi si definiscono nella chiamata gratuita.",
+    "consulenza_titolo": "Consulenza gratuita · Alessandro Porcari",
+    "consulenza_descrizione": "Prenota la chiamata conoscitiva gratuita con Alessandro Porcari, personal trainer.",
+    "contatti_titolo": "Contatti · Alessandro Porcari",
+    "contatti_descrizione": "Scrivi ad Alessandro Porcari, personal trainer: email, WhatsApp e social."
   }
 }
