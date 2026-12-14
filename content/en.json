@@ -1,21 +1,9 @@
 {
-  "seo": {
-    "home_titolo": "Alessandro Porcari · Personal trainer and online coach",
-    "home_descrizione": "Alessandro Porcari, personal trainer: in-person training and online coaching. It all starts with a free intro call.",
-    "chi_sono_titolo": "About · Alessandro Porcari, personal trainer",
-    "chi_sono_descrizione": "The story, approach and certifications of Alessandro Porcari, personal trainer and online coach.",
-    "servizi_titolo": "Personal training and online coaching · Alessandro Porcari",
-    "servizi_descrizione": "Online coaching and personal training with Alessandro Porcari. Pricing is agreed on the free call.",
-    "consulenza_titolo": "Free consultation · Alessandro Porcari",
-    "consulenza_descrizione": "Book a free intro call with Alessandro Porcari, personal trainer.",
-    "contatti_titolo": "Contact · Alessandro Porcari",
-    "contatti_descrizione": "Get in touch with Alessandro Porcari, personal trainer: email, WhatsApp and social."
-  },
   "home": {
     "hero_titolo": "Every set has a reason. I'll tell you why.",
-    "hero_testo": "I'm Alessandro Porcari, a personal trainer. I coach in person or online, and it all starts with a free call: your goals, the time you have, where you're starting from.",
+    "hero_testo": "I'm Alessandro Porcari, a pluri-certified personal trainer. I coach in person or online, and it all starts with a free call: your goals, the time you have, where you're starting from.",
     "chi_titolo": "My name is Alessandro Porcari.",
-    "chi_testo": "Akeron Muscle Lab is the name I gave my work. My story, my method and my certifications are on the about page.",
+    "chi_testo": "Akeron Muscle Lab is the name I gave my project. My story, my method and my certifications are on the about page.",
     "servizi_titolo": "Next to you in the gym, or from a distance.",
     "servizi_testo": "Your programme is written around your week, not photocopied from someone else’s.",
     "perche_titolo": "Three rules I never skip.",
@@ -26,7 +14,7 @@
       },
       {
         "titolo": "Clear pricing, said out loud",
-        "testo": "No price lists to decode: we agree the length and cost of your plan together on the call."
+        "testo": "No price lists to decode: we agree the length and investment of your plan together on the call."
       },
       {
         "titolo": "Different place, same method.",
@@ -38,16 +26,12 @@
   },
   "chi_sono": {
     "titolo": "Alessandro Porcari",
-    "sottotitolo": "Personal trainer and online coach. Akeron Muscle Lab is the name of my work.",
-    "storia": "",
-    "approccio_titolo": "How I work",
-    "approccio": [],
-    "certificazioni": []
+    "sottotitolo": "Personal trainer and online coach. Akeron Muscle Lab is the name of my project.",
+    "approccio_titolo": "How I work"
   },
   "servizi": {
     "titolo": "You pick where. I'll handle the rest.",
     "intro": "Two ways in, one method. We'll work out which one fits you best on the free call.",
-    "nota_prezzi": "Prices aren't published: we agree them on the call, based on your plan.",
     "elenco": [
       {
         "nome": "Online coaching",
@@ -69,11 +53,7 @@
             "voce": "Pricing",
             "dettaglio": "Agreed together on the call"
           }
-        ],
-        "per_chi": "",
-        "descrizione": "",
-        "include": [],
-        "modalita": ""
+        ]
       },
       {
         "nome": "Personal training",
@@ -95,14 +75,9 @@
             "voce": "Pricing",
             "dettaglio": "Agreed together on the call"
           }
-        ],
-        "per_chi": "",
-        "descrizione": "",
-        "include": [],
-        "modalita": ""
+        ]
       }
-    ],
-    "domande": []
+    ]
   },
   "consulenza": {
     "titolo": "Before we train, we talk.",
@@ -126,5 +101,17 @@
     "titolo": "Write to me.",
     "intro": "Questions, information, or ready to book your free call? Message me wherever suits you.",
     "messaggio_whatsapp": "Hi Alessandro, I found you through your website."
+  },
+  "seo": {
+    "home_titolo": "Alessandro Porcari · Personal trainer and online coach",
+    "home_descrizione": "Alessandro Porcari, personal trainer: in-person training and online coaching. It all starts with a free intro call.",
+    "chi_sono_titolo": "About · Alessandro Porcari, personal trainer",
+    "chi_sono_descrizione": "The story, approach and certifications of Alessandro Porcari, personal trainer and online coach.",
+    "servizi_titolo": "Personal training and online coaching · Alessandro Porcari",
+    "servizi_descrizione": "Online coaching and personal training with Alessandro Porcari. Pricing is agreed on the free call.",
+    "consulenza_titolo": "Free consultation · Alessandro Porcari",
+    "consulenza_descrizione": "Book a free intro call with Alessandro Porcari, personal trainer.",
+    "contatti_titolo": "Contact · Alessandro Porcari",
+    "contatti_descrizione": "Get in touch with Alessandro Porcari, personal trainer: email, WhatsApp and social."
   }
 }
