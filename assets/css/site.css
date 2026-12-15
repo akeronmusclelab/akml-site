@@ -917,3 +917,4 @@ h2 { font-size: clamp(42px, 6vw, 92px); line-height: 0.92; margin-bottom: 0.4em;
 [data-page="home"] .sec.why { min-height: 0; padding-bottom: clamp(40px, 5vw, 72px); }
 [data-page="home"] .sec.svc { padding-top: clamp(40px, 5vw, 72px); }
 @media (min-width: 1024px) { [data-page="home"] .sec.why { min-height: 0; } }
+.svc-head > .duo { margin-top: clamp(28px, 4vw, 56px); }
