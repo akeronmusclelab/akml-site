@@ -918,3 +918,34 @@ h2 { font-size: clamp(42px, 6vw, 92px); line-height: 0.92; margin-bottom: 0.4em;
 [data-page="home"] .sec.svc { padding-top: clamp(40px, 5vw, 72px); }
 @media (min-width: 1024px) { [data-page="home"] .sec.why { min-height: 0; } }
 .svc-head > .duo { margin-top: clamp(28px, 4vw, 56px); }
+
+/* Contatti: email in evidenza + social come icone */
+.ch-social { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 18px; }
+.ch-social p { margin: 0; font-size: 14.5px; color: var(--cenere); }
+.light .ch-social p { color: var(--sabbia-mut); }
+.ico-links { display: flex; gap: 10px; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
+.ico-links a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--acciaio); color: var(--osso); transition: color 200ms ease, border-color 200ms ease, background-color 200ms ease; }
+.light .ico-links a { border-color: var(--rule-light); color: var(--inchiostro); }
+.ico-links .ico { width: 20px; height: 20px; }
+@media (hover: hover) { .ico-links a:hover { color: var(--brace); border-color: var(--brace); } .light .ico-links a:hover { color: var(--brace-scura); border-color: var(--brace-scura); } }
+.ico-links a:focus-visible { outline: 2px solid var(--brace); outline-offset: 3px; }
+.scheda-ch .ch-social { border-top: 1px solid var(--acciaio); margin-top: 0; }
+
+/* Footer compatto */
+.ft { padding: 32px 0 calc(20px + env(safe-area-inset-bottom)); font-size: 14.5px; }
+.ft-grid { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 32px; }
+.ft-brand { display: flex; gap: 12px; align-items: center; grid-column: auto; }
+.ft-brand img { width: 44px; height: 44px; }
+.ft-brand strong { font-size: 16px; }
+.ft-brand p { font-size: 13.5px; line-height: 1.4; }
+.ft-nav { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.ft-nav a { padding: 10px 0; }
+.ft-ico a { width: 40px; height: 40px; }
+.ft-base { margin-top: 16px; padding-top: 14px; font-size: 13px; }
+.ft-base a { padding: 6px 0; }
+@media (min-width: 1024px) {
+  .ft-grid, .ft-base { display: flex; }
+  .ft-grid > *, .ft-base > p { grid-column: auto !important; }
+}
+@media (max-width: 1023px) { .ft { padding-bottom: calc(88px + env(safe-area-inset-bottom)); } }
+.ft-base { align-items: center; }
