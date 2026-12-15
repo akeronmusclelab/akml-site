@@ -125,17 +125,11 @@ function footer(lang, key) {
   return `<footer class="ft">
  <div class="wrap ft-grid">
   <div class="ft-brand">
-   <img src="${rel(from, 'assets/img/logo.svg')}" width="72" height="72" alt="" loading="lazy">
+   <img src="${rel(from, 'assets/img/logo.svg')}" width="44" height="44" alt="" loading="lazy">
    <p><strong>${esc(C.nome)}</strong><br>${esc(u.footerLine)} · ${esc(C.marchio)}</p>
   </div>
-  <div>
-   <h2 class="ft-h">${esc(u.pagesTitle)}</h2>
-   <ul>${['home', 'chi_sono', 'servizi', 'consulenza', 'contatti'].map((k) => `<li><a class="ul" href="${rel(from, PAGES[k][lang])}">${esc(u.nav[k])}</a></li>`).join('')}</ul>
-  </div>
-  <div>
-   <h2 class="ft-h">${esc(u.contactsTitle)}</h2>
-   <ul>${ch.map((c) => `<li><a class="ul" href="${esc(c.href)}"${extAttrs(c.href, lang)}>${(c.k === 'email' || c.k === 'telefono' ? esc(c.value) : esc(c.label)).replace('@', '@<wbr>')}</a></li>`).join('')}</ul>
-  </div>
+  <nav class="ft-nav" aria-label="${esc(u.pagesTitle)}">${['home', 'chi_sono', 'servizi', 'consulenza', 'contatti'].map((k) => `<a class="ul" href="${rel(from, PAGES[k][lang])}">${esc(u.nav[k])}</a>`).join('')}</nav>
+  ${iconLinks(ch, lang, 'ft-ico')}
  </div>
  <div class="wrap ft-base">
   <p>© ${today.getFullYear()} ${esc(C.nome)}${has(C.partita_iva) ? ` · ${u.vat} ${esc(C.partita_iva)}` : ''}</p>
@@ -406,7 +400,7 @@ function consulenza(lang) {
 ${ch.length ? `<section class="sec light meanwhile" aria-labelledby="mw-h">
  <div class="wrap">
   <h2 id="mw-h" data-reveal>${esc(u.meanwhile)}</h2>
-  <ul class="ch-list" data-reveal>${ch.map((x) => chRow(x, lang)).join('')}</ul>
+  <div data-reveal>${chBlock(lang)}</div>
  </div>
 </section>` : ''}`;
 }
@@ -415,6 +409,14 @@ const chRow = (x, lang) => `<li><a class="ch ch-${x.k}" href="${esc(x.href)}"${e
  <span class="ch-ico">${icon(x.k)}</span>
  <span class="ch-txt"><span class="ch-l">${esc(x.label)}</span><span class="ch-v">${esc(x.value).replace('@', '@<wbr>')}</span></span>
  ${icon(ext(x.href) ? 'arrowOut' : 'arrow')}${ext(x.href) ? `<span class="sr"> ${esc(UI[lang].newTab)}</span>` : ''}</a></li>`;
+
+const DIRECT = ['whatsapp', 'telefono', 'email'];
+// Icone tonde con nome accessibile (niente link visibili).
+const iconLinks = (list, lang, cls = '') => `<ul class="ico-links ${cls}">${list.map((x) => `<li><a href="${esc(x.href)}"${extAttrs(x.href, lang)} aria-label="${esc(x.label)}${ext(x.href) ? ' ' + esc(UI[lang].newTab) : ''}" title="${esc(x.label)}">${icon(x.k)}</a></li>`).join('')}</ul>`;
+const chBlock = (lang) => {
+  const all = channels(lang), direct = all.filter((x) => DIRECT.includes(x.k)), social = all.filter((x) => !DIRECT.includes(x.k));
+  return `${direct.length ? `<ul class="ch-list">${direct.map((x) => chRow(x, lang)).join('')}</ul>` : ''}${social.length ? `<div class="ch-social"><p>${esc(UI[lang].followMe)}</p>${iconLinks(social, lang)}</div>` : ''}`;
+};
 
 function contatti(lang) {
   const u = UI[lang], c = T[lang].contatti, from = PAGES.contatti[lang];
@@ -425,7 +427,7 @@ function contatti(lang) {
    <h1 id="h1">${lines(c.titolo)}</h1>
    <p class="lead">${esc(c.intro)}</p>
    <div class="scheda scheda-ch"><span class="clip" aria-hidden="true"></span>
-    <ul class="ch-list">${channels(lang).map((x) => chRow(x, lang)).join('')}</ul>
+    ${chBlock(lang)}
     <a class="more" href="${rel(from, PAGES.consulenza[lang])}"><span>${esc(u.bookCall)}</span>${icon('arrow')}</a>
    </div>
   </div>
