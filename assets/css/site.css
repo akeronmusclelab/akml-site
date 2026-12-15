@@ -949,3 +949,4 @@ h2 { font-size: clamp(42px, 6vw, 92px); line-height: 0.92; margin-bottom: 0.4em;
 }
 @media (max-width: 1023px) { .ft { padding-bottom: calc(88px + env(safe-area-inset-bottom)); } }
 .ft-base { align-items: center; }
+.why .sec-hd { align-items: center; } .why .sec-hd h2 { margin-bottom: 0; }
