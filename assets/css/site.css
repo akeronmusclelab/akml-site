@@ -840,15 +840,15 @@ h2 { font-size: clamp(42px, 6vw, 92px); line-height: 0.92; margin-bottom: 0.4em;
 .o-raise-l { transform-box: view-box; transform-origin: 42px 55px; }
 .o-raise-r { transform-box: view-box; transform-origin: 78px 55px; }
 .o-pump { transform-box: fill-box; transform-origin: 50% 80%; }
-.omino.go .o-curl { animation: o-curl 1500ms var(--ease-in-out) 3; }
-.omino.go .o-raise-l { animation: o-raise-l 1600ms var(--ease-in-out) 3; }
-.omino.go .o-raise-r { animation: o-raise-r 1600ms var(--ease-in-out) 3; }
-.omino.go .o-pump { animation: o-pump 1100ms var(--ease-in-out) 3; }
+.omino .o-curl { animation: o-curl 1500ms var(--ease-in-out) infinite; }
+.omino .o-raise-l { animation: o-raise-l 1600ms var(--ease-in-out) infinite; }
+.omino .o-raise-r { animation: o-raise-r 1600ms var(--ease-in-out) infinite; }
+.omino .o-pump { animation: o-pump 1100ms var(--ease-in-out) infinite; }
 @keyframes o-curl { 0%, 100% { transform: none; } 45%, 58% { transform: rotate(142deg); } }
 @keyframes o-raise-l { 0%, 100% { transform: none; } 45%, 58% { transform: rotate(72deg); } }
 @keyframes o-raise-r { 0%, 100% { transform: none; } 45%, 58% { transform: rotate(-72deg); } }
 @keyframes o-pump { 0%, 100% { transform: none; } 40%, 60% { transform: scale(1.25); } }
-@media (prefers-reduced-motion: reduce) { .omino.go * { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .omino * { animation: none !important; } }
 
 /* Dove stanno */
 .sec-hd { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
@@ -868,7 +868,7 @@ h2 { font-size: clamp(42px, 6vw, 92px); line-height: 0.92; margin-bottom: 0.4em;
 @media (max-width: 767px) { .sec-hd .omino, .om-svc, .om-cons { width: 96px; } }
 /* Omino che saluta (Chi sono, La mia storia) */
 .o-wave { transform-box: view-box; transform-origin: 97px 42px; }
-.omino.go .o-wave { animation: o-wave 1300ms var(--ease-in-out) 3; }
+.omino .o-wave { animation: o-wave 1300ms var(--ease-in-out) infinite; }
 @keyframes o-wave { 0%, 100% { transform: none; } 25%, 75% { transform: rotate(-22deg); } 50% { transform: rotate(14deg); } }
 .st-hd { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
 .st-hd h2 { margin: 0; }
@@ -882,18 +882,18 @@ h2 { font-size: clamp(42px, 6vw, 92px); line-height: 0.92; margin-bottom: 0.4em;
 @media (min-width: 1024px) { .svc-head > .duo { grid-column: 8 / -1; grid-row: 2; align-self: end; margin: 0; } .duo .scena { width: 50%; max-width: 280px; } }
 .o-count { transform-box: view-box; transform-origin: 26px 66px; }
 .o-wave2 { transform-box: view-box; transform-origin: 97px 42px; }
-.omino.go .o-count { animation: o-count 750ms var(--ease-in-out) 6; }
-.omino.go .o-wave2 { animation: o-wave2 1600ms var(--ease-in-out) 3; }
-.omino.go .o-sig { animation: o-sig 1600ms ease 3; }
-.omino.go .o-sig2 { animation-delay: 200ms; }
+.omino .o-count { animation: o-count 750ms var(--ease-in-out) infinite; }
+.omino .o-wave2 { animation: o-wave2 1600ms var(--ease-in-out) infinite; }
+.omino .o-sig { animation: o-sig 1600ms ease infinite; }
+.omino .o-sig2 { animation-delay: 200ms; }
 @keyframes o-count { 0%, 100% { transform: none; } 50% { transform: rotate(12deg); } }
 @keyframes o-wave2 { 0%, 50%, 100% { transform: none; } 12.5%, 62.5% { transform: rotate(-22deg); } 37.5%, 87.5% { transform: rotate(14deg); } }
 @keyframes o-sig { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
 
 /* Squat (Scheda del coach, Chi sono) */
 .o-sq-legs { transform-box: view-box; transform-origin: 60px 157px; }
-.omino.go .o-sq-legs { animation: o-sq-legs 1800ms var(--ease-in-out) 3; }
-.omino.go .o-sq-up { animation: o-sq-up 1800ms var(--ease-in-out) 3; }
+.omino .o-sq-legs { animation: o-sq-legs 1800ms var(--ease-in-out) infinite; }
+.omino .o-sq-up { animation: o-sq-up 1800ms var(--ease-in-out) infinite; }
 @keyframes o-sq-legs { 0%, 100% { transform: none; } 45%, 58% { transform: scaleY(0.6); } }
 @keyframes o-sq-up { 0%, 100% { transform: none; } 45%, 58% { transform: translateY(18px); } }
 /* L'omino sta accanto alla scheda, centrato in verticale sul riquadro; su telefono sotto, centrato */
@@ -909,3 +909,11 @@ h2 { font-size: clamp(42px, 6vw, 92px); line-height: 0.92; margin-bottom: 0.4em;
   .nav a::after { left: 8px; right: 8px; }
   .brand span { font-size: 18px; }
 }
+
+/* Home: meno vuoto tra "Chi sono" e "Tre regole" */
+[data-page="home"] .sec.chi { min-height: 0; padding-bottom: clamp(32px, 4vw, 56px); }
+[data-page="home"] .sec.why { padding-top: clamp(40px, 5vw, 72px); }
+@media (min-width: 1024px) { [data-page="home"] .sec.chi { min-height: 0; } }
+[data-page="home"] .sec.why { min-height: 0; padding-bottom: clamp(40px, 5vw, 72px); }
+[data-page="home"] .sec.svc { padding-top: clamp(40px, 5vw, 72px); }
+@media (min-width: 1024px) { [data-page="home"] .sec.why { min-height: 0; } }
