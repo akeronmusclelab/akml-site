@@ -39,6 +39,8 @@ walk(C, 'contatti'); walk(T.it, 'it'); walk(T.en, 'en');
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const has = (v) => (Array.isArray(v) ? v.length > 0 : typeof v === 'string' ? v.trim() !== '' : !!v);
 const paras = (t) => String(t ?? '').trim().split(/\n\s*\n/).filter(Boolean).map((p) => `<p>${esc(p.trim()).replace(/\n/g, '<br>')}</p>`).join('');
+// A capo dopo ogni punto fermo dentro i paragrafi.
+const breakSentences = (html) => html.replace(/(<p\b[^>]*>)([\s\S]*?)(<\/p>)/g, (_, a, b, c) => a + b.replace(/([.!?])\s+(?=[A-ZÀ-ÝÈÉ«"“])/g, '$1<br>') + c);
 const slug = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const rel = (from, to) => { const depth = from.split('/').filter(Boolean).length; return ('../'.repeat(depth) || './') + to; };
 const abs = (p) => `${SITE_URL}/${p}`;
@@ -234,7 +236,7 @@ ${ticker(lang)}
    <article class="scheda scheda-id" data-reveal>
     <span class="clip" aria-hidden="true"></span>
     <header class="scheda-hd">${plate('<b class="plate-txt">AP</b>')}<p class="scheda-k">${esc(u.idCard)}</p></header>
-    ${logTable([[u.idName, esc(C.nome)], [u.idRole, esc(u.idRoleValue)], [u.idWhere, esc(u.where)]])}
+    ${logTable(u.idRows.map(([k, v]) => [k, esc(v ?? C.nome)]))}
     <a class="more" href="${rel(from, PAGES.chi_sono[lang])}"><span>${esc(u.readStory)}</span>${icon('arrow')}</a>
    </article>
   </div>
@@ -284,7 +286,7 @@ function chiSono(lang) {
    <h2 id="id-h" data-reveal>${esc(u.idCard)}</h2>
    <article class="scheda scheda-id" data-reveal><span class="clip" aria-hidden="true"></span>
     <header class="scheda-hd">${plate('<b class="plate-txt">AP</b>')}<p class="scheda-k">${esc(C.nome)}</p></header>
-    ${logTable([[u.idName, esc(C.nome)], [u.idRole, esc(u.idRoleValue)], [u.idWhere, esc(u.where)]])}
+    ${logTable(u.idRows.map(([k, v]) => [k, esc(v ?? C.nome)]))}
     <a class="more" href="${rel(from, PAGES.consulenza[lang])}"><span>${esc(u.bookCall)}</span>${icon('arrow')}</a>
    </article>${omino('squat', 'om-id')}</div></div></section>`;
   blocks.splice(1, 0, card);
@@ -549,14 +551,14 @@ for (const lang of LANGS) {
   for (const [key, fn] of Object.entries(builders)) {
     const path = PAGES[key][lang];
     await mkdir(`${OUT}/${path}`, { recursive: true });
-    await writeFile(`${OUT}/${path}index.html`, page(lang, key, fn(lang)));
+    await writeFile(`${OUT}/${path}index.html`, breakSentences(page(lang, key, fn(lang))));
     urls.push(abs(path));
   }
 }
 // 404: GitHub Pages la serve da qualsiasi profondità, quindi usa indirizzi assoluti.
 {
   const base = new URL(SITE_URL + '/').pathname;
-  let html = page('it', 'notfound', notFound('it'), { noindex: true, from: '' });
+  let html = breakSentences(page('it', 'notfound', notFound('it'), { noindex: true, from: '' }));
   html = html.replace(/(href|src|srcset)="\.\/(?!\/)/g, `$1="${base}`).replace(/href="\/"/g, `href="${base}"`);
   await writeFile(`${OUT}/404.html`, html);
 }
