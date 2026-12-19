@@ -4,5 +4,11 @@
   "email": "info.akeronmusclelab@gmail.com",
   "instagram": "https://www.instagram.com/akeronmusclelab",
   "facebook": "https://www.facebook.com/profile.php?id=61597168456314",
-  "youtube": "https://www.youtube.com/@AkeronMuscleLab"
+  "youtube": "https://www.youtube.com/@AkeronMuscleLab",
+  "altri_social": [
+    {
+      "nome": "Telegram",
+      "url": "https://t.me/akeronmusclelab"
+    }
+  ]
 }
