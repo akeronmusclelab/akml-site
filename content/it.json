@@ -1,114 +1,170 @@
 {
   "home": {
     "hero_titolo": "Ogni serie ha un motivo. Te lo spiego io.",
-    "hero_testo": "Sono Alessandro Porcari, personal trainer pluricertificato.\nTi seguo di persona o online, e si parte da una chiamata gratuita: obiettivi, tempo a disposizione, punto di partenza.",
+    "hero_testo": "Sono Alessandro Porcari, personal trainer pluricertificato e coach online. Aiuto chi ha poco tempo o non regge schede infinite a ottenere risultati reali: allenamenti brevi e scientifici a basso volume, alta intensità, frequenza calibrata e recupero ottimizzato. Ti seguo online e, prossimamente, anche in presenza: si parte da una chiamata gratuita.",
     "chi_titolo": "Mi chiamo Alessandro Porcari.",
-    "chi_testo": "Akeron Muscle Lab è il nome che ho dato al mio progetto. La mia storia, il metodo e le certificazioni li trovi nella pagina dedicata.",
-    "servizi_titolo": "Al tuo fianco in sala, o a distanza.",
+    "chi_testo": "Akeron Muscle Lab (AKML) è il nome che ho dato al mio lavoro. La mia storia, il metodo a basso volume ed alta intensità per atleti natural e le mie certificazioni li trovi nella pagina dedicata.",
+    "servizi_titolo": "Al tuo fianco a distanza, o anche in sala.",
     "servizi_testo": "Il programma si scrive sulla tua settimana, non su una scheda fotocopiata uguale per tutti.",
     "perche_titolo": "Tre regole che non salto mai.",
     "perche_motivi": [
       {
-        "titolo": "Prima ascolto, poi propongo",
-        "testo": "Un breve questionario e una chiamata servono a capire da dove parti e dove vuoi arrivare, prima di parlare di programmi."
+        "titolo": "Prima ascolto, poi propongo.",
+        "testo": "Un breve questionario e una chiamata conoscitiva gratuita servono a capire da dove parti e dove vuoi arrivare, prima ancora di parlare di programmi."
       },
       {
-        "titolo": "Costi chiari, detti a voce",
-        "testo": "Niente listini da decifrare: durata e investimento del percorso li definiamo insieme nella chiamata."
+        "titolo": "Costi chiari, detti a voce.",
+        "testo": "Niente listini asettici da decifrare: durata ed investimento del percorso li definiamo insieme in chiamata, in base alle tue necessità e possibilità."
       },
       {
-        "titolo": "Cambia il posto, non il metodo.",
-        "testo": "Personal training di persona oppure coaching a distanza, con lo stesso metodo e le stesse verifiche progressive."
+        "titolo": "Cambia il luogo, non il metodo.",
+        "testo": "Coaching Online, totalmente a distanza, oppure Coaching Ibrido, anche in presenza: con lo stesso metodo scientifico, le stesse verifiche progressive e la stessa passione nel volerti portare verso i tuoi obiettivi, con risultati reali."
       }
     ],
     "consulenza_titolo": "Prima serie: una chiamata gratuita.",
-    "consulenza_testo": "Ci conosciamo, parliamo dei tuoi obiettivi e capiamo se il mio modo di lavorare fa per te. Nessun impegno."
+    "consulenza_testo": "Ci conosciamo, analizziamo i tuoi obiettivi (ipertrofia, ricomposizione corporea, gestione della ritenzione, etc.), quanto tempo hai davvero a disposizione e la tua capacità di recupero attuale. Capiamo insieme se il metodo AKML fa per te, senza impegno."
   },
   "chi_sono": {
     "titolo": "Alessandro Porcari",
-    "sottotitolo": "Personal trainer e coach online. Akeron Muscle Lab è il nome del mio progetto.",
-    "approccio_titolo": "Come lavoro"
+    "sottotitolo": "Personal Trainer & Coach Online",
+    "storia": "Mi chiamo Alessandro Porcari ed Akeron Muscle Lab (AKML) è il nome che ho dato al mio lavoro di personal trainer e coach online.\n\nHo costruito questo metodo partendo da un problema concreto che vedo ogni giorno: quasi tutte le schede in circolazione si basano su volumi enormi e sedute interminabili. Chi inizia da zero finisce per esaurirsi e mollare dopo poche settimane; chi si allena già da anni ma ha una vita impegnata tra lavoro, studio o famiglia non riesce più a reggere quattro o cinque allenamenti da due ore né a recuperare davvero; chi cerca ricomposizione corporea o riduzione della ritenzione idrica spesso peggiora in infiammazione e gonfiore proprio a causa di programmi troppo lunghi ed estenuanti.\n\nLa chiave del mio lavoro è il fattore tempo unito alla fisiologia dell'atleta natural. Riprendo in chiave moderna e scientifica i principi dello stile \"Heavy Duty\", adattandoli al livello e alla tolleranza di ciascun allievo: poche ma efficaci serie allenanti, portate con intenzione reale fino al cedimento tecnico, esecuzione impeccabile e controllata nel tempo sotto tensione, recuperi generosi ed una frequenza calibrata ad hoc.\n\nSecondo le evidenze scientifiche più aggiornate, per un atleta natural - uomo o donna, principiante o avanzato - la crescita muscolare e il miglioramento estetico dipendono dall'equilibrio personale tra stimolo allenante e recupero. Questo approccio è decisivo per ogni obiettivo: uno stimolo preciso, intenso e breve migliora tono muscolare e microcircolo senza generare stress sistemico o infiammatorio superflui.\n\nPer chiudere il cerchio, ogni percorso integra la programmazione dell'allenamento con l'ottimizzazione dello stile di vita e una guida informativa chiara sull'integrazione, basata su materie prime certificate e dosaggi sensati secondo le ultime evidenze scientifiche: zero mode, zero conflitti d'interesse e zero sprechi di tempo o denaro. Con la salute non si scherza.",
+    "approccio_titolo": "Come lavoro",
+    "approccio": [
+      {
+        "titolo": "\"Heavy Duty\" moderno per atleti natural",
+        "testo": "Tagliamo il volume inutile: lavoriamo su range di ripetizioni mirati, cedimento tecnico e controllo adeguato del tempo sotto tensione per generare il massimo stimolo ipertrofico nel minor tempo necessario."
+      },
+      {
+        "titolo": "Equilibrio tra stimolo, frequenza e recupero",
+        "testo": "La vera risposta alla crescita muscolare avviene fuori dalla sala pesi. Calibriamo frequenza e intensità sul tuo livello - dal neofita all'avanzato - evitando accumulo di fatica o stress infiammatorio ed ottimizzando il recupero muscolare e sistemico."
+      },
+      {
+        "titolo": "Allenamento, stile di vita e integrazione",
+        "testo": "Adattiamo il programma alla tua personale fisiologia, stile di vita ed impegni, affiancando una guida informativa sull'integrazione naturale, tutto basato sulle ultime evidenze scientifiche."
+      }
+    ],
+    "certificazioni": [
+      {
+        "nome": "Tecnico Specializzato nell'Allenamento Femminile",
+        "ente": "CSEN",
+        "anno": "2026"
+      },
+      {
+        "nome": "Personal Trainer",
+        "ente": "CSEN",
+        "anno": "2024"
+      },
+      {
+        "nome": "Istruttore di sala pesi Fitness & Bodybuilding - 2° livello",
+        "ente": "CSEN",
+        "anno": "2024"
+      },
+      {
+        "nome": "Istruttore di sala pesi Fitness & Bodybuilding - 1° livello",
+        "ente": "CSEN",
+        "anno": "2024"
+      }
+    ]
   },
   "servizi": {
     "titolo": "Scegli dove. Al resto penso io.",
-    "intro": "Due percorsi, un unico metodo. Quale sia il più adatto lo decidiamo insieme nella chiamata gratuita.",
+    "intro": "Due percorsi, un unico metodo. Quale sia il più adatto lo decidiamo insieme nella chiamata gratuita.\n!!! ONLINE: A PARTIRE DA GENNAIO 2027 !!! IBRIDO: PROSSIMAMENTE !!!",
     "elenco": [
       {
-        "nome": "Coaching online",
+        "nome": "Coaching Online",
         "icona": "online",
         "scheda": [
           {
             "voce": "Dove",
-            "dettaglio": "Online, dove ti alleni tu"
+            "dettaglio": "Online, ovunque ti alleni."
           },
           {
             "voce": "Si parte da",
-            "dettaglio": "Chiamata conoscitiva gratuita"
+            "dettaglio": "Chiamata conoscitiva gratuita."
           },
           {
             "voce": "Programma",
-            "dettaglio": "Su misura: obiettivi, tempo, punto di partenza"
+            "dettaglio": "Su misura: punto di partenza, obiettivi nel medio e lungo termine, tempo a disposizione."
           },
           {
             "voce": "Costi",
-            "dettaglio": "Definiti insieme in chiamata"
+            "dettaglio": "Definiti insieme in chiamata."
           }
-        ]
+        ],
+        "per_chi": "Per chi ha poco tempo o non regge sedute infinite: per neofiti in ricomposizione corporea, per donne contro la ritenzione idrica ed per atleti intermedi/avanzati con vita impegnata.",
+        "descrizione": "Un percorso di coaching online scientifico costruito sul tuo tempo reale, non una scheda standard copia-incolla. Applicheremo un approccio a basso volume, alta intensità - una sorta di \"Heavy Duty\" scientificamente aggiornato ai tempi odierni e per natural - e frequenza calibrata, il tutto su misura per il tuo livello: imparerai a gestire tecnica, tempo sotto tensione e cedimento tecnico per ottenere reale ipertrofia, definizione o ricomposizione corporea senza bruciare inutilmente energie con ore ed ore in palestra né alimentare infiammazione o ritenzione.",
+        "include": [
+          "Chiamata conoscitiva iniziale su obiettivi, storico, tolleranza all'allenamento, stile di vita e tempo reale a disposizione.",
+          "Programmazione di allenamentio personalizzata (presto anche su App dedicata).",
+          "Documentazione aggiuntiva con i capisaldi dell'allenamento \"AKML-style\", che ti accompagnerà per tutto il percorso ed oltre.",
+          "Check periodici in videochiamata per l'analisi corporea, commento delle video-esecuzioni degli esercizi ed ogni altro feedback.",
+          "Calibrazione continua di esercizi, frequenza, stile di vita e recupero sui dati man mano raccolti: la tua programmazione muta con te e con la tua quotidianità.",
+          "Guida informativa AKML sull'integrazione basata su materie prime certificate e comprovate dalle ultime evidenze scientifiche."
+        ],
+        "modalita": "!!! COMING SOON - GENNAIO 2027 !!!\nPercorsi a medio o lungo termine. Dopo la chiamata gratuita ed il questionario iniziale, riceverai il programma d'allenamento personalizzato e guide integrative. Durante tutto il percorso assieme registrerai check fisici e d'esecuzuione per ricevere feedback mirati e aggiornamenti costanti nel tempo. Presto anche su App dedicata."
       },
       {
-        "nome": "Personal training",
+        "nome": "Coaching Ibrido (PROSSIMAMENTE)",
         "icona": "sala",
         "scheda": [
           {
             "voce": "Dove",
-            "dettaglio": "Di persona, uno a uno"
+            "dettaglio": "Online e di persona, uno a uno sia dentro che fuori lo schermo."
           },
           {
             "voce": "Si parte da",
-            "dettaglio": "Primo allenamento insieme"
+            "dettaglio": "Chiamata conoscitiva gratuita e primo allenamento insieme."
           },
           {
             "voce": "Programma",
-            "dettaglio": "Su misura: obiettivi, tempo, punto di partenza"
+            "dettaglio": "Programmazione online e sessioni tecniche integrative dal vivo."
           },
           {
             "voce": "Costi",
-            "dettaglio": "Definiti insieme in chiamata"
+            "dettaglio": "Definiti insieme in chiamata."
           }
-        ]
+        ],
+        "per_chi": "Per chi vuole unire la comodità della programmazione online alla praticità di sessioni mirate dal vivo per accelerare l'apprendimento tecnico e imparare a spingersi davvero oltre i suoi limiti in poche serie, sotto l’egida esperta e vigile del Coach.",
+        "descrizione": "Il servizio in formula ibrida è in fase di attivazione. Unirà tutto l'ecosistema del Coaching Online AKML (programmazione d'allenamento con sessioni brevi a basso volume ed alta intensità, tracciamento su futura App, attenzione allo stile di vita e guida all'integrazione) a sessioni integrative 1-a-1 in sala dedicate a biomeccanica, assetto posturale e raggiungimento sicuro del vero cedimento tecnico.",
+        "include": [
+          "Tutta la struttura completa del percorso Coaching Online AKML.",
+          "Sessioni tecniche integrative dal vivo focalizzate su esecuzione, biomeccanica e intensità reale.",
+          "Check in presenza sulle progressioni in merito a composizione corporea, postura e gestione dello stimolo allenante."
+        ],
+        "modalita": "Disponibile PROSSIMAMENTE. Potrai già partire !!! A GENNAIO 2027 !!!  con il Coaching Online per iniziare ad impostare il metodo ed ottenere i primi risultati, per poi fare successivamente l'upgrade al Coaching Ibrido nonappena esso sarà disponibile. Presto anche su App dedicata."
       }
     ]
   },
   "consulenza": {
     "titolo": "Prima di allenarci, parliamo.",
-    "intro": "Una chiamata conoscitiva per capire obiettivi, tempi e punto di partenza. È gratuita e senza impegno.",
+    "intro": "Una chiamata conoscitiva per capire punto di partenza, obiettivi, e tempo a disposizione . È gratuita e senza impegno.",
     "passi": [
       {
-        "titolo": "Compila il questionario",
+        "titolo": "Compila il questionario.",
         "testo": "Poche domande su obiettivi, esperienza e disponibilità, così la chiamata parte già dal concreto."
       },
       {
-        "titolo": "Scegli giorno e ora",
+        "titolo": "Scegli giorno ed ora.",
         "testo": "Prenoti la chiamata nel calendario, nell'orario che ti è più comodo."
       },
       {
-        "titolo": "Ricevi la proposta",
-        "testo": "Dopo la chiamata ti propongo il percorso più adatto, con durata e costo."
+        "titolo": "Ricevi la proposta.",
+        "testo": "Al termine della chiamata ti propongo il percorso più adatto alle tue esigenze."
       }
     ]
   },
   "contatti": {
-    "titolo": "Scrivimi.",
-    "intro": "Per domande, informazioni o per fissare la consulenza gratuita scrivimi dove preferisci.",
-    "messaggio_whatsapp": "Ciao Alessandro, ti scrivo dal tuo sito."
+    "titolo": "Parliamone. Senza impegno.",
+    "intro": "Hai domande sul metodo AKML, sui percorsi online, sull'App o sulle future sessioni in presenza? Scrivimi direttamente, dove preferisci.",
+    "messaggio_whatsapp": "Ciao Alessandro, ti contatto dal sito AKML. "
   },
   "seo": {
-    "home_titolo": "Alessandro Porcari · Personal trainer e coach online",
-    "home_descrizione": "Alessandro Porcari, personal trainer: allenamento di persona e coaching online. Si comincia con una chiamata conoscitiva gratuita.",
-    "chi_sono_titolo": "Chi sono · Alessandro Porcari, personal trainer",
-    "chi_sono_descrizione": "La storia, l'approccio e le certificazioni di Alessandro Porcari, personal trainer e coach online.",
-    "servizi_titolo": "Personal training e coaching online · Alessandro Porcari",
-    "servizi_descrizione": "Coaching online e personal training con Alessandro Porcari. I costi si definiscono nella chiamata gratuita.",
+    "home_titolo": "Alessandro Porcari · Personal Trainer e Coach Online",
+    "home_descrizione": "Alessandro Porcari, personal trainer pluricertificato: coaching online ed allenamento di persona. Si comincia con una chiamata conoscitiva gratuita.",
+    "chi_sono_titolo": "Chi sono · Alessandro Porcari, Personal Trainer",
+    "chi_sono_descrizione": "La storia, l'approccio e le certificazioni di Alessandro Porcari, personal trainer pluricertificato e coach online.",
+    "servizi_titolo": "Coaching Online & Coaching Ibrido · Alessandro Porcari",
+    "servizi_descrizione": "Coaching Online & Coaching Ibrido con Alessandro Porcari. I dettagli si definiscono nella chiamata conoscitiva gratuita.",
     "consulenza_titolo": "Consulenza gratuita · Alessandro Porcari",
     "consulenza_descrizione": "Prenota la chiamata conoscitiva gratuita con Alessandro Porcari, personal trainer.",
     "contatti_titolo": "Contatti · Alessandro Porcari",
