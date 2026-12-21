@@ -772,8 +772,10 @@ html:not(.js) .float { opacity: 1; transform: none; pointer-events: auto; }
   .ticker-row { flex-wrap: wrap; row-gap: 12px; }
   .js .hero-mark img { animation: fade 400ms ease both; }
 }
-/* La prima schermata lascia vedere il nastro scorrevole in fondo */
-@media (min-width: 1024px) { .hero-type { height: calc(100svh - 72px); min-height: 600px; } }
+/* La prima schermata lascia vedere il nastro scorrevole in fondo. Altezza
+   minima, non fissa: se il testo del titolo o dell'introduzione e' piu' lungo
+   la sezione si allunga, invece di finire sotto al nastro scorrevole. */
+@media (min-width: 1024px) { .hero-type { height: auto; min-height: max(600px, calc(100svh - 72px)); } }
 /* Le sezioni della home con le schede crescono col contenuto */
 [data-page="home"] .sec.chi { min-height: 0; padding-block: clamp(80px, 9vw, 136px); }
 .barbell { overflow: hidden; }
