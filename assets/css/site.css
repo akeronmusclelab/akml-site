@@ -593,7 +593,7 @@ html:not(.js) .float { opacity: 1; transform: none; pointer-events: auto; }
 
 /* Home: apertura solo tipografica, con il logo come firma */
 .hero-mark { display: none; }
-.hero-type { padding-bottom: clamp(56px, 10vw, 96px); }
+.hero-type { padding-bottom: clamp(24px, 3vw, 40px); }
 @media (min-width: 1024px) {
   .hero-type .hero-text { grid-column: 1 / span 7; }
   .hero-type h1 { font-size: clamp(56px, 6.2vw, 92px); max-width: 13ch; }
@@ -776,8 +776,9 @@ html:not(.js) .float { opacity: 1; transform: none; pointer-events: auto; }
    minima, non fissa: se il testo del titolo o dell'introduzione e' piu' lungo
    la sezione si allunga, invece di finire sotto al nastro scorrevole. */
 @media (min-width: 1024px) { .hero-type { height: auto; min-height: max(600px, calc(100svh - 72px)); } }
-/* Le sezioni della home con le schede crescono col contenuto */
-[data-page="home"] .sec.chi { min-height: 0; padding-block: clamp(80px, 9vw, 136px); }
+/* Le sezioni della home con le schede crescono col contenuto.
+   Il bordo alto e' piu' stretto: il nastro scorrevole sta attaccato. */
+[data-page="home"] .sec.chi { min-height: 0; padding-top: clamp(40px, 4.5vw, 64px); padding-bottom: clamp(80px, 9vw, 136px); }
 .barbell { overflow: hidden; }
 @media (min-width: 1024px) { .hero-type > .wrap.hero-grid { display: grid; } .hero-mark { place-items: center end; } .hero-mark img { width: min(100%, 440px); } }
 .h1-line { display: block; text-wrap: balance; }
