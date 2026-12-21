@@ -424,8 +424,6 @@ button.btn { font: inherit; font-weight: 500; }
 .soon .ico { width: 16px; height: 16px; }
 /* Etichetta dentro la scheda di un servizio: va a capo sotto il titolo. */
 .soon-card { margin: -6px auto 0 0; align-self: flex-start; flex-wrap: wrap; }
-.soon-alt { color: var(--cenere); font-weight: 400; }
-.soon-alt::before { content: "·"; margin-right: 8px; color: var(--acciaio); }
 @media (hover: hover) and (pointer: fine) { .panel:hover .ico-lock .i-m { transform: translateY(-2px); } }
 .panel-note { margin: 20px 0 0; color: var(--cenere); font-size: 15.5px; }
 

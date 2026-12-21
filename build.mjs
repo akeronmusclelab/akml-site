@@ -208,10 +208,8 @@ const idRows = (u) => (u.idRows || []).filter((r) => has(r.voce)).map((r) => [r.
 
 // ---------- "Prossimamente" ----------
 // L'anno si imposta da Pages CMS (per esempio 2027); vuoto = solo "Prossimamente".
-const soonTag = (lang, cls = '') => {
-  const u = UI[lang], y = SOON.anno ? ` ${SOON.anno}` : '';
-  return `<p class="soon ${cls}">${icon('lock')}<span>${esc(u.soon + y)}</span><span class="soon-alt" lang="${u.other}">${esc(u.soonEn + y)}</span></p>`;
-};
+const soonTag = (lang, cls = '') =>
+  `<p class="soon ${cls}">${icon('lock')}<span>${esc(UI[lang].soon + (SOON.anno ? ` ${SOON.anno}` : ''))}</span></p>`;
 // Tipo di coach di un servizio: decide l'icona e quale interruttore lo riguarda.
 const COACH = ['online', 'sala', 'ibrido'];
 const coachType = (x) => (COACH.includes(x.icona) ? x.icona : 'online');

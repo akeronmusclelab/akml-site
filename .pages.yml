@@ -809,11 +809,7 @@ content:
           - name: soon
             label: "Etichetta Prossimamente"
             type: string
-            description: "L anno si aggiunge da solo: si imposta in **Prossimamente e attivazioni**."
-          - name: soonEn
-            label: "Etichetta Prossimamente nell altra lingua"
-            type: string
-            description: "Compare in piccolo accanto alla prima."
+            description: "L anno si aggiunge da solo: si imposta in **Prossimamente e attivazioni**. Ogni lingua mostra solo la propria etichetta."
           - name: booking
             label: "Titolo del riquadro prenotazione"
             type: string
@@ -1176,11 +1172,7 @@ content:
           - name: soon
             label: "Etichetta Prossimamente"
             type: string
-            description: "L anno si aggiunge da solo: si imposta in **Prossimamente e attivazioni**."
-          - name: soonEn
-            label: "Etichetta Prossimamente nell altra lingua"
-            type: string
-            description: "Compare in piccolo accanto alla prima."
+            description: "L anno si aggiunge da solo: si imposta in **Prossimamente e attivazioni**. Ogni lingua mostra solo la propria etichetta."
           - name: booking
             label: "Titolo del riquadro prenotazione"
             type: string
