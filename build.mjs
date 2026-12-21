@@ -87,7 +87,7 @@ function channels(lang) {
   const wa = digits(C.whatsapp);
   if (wa) out.push({ k: 'whatsapp', label: u.channels.whatsapp, value: C.whatsapp, href: `https://wa.me/${wa}?text=${encodeURIComponent(ct.messaggio_whatsapp || '')}` });
   const tg = tgUser(C.telegram);
-  if (tg) out.push({ k: 'telegram', label: u.channels.telegram, value: `t.me/${tg}`, href: tgHref(tg, ct.messaggio_telegram) });
+  if (tg) out.push({ k: 'telegram', label: u.channels.telegram, value: `@${tg}`, href: tgHref(tg, ct.messaggio_telegram) });
   if (has(C.telefono)) out.push({ k: 'telefono', label: u.channels.telefono, value: C.telefono, href: `tel:+${digits(C.telefono)}` });
   if (has(C.email)) out.push({ k: 'email', label: u.channels.email, value: C.email, href: `mailto:${C.email.trim()}` });
   for (const k of ['instagram', 'facebook', 'youtube']) {
@@ -102,22 +102,16 @@ function channels(lang) {
   }
   return out;
 }
-// Il canale messo in evidenza sui pulsanti "Scrivimi": prima le chat, poi l'email.
-const primaryContact = (lang) => {
-  const ch = channels(lang);
-  return ch.find((c) => c.k === 'whatsapp') || ch.find((c) => c.k === 'telegram') || ch.find((c) => c.k === 'email') || ch[0];
-};
-const writeLabel = (lang, k) => ({ whatsapp: UI[lang].writeMe, telegram: UI[lang].writeTg }[k] || UI[lang].writeMail);
 const extAttrs = (href, lang) => (ext(href) ? ` target="_blank" rel="noopener"` : '');
 
 // ---------- parti comuni ----------
 const btn = (href, label, kind = 'primary', ico = 'arrow', extra = '') =>
   `<a class="btn btn-${kind}" href="${esc(href)}"${extra}><span>${esc(label)}</span>${icon(ico)}</a>`;
 
+// Il pulsante "Scrivimi" porta alla pagina Contatti: il link che apre davvero
+// la chat resta solo li' e nel blocco "Nel frattempo, scrivimi".
 function contactAction(lang, from, kind = 'ghost') {
-  const u = UI[lang], pc = primaryContact(lang);
-  if (!pc) return btn(rel(from, PAGES.contatti[lang]), u.contactCta, kind);
-  return btn(pc.href, writeLabel(lang, pc.k), kind, pc.k, extAttrs(pc.href, lang));
+  return btn(rel(from, PAGES.contatti[lang]), UI[lang].contactCta, kind);
 }
 
 function header(lang, key) {
@@ -164,10 +158,12 @@ function footer(lang, key) {
 </footer>`;
 }
 
-function floatContact(lang, from) {
-  const u = UI[lang], pc = primaryContact(lang);
-  if (!pc) return '';
-  return `<a class="float" href="${esc(pc.href)}"${extAttrs(pc.href, lang)} data-float aria-label="${esc(writeLabel(lang, pc.k))}">${icon(pc.k)}<span>${esc(u.contactFloat)}</span></a>`;
+// Pulsante tondo sempre visibile: porta alla pagina Contatti, dove stanno i
+// link che aprono davvero la chat. Sulla pagina Contatti non serve.
+function floatContact(lang, from, key) {
+  const u = UI[lang];
+  if (key === 'contatti' || !channels(lang).length) return '';
+  return `<a class="float" href="${esc(rel(from, PAGES.contatti[lang]))}" data-float aria-label="${esc(u.contactCta)}">${icon('email')}<span>${esc(u.contactFloat)}</span></a>`;
 }
 
 function closeBand(lang, from) {
@@ -458,7 +454,7 @@ ${ch.length ? `<section class="sec light meanwhile" aria-labelledby="mw-h">
 
 const chRow = (x, lang) => `<li><a class="ch ch-${x.k}" href="${esc(x.href)}"${extAttrs(x.href, lang)}>
  <span class="ch-ico">${icon(x.k)}</span>
- <span class="ch-txt"><span class="ch-l">${esc(x.label)}</span><span class="ch-v">${esc(x.value).replace('@', '@<wbr>')}</span></span>
+ <span class="ch-txt"><span class="ch-l">${esc(x.label)}</span><span class="ch-v">${esc(x.value).replace(/(?!^)@/, '@<wbr>')}</span></span>
  ${icon(ext(x.href) ? 'arrowOut' : 'arrow')}${ext(x.href) ? `<span class="sr"> ${esc(UI[lang].newTab)}</span>` : ''}</a></li>`;
 
 // Canali "diretti": elencati per esteso con etichetta e indirizzo. Gli altri
@@ -589,7 +585,7 @@ ${header(lang, PAGES[key] ? key : 'home')}
 ${body}
 </main>
 ${footer(lang, PAGES[key] ? key : 'home')}
-${floatContact(lang, from)}
+${floatContact(lang, PAGES[key] ? from : '', key)}
 </body>
 </html>
 `;

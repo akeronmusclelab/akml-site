@@ -687,21 +687,10 @@ content:
             label: "Pulsante in alto a destra"
             type: string
             description: "Corto: ci sta poco spazio."
-          - name: writeMe
-            label: "Scrivimi su WhatsApp"
-            type: string
-            description: "Usato quando il numero WhatsApp e compilato."
-          - name: writeTg
-            label: "Scrivimi su Telegram"
-            type: string
-            description: "Usato quando Telegram e compilato e non c e WhatsApp."
-          - name: writeMail
-            label: "Scrivimi una email"
-            type: string
-            description: "Usato quando restano solo email o telefono."
           - name: contactCta
-            label: "Scrivimi (generico)"
+            label: "Scrivimi"
             type: string
+            description: "Il pulsante accanto a Prenota la consulenza gratuita: porta alla pagina Contatti."
           - name: contactFloat
             label: "Pulsante tondo in basso"
             type: string
@@ -1050,21 +1039,10 @@ content:
             label: "Pulsante in alto a destra"
             type: string
             description: "Corto: ci sta poco spazio."
-          - name: writeMe
-            label: "Scrivimi su WhatsApp"
-            type: string
-            description: "Usato quando il numero WhatsApp e compilato."
-          - name: writeTg
-            label: "Scrivimi su Telegram"
-            type: string
-            description: "Usato quando Telegram e compilato e non c e WhatsApp."
-          - name: writeMail
-            label: "Scrivimi una email"
-            type: string
-            description: "Usato quando restano solo email o telefono."
           - name: contactCta
-            label: "Scrivimi (generico)"
+            label: "Scrivimi"
             type: string
+            description: "Il pulsante accanto a Prenota la consulenza gratuita: porta alla pagina Contatti."
           - name: contactFloat
             label: "Pulsante tondo in basso"
             type: string
