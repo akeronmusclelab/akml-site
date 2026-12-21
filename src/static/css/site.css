@@ -422,6 +422,8 @@ button.btn { font: inherit; font-weight: 500; }
   border: 1px solid var(--brace); border-radius: 999px; color: var(--brace); font-size: 14px; font-weight: 500; line-height: 1;
 }
 .soon .ico { width: 16px; height: 16px; }
+/* Etichetta dentro la scheda di un servizio: va a capo sotto il titolo. */
+.soon-card { margin: -6px auto 0 0; align-self: flex-start; flex-wrap: wrap; }
 .soon-alt { color: var(--cenere); font-weight: 400; }
 .soon-alt::before { content: "·"; margin-right: 8px; color: var(--acciaio); }
 @media (hover: hover) and (pointer: fine) { .panel:hover .ico-lock .i-m { transform: translateY(-2px); } }
@@ -485,6 +487,7 @@ button.btn { font: inherit; font-weight: 500; }
   .ch:hover > .ico-arrow .i-m { transform: translateX(3px); }
   .ch:hover > .ico-out .i-m { transform: translate(2px, -2px); }
   .ch:hover .ico-wa .i-m, .float:hover .ico-wa .i-m { transform: rotate(-14deg); }
+  .ch:hover .ico-tg .i-m, .float:hover .ico-tg .i-m, .btn:hover .ico-tg .i-m { transform: translate(2px, -2px); }
   .ch:hover .ico-phone .i-m { transform: rotate(-12deg); }
   .ch:hover .ico-mail .i-m, .float:hover .ico-mail .i-m, .btn:hover .ico-mail .i-m { transform: translateY(1.5px); }
   .ch:hover .ico-ig .i-m { transform: scale(1.1); }
@@ -646,6 +649,7 @@ html:not(.js) .float { opacity: 1; transform: none; pointer-events: auto; }
   .scheda:hover .plate-hex { transform: rotate(30deg); }
   .scheda:hover .ico-online .i-m { transform: translateX(2px); }
   .scheda:hover .ico-sala .i-m { transform: rotate(-12deg); }
+  .scheda:hover .ico-ibrido .i-m { transform: rotate(-12deg); }
 }
 @media (max-width: 479px) { .log th { width: 42%; } .bb-side .p1 { height: 60px; } .barbell { height: 60px; } }
 @media (prefers-reduced-motion: reduce) {

@@ -68,7 +68,7 @@
   },
   "servizi": {
     "titolo": "Scegli dove. Al resto penso io.",
-    "intro": "Due percorsi, un unico metodo. Quale sia il più adatto lo decidiamo insieme nella chiamata gratuita.\n!!! ONLINE: A PARTIRE DA GENNAIO 2027 !!! IBRIDO: PROSSIMAMENTE !!!",
+    "intro": "Due percorsi, un unico metodo. Quale sia il più adatto lo decidiamo insieme nella chiamata gratuita.",
     "elenco": [
       {
         "nome": "Coaching Online",
@@ -101,11 +101,11 @@
           "Calibrazione continua di esercizi, frequenza, stile di vita e recupero sui dati man mano raccolti: la tua programmazione muta con te e con la tua quotidianità.",
           "Guida informativa AKML sull'integrazione basata su materie prime certificate e comprovate dalle ultime evidenze scientifiche."
         ],
-        "modalita": "!!! COMING SOON - GENNAIO 2027 !!!\nPercorsi a medio o lungo termine. Dopo la chiamata gratuita ed il questionario iniziale, riceverai il programma d'allenamento personalizzato e guide integrative. Durante tutto il percorso assieme registrerai check fisici e d'esecuzuione per ricevere feedback mirati e aggiornamenti costanti nel tempo. Presto anche su App dedicata."
+        "modalita": "Disponibile da gennaio 2027.\nPercorsi a medio o lungo termine. Dopo la chiamata gratuita ed il questionario iniziale, riceverai il programma d'allenamento personalizzato e guide integrative. Durante tutto il percorso assieme registrerai check fisici e d'esecuzuione per ricevere feedback mirati e aggiornamenti costanti nel tempo. Presto anche su App dedicata."
       },
       {
-        "nome": "Coaching Ibrido (PROSSIMAMENTE)",
-        "icona": "sala",
+        "nome": "Coaching Ibrido",
+        "icona": "ibrido",
         "scheda": [
           {
             "voce": "Dove",
@@ -131,7 +131,7 @@
           "Sessioni tecniche integrative dal vivo focalizzate su esecuzione, biomeccanica e intensità reale.",
           "Check in presenza sulle progressioni in merito a composizione corporea, postura e gestione dello stimolo allenante."
         ],
-        "modalita": "Disponibile PROSSIMAMENTE. Potrai già partire !!! A GENNAIO 2027 !!!  con il Coaching Online per iniziare ad impostare il metodo ed ottenere i primi risultati, per poi fare successivamente l'upgrade al Coaching Ibrido nonappena esso sarà disponibile. Presto anche su App dedicata."
+        "modalita": "Potrai già partire a gennaio 2027 con il Coaching Online per iniziare ad impostare il metodo ed ottenere i primi risultati, per poi fare successivamente l'upgrade al Coaching Ibrido nonappena esso sarà disponibile. Presto anche su App dedicata."
       }
     ]
   },
@@ -156,7 +156,8 @@
   "contatti": {
     "titolo": "Parliamone. Senza impegno.",
     "intro": "Hai domande sul metodo AKML, sui percorsi online, sull'App o sulle future sessioni in presenza? Scrivimi direttamente, dove preferisci.",
-    "messaggio_whatsapp": "Ciao Alessandro, ti contatto dal sito AKML. "
+    "messaggio_whatsapp": "Ciao Alessandro, ti contatto dal sito AKML. ",
+    "messaggio_telegram": "Ciao Alessandro, ti contatto dal sito AKML. "
   },
   "seo": {
     "home_titolo": "Alessandro Porcari · Personal Trainer & Coach Online",

@@ -1,5 +1,7 @@
-// Testi fissi dell'interfaccia (menu, pulsanti, etichette del modulo).
-// I testi che il PT modifica da Pages CMS stanno invece in content/*.json.
+// Scritte dell'interfaccia (menu, pulsanti, etichette del modulo).
+// Questi sono i valori di partenza: Pages CMS li sovrascrive da
+// content/interfaccia-it.json e content/interfaccia-en.json (vedi mergeUI()
+// in fondo al file). Un campo svuotato nel CMS torna al valore scritto qui.
 
 export const PAGES = {
   home:       { it: '',                     en: 'en/' },
@@ -12,20 +14,27 @@ export const PAGES = {
 
 export const UI = {
   it: {
-    lang: 'it', locale: 'it_IT', other: 'en', langName: 'Italiano', langShort: 'IT',
+    lang: 'it', locale: 'it_IT', other: 'en',
     skip: 'Vai al contenuto',
     nav: { home: 'Home', chi_sono: 'Chi sono', servizi: 'Servizi', consulenza: 'Consulenza gratuita', contatti: 'Contatti', privacy: 'Privacy' },
-    menu: 'Menu', close: 'Chiudi', mainNav: 'Navigazione principale',
+    menu: 'Menu', mainNav: 'Navigazione principale',
     switchTo: 'Read in English', switchShort: 'EN',
     bookCall: 'Prenota la consulenza gratuita',
     bookShort: 'Consulenza gratuita',
     firstFree: 'Prima consulenza gratuita',
     where: 'Di persona e online',
-    idCard: 'Scheda del coach', idName: 'Nome', idRole: 'Ruolo', idRoleValue: 'Personal trainer e coach online', idWhere: 'Allena', idBrand: 'Marchio',
-    idRows: [['Nome', null], ['Specialità', 'Far amare la sala pesi'], ['Allenamento preferito', 'Quello che non salti'], ['Frase tipica', '«Ancora una, ti guardo io»'], ['Carburante', 'Monster e proteine']],
+    idCard: 'Scheda del coach', idRoleValue: 'Personal trainer e coach online',
+    idRows: [
+      { voce: 'Nome', dettaglio: '' },
+      { voce: 'Specialità', dettaglio: 'Far amare la sala pesi' },
+      { voce: 'Allenamento preferito', dettaglio: 'Quello che non salti' },
+      { voce: 'Frase tipica', dettaglio: '«Ancora una, ti guardo io»' },
+      { voce: 'Carburante', dettaglio: 'Monster e proteine' },
+    ],
     followMe: 'Seguimi sui social',
     set: 'Serie', tickerPause: 'Ferma il nastro scorrevole', tickerPlay: 'Fai ripartire il nastro scorrevole',
     writeMe: 'Scrivimi su WhatsApp',
+    writeTg: 'Scrivimi su Telegram',
     writeMail: 'Scrivimi una email',
     readStory: 'Leggi la mia storia',
     seeServices: 'Vedi i servizi',
@@ -40,9 +49,12 @@ export const UI = {
     soon: 'Prossimamente', soonEn: 'Coming soon',
     soonBooking: 'La prenotazione online sarà attiva a breve. Nel frattempo scrivimi e fissiamo la chiamata insieme.',
     soonForm: 'Il modulo sarà attivo a breve. Per ora puoi scrivermi direttamente.',
-    booking: 'Prenota la chiamata', bookingCal: 'Calendario delle disponibilità',
+    bookNow: 'Scegli giorno e ora',
+    bookingOn: 'Apri il calendario e scegli l\'orario che preferisci: la richiesta arriva direttamente a me.',
+    openForm: 'Compila il questionario',
+    formOn: 'Poche domande su obiettivi, esperienza e disponibilità, così la chiamata parte già dal concreto.',
+    booking: 'Prenota la chiamata',
     form: 'Raccontami di te',
-    steps: 'Come funziona',
     meanwhile: 'Nel frattempo, scrivimi',
     f: {
       name: 'Nome e cognome', contact: 'Email o telefono', goal: 'Il tuo obiettivo',
@@ -53,9 +65,9 @@ export const UI = {
     },
     weekdays: ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'],
     times: ['09:00', '12:30', '18:00', '19:30'],
-    channels: { whatsapp: 'WhatsApp', telefono: 'Telefono', email: 'Email', instagram: 'Instagram', facebook: 'Facebook', youtube: 'YouTube' },
-    social: 'Social', contactsTitle: 'Contatti', pagesTitle: 'Pagine',
-    vat: 'P. IVA', rights: 'Tutti i diritti riservati.',
+    channels: { whatsapp: 'WhatsApp', telegram: 'Telegram', telefono: 'Telefono', email: 'Email', instagram: 'Instagram', facebook: 'Facebook', youtube: 'YouTube' },
+    pagesTitle: 'Pagine',
+    vat: 'P. IVA',
     footerLine: 'Personal trainer e coaching online',
     noCookies: 'Questo sito non usa cookie né strumenti di tracciamento.',
     privacyTitle: 'Informativa privacy',
@@ -66,24 +78,30 @@ export const UI = {
     privacyUpdated: 'Ultimo aggiornamento',
     notFound: 'Pagina non trovata', notFoundText: 'L\'indirizzo potrebbe essere cambiato. Torna alla home o scrivimi.',
     backHome: 'Torna alla home',
-    loading: 'Caricamento',
     newTab: '(si apre in una nuova scheda)',
   },
   en: {
-    lang: 'en', locale: 'en_GB', other: 'it', langName: 'English', langShort: 'EN',
+    lang: 'en', locale: 'en_GB', other: 'it',
     skip: 'Skip to content',
     nav: { home: 'Home', chi_sono: 'About', servizi: 'Services', consulenza: 'Free consultation', contatti: 'Contact', privacy: 'Privacy' },
-    menu: 'Menu', close: 'Close', mainNav: 'Main navigation',
+    menu: 'Menu', mainNav: 'Main navigation',
     switchTo: 'Leggi in italiano', switchShort: 'IT',
     bookCall: 'Book your free consultation',
     bookShort: 'Free consultation',
     firstFree: 'First consultation free',
     where: 'In person and online',
+    idCard: 'Coach card', idRoleValue: 'Personal trainer and online coach',
+    idRows: [
+      { voce: 'Name', dettaglio: '' },
+      { voce: 'Specialty', dettaglio: 'Making you love the weight room' },
+      { voce: 'Favourite workout', dettaglio: 'The one you don\'t skip' },
+      { voce: 'Catchphrase', dettaglio: '"One more, I\'ve got you"' },
+      { voce: 'Fuel', dettaglio: 'Monster and protein' },
+    ],
     followMe: 'Follow me on social',
-    idCard: 'Coach card', idName: 'Name', idRole: 'Role', idRoleValue: 'Personal trainer and online coach', idWhere: 'Trains', idBrand: 'Brand',
-    idRows: [['Name', null], ['Specialty', 'Making you love the weight room'], ['Favourite workout', 'The one you don\'t skip'], ['Catchphrase', '"One more, I\'ve got you"'], ['Fuel', 'Monster and protein']],
     set: 'Set', tickerPause: 'Pause the scrolling ticker', tickerPlay: 'Play the scrolling ticker',
     writeMe: 'Message me on WhatsApp',
+    writeTg: 'Message me on Telegram',
     writeMail: 'Send me an email',
     readStory: 'Read my story',
     seeServices: 'See the services',
@@ -98,9 +116,12 @@ export const UI = {
     soon: 'Coming soon', soonEn: 'Prossimamente',
     soonBooking: 'Online booking is on its way. In the meantime, message me and we\'ll set up the call together.',
     soonForm: 'The form will be live soon. For now, you can write to me directly.',
-    booking: 'Book the call', bookingCal: 'Availability calendar',
+    bookNow: 'Pick a day and time',
+    bookingOn: 'Open the calendar and pick the time that suits you: the request comes straight to me.',
+    openForm: 'Fill in the questionnaire',
+    formOn: 'A few questions on goals, experience and availability, so the call gets straight to the point.',
+    booking: 'Book the call',
     form: 'Tell me about yourself',
-    steps: 'How it works',
     meanwhile: 'In the meantime, message me',
     f: {
       name: 'Full name', contact: 'Email or phone', goal: 'Your goal',
@@ -111,9 +132,9 @@ export const UI = {
     },
     weekdays: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
     times: ['09:00', '12:30', '18:00', '19:30'],
-    channels: { whatsapp: 'WhatsApp', telefono: 'Phone', email: 'Email', instagram: 'Instagram', facebook: 'Facebook', youtube: 'YouTube' },
-    social: 'Social', contactsTitle: 'Contact', pagesTitle: 'Pages',
-    vat: 'VAT no.', rights: 'All rights reserved.',
+    channels: { whatsapp: 'WhatsApp', telegram: 'Telegram', telefono: 'Phone', email: 'Email', instagram: 'Instagram', facebook: 'Facebook', youtube: 'YouTube' },
+    pagesTitle: 'Pages',
+    vat: 'VAT no.',
     footerLine: 'Personal training and online coaching',
     noCookies: 'This site uses no cookies and no tracking.',
     privacyTitle: 'Privacy notice',
@@ -124,7 +145,33 @@ export const UI = {
     privacyUpdated: 'Last updated',
     notFound: 'Page not found', notFoundText: 'The address may have changed. Head back home or get in touch.',
     backHome: 'Back to home',
-    loading: 'Loading',
     newTab: '(opens in a new tab)',
   },
 };
+
+// Chiavi tecniche: non sono scritte visibili, quindi il CMS non le tocca.
+const LOCKED = new Set(['lang', 'locale', 'other']);
+
+const filled = (v) => (Array.isArray(v) ? v.length > 0 : typeof v === 'string' ? v.trim() !== '' : v !== null && v !== undefined);
+
+// Sovrascrive le scritte con quelle salvate da Pages CMS. I valori arrivano
+// raggruppati (navigazione, pulsanti, ...): i gruppi servono solo a rendere
+// leggibile il modulo del CMS, qui vengono appiattiti. Un campo vuoto viene
+// ignorato, così resta il valore di partenza scritto sopra.
+function apply(target, source) {
+  if (!source || typeof source !== 'object') return;
+  for (const [k, v] of Object.entries(source)) {
+    if (LOCKED.has(k)) continue;
+    if (v && typeof v === 'object' && !Array.isArray(v)) {
+      if (target[k] && typeof target[k] === 'object' && !Array.isArray(target[k])) apply(target[k], v);
+    } else if (filled(v)) {
+      target[k] = v;
+    }
+  }
+}
+
+export function mergeUI(lang, overrides) {
+  const ui = UI[lang];
+  for (const group of Object.values(overrides || {})) apply(ui, group);
+  return ui;
+}

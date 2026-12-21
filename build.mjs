@@ -3,8 +3,8 @@
 //   node build.mjs                     -> dist/ per l'anteprima locale
 //   SITE_URL=https://... node build.mjs -> indirizzi assoluti per canonical, hreflang, Open Graph
 import { readFile, writeFile, mkdir, rm, cp } from 'node:fs/promises';
-import { PAGES, UI } from './src/ui.mjs';
-import { icon } from './src/icons.mjs';
+import { PAGES, UI, mergeUI } from './src/ui.mjs';
+import { icon, iconForUrl } from './src/icons.mjs';
 import { omino, scena } from './src/omino.mjs';
 import { createHash } from 'node:crypto';
 
@@ -22,9 +22,19 @@ const readJSON = async (f) => {
   try { return JSON.parse(await readFile(f, 'utf8')); }
   catch (e) { throw new Error(`Il file ${f} non è leggibile: ${e.message}`); }
 };
+// Se un file facoltativo manca, il sito usa i valori di partenza di src/ui.mjs.
+const readJSONOpt = async (f) => {
+  try { return JSON.parse(await readFile(f, 'utf8')); }
+  catch (e) { if (e.code === 'ENOENT') { console.warn(`Avviso: ${f} non c'è, uso i valori di partenza.`); return {}; } throw new Error(`Il file ${f} non è leggibile: ${e.message}`); }
+};
 const C = await readJSON('content/contatti.json');
 const T = { it: await readJSON('content/it.json'), en: await readJSON('content/en.json') };
 const IMG = await readJSON('src/static/img/manifest.json');
+// Scritte dell'interfaccia modificate da Pages CMS: sovrascrivono UI.
+for (const l of LANGS) mergeUI(l, await readJSONOpt(`content/interfaccia-${l}.json`));
+// Interruttori "Prossimamente": quali servizi e quali strumenti sono ancora da attivare.
+const S = await readJSONOpt('content/impostazioni.json');
+const SOON = { anno: String(S.prossimamente_anno ?? '').trim(), coach: S.coach_prossimamente || {}, prenotazione: S.prossimamente_prenotazione !== false, modulo: S.prossimamente_modulo !== false };
 
 // Elenco dei campi vuoti, stampato a fine build come promemoria.
 const empties = [];
@@ -65,22 +75,39 @@ function photo(from, name, { alt = '', sizes = '100vw', eager = false, cls = '',
 }
 
 // ---------- contatti ----------
+// Dal campo Telegram ricava il nome utente, comunque lo si scriva:
+// "@nome", "nome", "t.me/nome" oppure "https://t.me/nome".
+const tgUser = (v) => String(v ?? '').trim().replace(/^https?:\/\//i, '').replace(/^(www\.)?(t|telegram)\.me\//i, '').replace(/^@/, '').replace(/[/?#].*$/, '').trim();
+// Telegram apre la chat con il messaggio già scritto: resta modificabile prima di inviarlo.
+const tgHref = (user, msg) => `https://t.me/${user}${has(msg) ? `?text=${encodeURIComponent(msg.trim())}` : ''}`;
+const shortUrl = (v) => String(v).replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+
 function channels(lang) {
-  const u = UI[lang], out = [];
+  const u = UI[lang], out = [], ct = T[lang].contatti || {};
   const wa = digits(C.whatsapp);
-  if (wa) out.push({ k: 'whatsapp', label: u.channels.whatsapp, value: C.whatsapp, href: `https://wa.me/${wa}?text=${encodeURIComponent(T[lang].contatti.messaggio_whatsapp || '')}` });
+  if (wa) out.push({ k: 'whatsapp', label: u.channels.whatsapp, value: C.whatsapp, href: `https://wa.me/${wa}?text=${encodeURIComponent(ct.messaggio_whatsapp || '')}` });
+  const tg = tgUser(C.telegram);
+  if (tg) out.push({ k: 'telegram', label: u.channels.telegram, value: `t.me/${tg}`, href: tgHref(tg, ct.messaggio_telegram) });
   if (has(C.telefono)) out.push({ k: 'telefono', label: u.channels.telefono, value: C.telefono, href: `tel:+${digits(C.telefono)}` });
   if (has(C.email)) out.push({ k: 'email', label: u.channels.email, value: C.email, href: `mailto:${C.email.trim()}` });
   for (const k of ['instagram', 'facebook', 'youtube']) {
-    if (has(C[k])) out.push({ k, label: u.channels[k], value: C[k].replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''), href: C[k].trim() });
+    if (has(C[k])) out.push({ k, label: u.channels[k], value: shortUrl(C[k]), href: C[k].trim() });
   }
-  for (const s of C.altri_social || []) if (has(s.url)) out.push({ k: 'link', label: s.nome || 'Link', value: s.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''), href: s.url.trim() });
+  // Altri link: l'icona viene indovinata dall'indirizzo (Telegram, TikTok, ...).
+  for (const s of C.altri_social || []) {
+    if (!has(s.url)) continue;
+    const url = s.url.trim(), k = iconForUrl(url);
+    if (k === 'telegram' && tg && tgUser(url) === tg) continue; // già elencato sopra
+    out.push({ k, label: s.nome || u.channels[k] || 'Link', value: shortUrl(url), href: url });
+  }
   return out;
 }
+// Il canale messo in evidenza sui pulsanti "Scrivimi": prima le chat, poi l'email.
 const primaryContact = (lang) => {
   const ch = channels(lang);
-  return ch.find((c) => c.k === 'whatsapp') || ch.find((c) => c.k === 'email') || ch[0];
+  return ch.find((c) => c.k === 'whatsapp') || ch.find((c) => c.k === 'telegram') || ch.find((c) => c.k === 'email') || ch[0];
 };
+const writeLabel = (lang, k) => ({ whatsapp: UI[lang].writeMe, telegram: UI[lang].writeTg }[k] || UI[lang].writeMail);
 const extAttrs = (href, lang) => (ext(href) ? ` target="_blank" rel="noopener"` : '');
 
 // ---------- parti comuni ----------
@@ -90,8 +117,7 @@ const btn = (href, label, kind = 'primary', ico = 'arrow', extra = '') =>
 function contactAction(lang, from, kind = 'ghost') {
   const u = UI[lang], pc = primaryContact(lang);
   if (!pc) return btn(rel(from, PAGES.contatti[lang]), u.contactCta, kind);
-  const label = pc.k === 'whatsapp' ? u.writeMe : u.writeMail;
-  return btn(pc.href, label, kind, pc.k, extAttrs(pc.href, lang));
+  return btn(pc.href, writeLabel(lang, pc.k), kind, pc.k, extAttrs(pc.href, lang));
 }
 
 function header(lang, key) {
@@ -141,7 +167,7 @@ function footer(lang, key) {
 function floatContact(lang, from) {
   const u = UI[lang], pc = primaryContact(lang);
   if (!pc) return '';
-  return `<a class="float" href="${esc(pc.href)}"${extAttrs(pc.href, lang)} data-float aria-label="${esc(pc.k === 'whatsapp' ? u.writeMe : u.writeMail)}">${icon(pc.k)}<span>${esc(u.contactFloat)}</span></a>`;
+  return `<a class="float" href="${esc(pc.href)}"${extAttrs(pc.href, lang)} data-float aria-label="${esc(writeLabel(lang, pc.k))}">${icon(pc.k)}<span>${esc(u.contactFloat)}</span></a>`;
 }
 
 function closeBand(lang, from) {
@@ -177,6 +203,19 @@ const barbell = (cls = '') => `<div class="barbell ${cls}" aria-hidden="true" da
 // Righe da registro di allenamento. rows: [[voce, html già sicuro]]
 const logTable = (rows) => (rows.length ? `<table class="log"><tbody>${rows.map(([k, v], i) => `<tr style="--r:${i}"><th scope="row">${esc(k)}</th><td>${v}</td></tr>`).join('')}</tbody></table>` : '');
 const schedaRows = (x) => (x.scheda || []).filter((r) => has(r.voce)).map((r) => [r.voce, esc(r.dettaglio)]);
+// Righe della scheda del coach: un dettaglio lasciato vuoto mostra il nome del PT.
+const idRows = (u) => (u.idRows || []).filter((r) => has(r.voce)).map((r) => [r.voce, esc(has(r.dettaglio) ? r.dettaglio : C.nome)]);
+
+// ---------- "Prossimamente" ----------
+// L'anno si imposta da Pages CMS (per esempio 2027); vuoto = solo "Prossimamente".
+const soonTag = (lang, cls = '') => {
+  const u = UI[lang], y = SOON.anno ? ` ${SOON.anno}` : '';
+  return `<p class="soon ${cls}">${icon('lock')}<span>${esc(u.soon + y)}</span><span class="soon-alt" lang="${u.other}">${esc(u.soonEn + y)}</span></p>`;
+};
+// Tipo di coach di un servizio: decide l'icona e quale interruttore lo riguarda.
+const COACH = ['online', 'sala', 'ibrido'];
+const coachType = (x) => (COACH.includes(x.icona) ? x.icona : 'online');
+const soonCoach = (x) => SOON.coach[coachType(x)] === true;
 // Nastro scorrevole stile tabellone della palestra.
 function ticker(lang) {
   const u = UI[lang], s = T[lang].servizi;
@@ -230,7 +269,7 @@ ${ticker(lang)}
    <article class="scheda scheda-id" data-reveal>
     <span class="clip" aria-hidden="true"></span>
     <header class="scheda-hd">${plate('<b class="plate-txt">AP</b>')}<p class="scheda-k">${esc(u.idCard)}</p></header>
-    ${logTable(u.idRows.map(([k, v]) => [k, esc(v ?? C.nome)]))}
+    ${logTable(idRows(u))}
     <a class="more" href="${rel(from, PAGES.chi_sono[lang])}"><span>${esc(u.readStory)}</span>${icon('arrow')}</a>
    </article>
   </div>
@@ -248,7 +287,8 @@ ${ticker(lang)}
   <div class="schede">
    ${list.map((x) => `<article class="scheda" data-reveal>
     <span class="clip" aria-hidden="true"></span>
-    <header class="scheda-hd">${plate(icon(x.icona === 'sala' ? 'sala' : 'online'))}<h3>${esc(x.nome)}</h3></header>
+    <header class="scheda-hd">${plate(icon(coachType(x)))}<h3>${esc(x.nome)}</h3></header>
+    ${soonCoach(x) ? soonTag(lang, 'soon-card') : ''}
     ${logTable(schedaRows(x).slice(0, 2)) || `<p class="muted">${esc(u.serviceFallback)}</p>`}
     <a class="more" href="${rel(from, PAGES.servizi[lang])}#${slug(x.nome)}"><span>${esc(u.seeDetails)}</span>${icon('arrow')}</a>
    </article>`).join('')}
@@ -280,7 +320,7 @@ function chiSono(lang) {
    <h2 id="id-h" data-reveal>${esc(u.idCard)}</h2>
    <article class="scheda scheda-id" data-reveal><span class="clip" aria-hidden="true"></span>
     <header class="scheda-hd">${plate('<b class="plate-txt">AP</b>')}<p class="scheda-k">${esc(C.nome)}</p></header>
-    ${logTable(u.idRows.map(([k, v]) => [k, esc(v ?? C.nome)]))}
+    ${logTable(idRows(u))}
     <a class="more" href="${rel(from, PAGES.consulenza[lang])}"><span>${esc(u.bookCall)}</span>${icon('arrow')}</a>
    </article>${omino('squat', 'om-id')}</div></div></section>`;
   blocks.splice(1, 0, card);
@@ -323,9 +363,10 @@ function servizi(lang) {
    ${list.map((x) => `<article class="scheda" id="${slug(x.nome)}" data-reveal>
     <span class="clip" aria-hidden="true"></span>
     <header class="scheda-hd">
-     ${plate(icon(x.icona === 'sala' ? 'sala' : 'online'))}
+     ${plate(icon(coachType(x)))}
      <h2>${esc(x.nome)}</h2>
     </header>
+    ${soonCoach(x) ? soonTag(lang, 'soon-card') : ''}
     ${has(x.descrizione) ? paras(x.descrizione) : ''}
     ${has(x.per_chi) ? `<p class="scheda-for"><strong>${esc(u.forWho)}:</strong> ${esc(x.per_chi)}</p>` : ''}
     ${logTable(schedaRows(x)) || (has(x.descrizione) ? '' : `<p class="muted">${esc(u.serviceFallback)}</p>`)}
@@ -357,8 +398,34 @@ function calendarMock(lang) {
 
 function consulenza(lang) {
   const u = UI[lang], c = T[lang].consulenza, from = PAGES.consulenza[lang], f = u.f;
-  const ch = channels(lang).filter((x) => ['whatsapp', 'telefono', 'email'].includes(x.k));
-  const tag = `<p class="soon">${icon('lock')}<span>${esc(u.soon)}</span><span class="soon-alt" lang="${u.other}">${esc(u.soonEn)}</span></p>`;
+  const ch = channels(lang).filter((x) => DIRECT.includes(x.k));
+  // Interruttori da Pages CMS: con "Prossimamente" spento e il link salvato in
+  // "Contatti e social", il pannello mostra il link vero al posto dell'anteprima.
+  const calLive = !SOON.prenotazione && has(C.calendly);
+  const formLive = !SOON.modulo && has(C.questionario);
+  const openBtn = (href, label, ico) => `<div class="actions">${btn(href.trim(), label, 'primary', ico, extAttrs(href.trim(), lang))}</div>`;
+  const formPanel = formLive
+    ? `<div class="panel" data-reveal>
+   <span class="clip" aria-hidden="true"></span>
+   <div class="panel-hd">${icon('email')}<h2 id="form-h">${esc(u.form)}</h2></div>
+   ${openBtn(C.questionario, u.openForm, 'arrow')}
+   <p class="panel-note">${esc(u.formOn)} <a class="ul" href="${rel(from, PAGES.privacy[lang])}">${esc(f.privacyLink)}</a></p>
+  </div>`
+    : `<form class="panel form" aria-labelledby="form-h" data-reveal onsubmit="return false">
+   <span class="clip" aria-hidden="true"></span>
+   <div class="panel-hd">${icon('email')}<h2 id="form-h">${esc(u.form)}</h2>${SOON.modulo ? soonTag(lang) : ''}</div>
+   <fieldset disabled aria-describedby="form-note">
+    <legend class="sr">${esc(u.form)}</legend>
+    <div class="fld"><label for="f-name">${esc(f.name)}</label><input id="f-name" name="nome" type="text" autocomplete="name"></div>
+    <div class="fld"><label for="f-contact">${esc(f.contact)}</label><input id="f-contact" name="contatto" type="text" autocomplete="email"></div>
+    <div class="fld"><label for="f-goal">${esc(f.goal)}</label><select id="f-goal" name="obiettivo">${f.goalOpts.map((o, i) => `<option${i === 0 ? ' value=""' : ''}>${esc(o)}</option>`).join('')}</select></div>
+    <fieldset class="fld fld-group"><legend>${esc(f.avail)}</legend><div class="chips">${f.availOpts.map((o) => `<label class="chip"><input type="checkbox" name="disponibilita" value="${esc(o)}"><span>${esc(o)}</span></label>`).join('')}</div></fieldset>
+    <div class="fld"><label for="f-msg">${esc(f.msg)}</label><textarea id="f-msg" name="messaggio" rows="3"></textarea></div>
+    <label class="consent"><input type="checkbox" name="privacy" required><span class="box">${icon('check')}</span><span>${esc(f.privacy)}</span></label>
+    <button class="btn btn-primary" type="submit"><span>${esc(f.send)}</span>${icon('arrow')}</button>
+   </fieldset>
+   <p class="panel-note" id="form-note">${esc(u.soonForm)} <a class="ul" href="${rel(from, PAGES.privacy[lang])}">${esc(f.privacyLink)}</a></p>
+  </form>`;
   return `
 <section class="page-hero page-hero-text" aria-labelledby="h1">
  <div class="wrap">
@@ -375,25 +442,11 @@ function consulenza(lang) {
  <div class="wrap book-grid">
   <div class="panel" data-reveal>
    <span class="clip" aria-hidden="true"></span>
-   <div class="panel-hd">${icon('calendar')}<h2 id="book-h">${esc(u.booking)}</h2>${tag}</div>
-   ${calendarMock(lang)}
-   <p class="panel-note">${esc(u.soonBooking)}</p>
+   <div class="panel-hd">${icon('calendar')}<h2 id="book-h">${esc(u.booking)}</h2>${SOON.prenotazione ? soonTag(lang) : ''}</div>
+   ${calLive ? openBtn(C.calendly, u.bookNow, 'calendar') : calendarMock(lang)}
+   <p class="panel-note">${esc(calLive ? u.bookingOn : u.soonBooking)}</p>
   </div>
-  <form class="panel form" aria-labelledby="form-h" data-reveal onsubmit="return false">
-   <span class="clip" aria-hidden="true"></span>
-   <div class="panel-hd">${icon('email')}<h2 id="form-h">${esc(u.form)}</h2>${tag}</div>
-   <fieldset disabled aria-describedby="form-note">
-    <legend class="sr">${esc(u.form)}</legend>
-    <div class="fld"><label for="f-name">${esc(f.name)}</label><input id="f-name" name="nome" type="text" autocomplete="name"></div>
-    <div class="fld"><label for="f-contact">${esc(f.contact)}</label><input id="f-contact" name="contatto" type="text" autocomplete="email"></div>
-    <div class="fld"><label for="f-goal">${esc(f.goal)}</label><select id="f-goal" name="obiettivo">${f.goalOpts.map((o, i) => `<option${i === 0 ? ' value=""' : ''}>${esc(o)}</option>`).join('')}</select></div>
-    <fieldset class="fld fld-group"><legend>${esc(f.avail)}</legend><div class="chips">${f.availOpts.map((o, i) => `<label class="chip"><input type="checkbox" name="disponibilita" value="${esc(o)}"><span>${esc(o)}</span></label>`).join('')}</div></fieldset>
-    <div class="fld"><label for="f-msg">${esc(f.msg)}</label><textarea id="f-msg" name="messaggio" rows="3"></textarea></div>
-    <label class="consent"><input type="checkbox" name="privacy" required><span class="box">${icon('check')}</span><span>${esc(f.privacy)}</span></label>
-    <button class="btn btn-primary" type="submit"><span>${esc(f.send)}</span>${icon('arrow')}</button>
-   </fieldset>
-   <p class="panel-note" id="form-note">${esc(u.soonForm)} <a class="ul" href="${rel(from, PAGES.privacy[lang])}">${esc(f.privacyLink)}</a></p>
-  </form>
+  ${formPanel}
  </div>
 </section>
 
@@ -410,7 +463,9 @@ const chRow = (x, lang) => `<li><a class="ch ch-${x.k}" href="${esc(x.href)}"${e
  <span class="ch-txt"><span class="ch-l">${esc(x.label)}</span><span class="ch-v">${esc(x.value).replace('@', '@<wbr>')}</span></span>
  ${icon(ext(x.href) ? 'arrowOut' : 'arrow')}${ext(x.href) ? `<span class="sr"> ${esc(UI[lang].newTab)}</span>` : ''}</a></li>`;
 
-const DIRECT = ['whatsapp', 'telefono', 'email'];
+// Canali "diretti": elencati per esteso con etichetta e indirizzo. Gli altri
+// (Instagram, Facebook, YouTube, ...) diventano solo icone tonde.
+const DIRECT = ['whatsapp', 'telegram', 'telefono', 'email'];
 // Icone tonde con nome accessibile (niente link visibili).
 const iconLinks = (list, lang, cls = '') => `<ul class="ico-links ${cls}">${list.map((x) => `<li><a href="${esc(x.href)}"${extAttrs(x.href, lang)} aria-label="${esc(x.label)}${ext(x.href) ? ' ' + esc(UI[lang].newTab) : ''}" title="${esc(x.label)}">${icon(x.k)}</a></li>`).join('')}</ul>`;
 const chBlock = (lang) => {
@@ -516,7 +571,7 @@ function done(){clearTimeout(t);if(!at)return;setTimeout(function(){d.classList.
 addEventListener('load',done);setTimeout(done,4000)})();
 </script>
 <script src="${rel(from, 'assets/js/site.js')}?v=${V.js}" defer></script>
-${key === 'home' ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: C.nome, jobTitle: u.idRoleValue, brand: { '@type': 'Brand', name: C.marchio }, email: C.email || undefined, url: abs(PAGES.home[lang]), image: abs('assets/img/og.jpg'), sameAs: ['instagram', 'facebook', 'youtube'].map((k) => C[k]).filter(has) })}</script>` : ''}
+${key === 'home' ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: C.nome, jobTitle: u.idRoleValue, brand: { '@type': 'Brand', name: C.marchio }, email: C.email || undefined, url: abs(PAGES.home[lang]), image: abs('assets/img/og.jpg'), sameAs: [...['instagram', 'facebook', 'youtube'].map((k) => C[k]), tgUser(C.telegram) && `https://t.me/${tgUser(C.telegram)}`, ...(C.altri_social || []).map((s) => s.url)].filter(has) })}</script>` : ''}
 </head>
 <body>
 <a class="skip" href="#main">${esc(u.skip)}</a>

@@ -1,0 +1,10 @@
+{
+  "prossimamente_anno": "2027",
+  "coach_prossimamente": {
+    "online": false,
+    "sala": true,
+    "ibrido": true
+  },
+  "prossimamente_prenotazione": true,
+  "prossimamente_modulo": true
+}

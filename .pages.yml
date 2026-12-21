@@ -28,6 +28,10 @@ content:
         label: "Numero WhatsApp"
         type: string
         description: "Con il prefisso internazionale, per esempio **+39 333 1234567**. Attiva il pulsante WhatsApp su tutto il sito. Lascia vuoto per nasconderlo."
+      - name: telegram
+        label: "Telegram"
+        type: string
+        description: "Il nome utente o il link, per esempio **@akeronmusclelab** oppure **https://t.me/akeronmusclelab**. Compare con la sua icona nella pagina Contatti e in fondo a ogni pagina. Chi lo apre trova la chat già pronta con il messaggio scritto in «Testi in italiano → Pagina Contatti → Messaggio Telegram già scritto»."
       - name: telefono
         label: "Numero di telefono"
         type: string
@@ -48,7 +52,7 @@ content:
         label: "Altri social o link"
         type: object
         list: true
-        description: "Per esempio TikTok. Ogni voce compare nella pagina Contatti."
+        description: "Per esempio TikTok. Ogni voce compare nella pagina Contatti. L'icona viene riconosciuta dall'indirizzo; se il sito non è fra quelli noti compare l'icona della catena."
         fields:
           - name: nome
             label: "Nome"
@@ -61,11 +65,11 @@ content:
       - name: calendly
         label: "Link di Calendly (prenotazione)"
         type: string
-        description: "Per ora non viene mostrato: servirà quando si attiva la prenotazione online."
+        description: "Compare solo quando togli la spunta a «Prossimamente» sulla prenotazione, in **Prossimamente e attivazioni**: al posto del calendario di esempio appare il pulsante che porta qui."
       - name: questionario
         label: "Link del questionario"
         type: string
-        description: "Per ora non viene mostrato: servirà quando si attiva il modulo."
+        description: "Compare solo quando togli la spunta a «Prossimamente» sul modulo, in **Prossimamente e attivazioni**: al posto del modulo spento appare il pulsante che porta qui."
       - name: partita_iva
         label: "Partita IVA"
         type: string
@@ -209,14 +213,17 @@ content:
                 type: string
                 required: true
               - name: icona
-                label: "Icona"
+                label: "Tipo di percorso"
                 type: select
+                description: "Sceglie l'icona della scheda e decide quale interruttore di **Prossimamente e attivazioni** vale per questo servizio."
                 options:
                   values:
                     - value: online
                       label: "Online (computer)"
                     - value: sala
                       label: "In presenza (manubrio)"
+                    - value: ibrido
+                      label: "Ibrido (schermo + manubrio)"
               - name: scheda
                 label: "Scheda (righe del registro)"
                 type: object
@@ -305,6 +312,10 @@ content:
             label: "Messaggio WhatsApp già scritto"
             type: string
             description: "Il testo che compare già pronto quando qualcuno apre WhatsApp dal sito."
+          - name: messaggio_telegram
+            label: "Messaggio Telegram già scritto"
+            type: string
+            description: "Il testo che compare già pronto nella chat quando qualcuno apre Telegram dal sito, per esempio **Ciao Alessandro, ti contatto dal sito AKML.** Chi scrive lo legge nella casella del messaggio e può cambiarlo prima di inviarlo. Lascia vuoto per aprire la chat senza testo."
       - name: seo
         label: "Google e anteprime (avanzato)"
         type: object
@@ -458,14 +469,17 @@ content:
                 type: string
                 required: true
               - name: icona
-                label: "Icona"
+                label: "Tipo di percorso"
                 type: select
+                description: "Sceglie l'icona della scheda e decide quale interruttore di **Prossimamente e attivazioni** vale per questo servizio."
                 options:
                   values:
                     - value: online
                       label: "Online (computer)"
                     - value: sala
                       label: "In presenza (manubrio)"
+                    - value: ibrido
+                      label: "Ibrido (schermo + manubrio)"
               - name: scheda
                 label: "Scheda (righe del registro)"
                 type: object
@@ -552,6 +566,10 @@ content:
             label: "Messaggio WhatsApp già scritto"
             type: string
             description: "Il testo che compare già pronto quando qualcuno apre WhatsApp dal sito."
+          - name: messaggio_telegram
+            label: "Messaggio Telegram già scritto"
+            type: string
+            description: "Il testo che compare già pronto nella chat quando qualcuno apre Telegram dal sito, per esempio **Ciao Alessandro, ti contatto dal sito AKML.** Chi scrive lo legge nella casella del messaggio e può cambiarlo prima di inviarlo. Lascia vuoto per aprire la chat senza testo."
       - name: seo
         label: "Google e anteprime (avanzato)"
         type: object
@@ -568,3 +586,771 @@ content:
           - { name: contatti_titolo, label: "Contatti: titolo", type: string }
           - { name: contatti_descrizione, label: "Contatti: descrizione", type: text }
 
+  # ------------------------------------------------------------------
+  - name: impostazioni
+    label: "Prossimamente e attivazioni"
+    type: file
+    path: content/impostazioni.json
+    format: json
+    description: "Decide che cosa sul sito porta ancora l'etichetta «Prossimamente». Vale per le due lingue."
+    fields:
+      - name: prossimamente_anno
+        label: "Quando (anno o periodo)"
+        type: string
+        description: "Compare dentro l'etichetta, per esempio **2027** oppure **gennaio 2027**. Lascia vuoto per scrivere solo «Prossimamente»."
+      - name: coach_prossimamente
+        label: "Percorsi ancora da attivare"
+        type: object
+        description: "Spunta i tipi di percorso che non sono ancora partiti: le loro schede, nella Home e nella pagina Servizi, mostrano l'etichetta «Prossimamente». Il tipo di ogni servizio si sceglie in «Testi in italiano → Pagina Servizi → Tipo di percorso»."
+        fields:
+          - name: online
+            label: "Online"
+            type: boolean
+          - name: sala
+            label: "In presenza"
+            type: boolean
+          - name: ibrido
+            label: "Ibrido"
+            type: boolean
+      - name: prossimamente_prenotazione
+        label: "Prenotazione online ancora da attivare"
+        type: boolean
+        description: "Con la spunta, la pagina Consulenza gratuita mostra il calendario di esempio con l'etichetta «Prossimamente». Togliendola e salvando il «Link di Calendly» in **Contatti e social**, al suo posto compare il pulsante che porta alla prenotazione vera."
+      - name: prossimamente_modulo
+        label: "Modulo di contatto ancora da attivare"
+        type: boolean
+        description: "Con la spunta, il modulo resta spento con l'etichetta «Prossimamente». Togliendola e salvando il «Link del questionario» in **Contatti e social**, al suo posto compare il pulsante che porta al questionario."
+
+  # ------------------------------------------------------------------
+  - name: scritte_it
+    label: "Scritte del sito (italiano)"
+    type: file
+    path: content/interfaccia-it.json
+    format: json
+    description: "Le scritte fisse del sito in italiano: menu, pulsanti, titoli delle sezioni, etichette del modulo. Svuota un campo per rimettere la scritta di partenza."
+    fields:
+      - name: navigazione
+        label: "Menu e navigazione"
+        type: object
+        description: "Le voci del menu in alto e le scritte di servizio."
+        fields:
+          - name: nav
+            label: "Voci del menu"
+            type: object
+            fields:
+              - name: home
+                label: "Home"
+                type: string
+              - name: chi_sono
+                label: "Chi sono"
+                type: string
+              - name: servizi
+                label: "Servizi"
+                type: string
+              - name: consulenza
+                label: "Consulenza gratuita"
+                type: string
+              - name: contatti
+                label: "Contatti"
+                type: string
+              - name: privacy
+                label: "Privacy"
+                type: string
+          - name: menu
+            label: "Pulsante del menu sul telefono"
+            type: string
+          - name: switchTo
+            label: "Cambio lingua: frase completa"
+            type: string
+            description: "Per esempio Read in English."
+          - name: switchShort
+            label: "Cambio lingua: sigla"
+            type: string
+            description: "Due lettere, per esempio EN."
+          - name: skip
+            label: "Salta al contenuto"
+            type: string
+            description: "Serve a chi naviga da tastiera o con il lettore di schermo."
+          - name: mainNav
+            label: "Nome della navigazione principale"
+            type: string
+            description: "Letto dai lettori di schermo, non si vede."
+      - name: pulsanti
+        label: "Pulsanti e link"
+        type: object
+        description: "Le scritte dei pulsanti che si ripetono in tutto il sito."
+        fields:
+          - name: bookCall
+            label: "Pulsante grande: prenota la consulenza"
+            type: string
+          - name: bookShort
+            label: "Pulsante in alto a destra"
+            type: string
+            description: "Corto: ci sta poco spazio."
+          - name: writeMe
+            label: "Scrivimi su WhatsApp"
+            type: string
+            description: "Usato quando il numero WhatsApp e compilato."
+          - name: writeTg
+            label: "Scrivimi su Telegram"
+            type: string
+            description: "Usato quando Telegram e compilato e non c e WhatsApp."
+          - name: writeMail
+            label: "Scrivimi una email"
+            type: string
+            description: "Usato quando restano solo email o telefono."
+          - name: contactCta
+            label: "Scrivimi (generico)"
+            type: string
+          - name: contactFloat
+            label: "Pulsante tondo in basso"
+            type: string
+            description: "Corto: due parole al massimo."
+          - name: readStory
+            label: "Leggi la mia storia"
+            type: string
+          - name: seeServices
+            label: "Vedi i servizi"
+            type: string
+          - name: seeDetails
+            label: "Dettagli del servizio"
+            type: string
+          - name: backHome
+            label: "Torna alla home"
+            type: string
+      - name: nastro
+        label: "Nastro scorrevole"
+        type: object
+        description: "Le parole che scorrono sotto il titolo della Home, oltre ai nomi dei servizi."
+        fields:
+          - name: firstFree
+            label: "Prima frase"
+            type: string
+          - name: where
+            label: "Seconda frase"
+            type: string
+          - name: tickerPause
+            label: "Pulsante: ferma il nastro"
+            type: string
+          - name: tickerPlay
+            label: "Pulsante: fai ripartire il nastro"
+            type: string
+      - name: scheda_coach
+        label: "Scheda del coach"
+        type: object
+        description: "La scheda con le tue righe, nella Home e in Chi sono."
+        fields:
+          - name: idCard
+            label: "Titolo della scheda"
+            type: string
+          - name: idRoleValue
+            label: "Il tuo ruolo"
+            type: string
+            description: "Compare sopra il titolo grande e nei dati per Google."
+          - name: idRows
+            label: "Righe della scheda del coach"
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.voce}: {fields.dettaglio}"
+            description: "Le righe della scheda che compare nella Home e in Chi sono. Un dettaglio lasciato vuoto mostra il tuo nome e cognome."
+            fields:
+              - name: voce
+                label: "Voce"
+                type: string
+              - name: dettaglio
+                label: "Dettaglio"
+                type: string
+          - name: set
+            label: "Parola Serie"
+            type: string
+            description: "Numera i passaggi e i motivi, per esempio Serie 1, Serie 2."
+      - name: sezioni
+        label: "Titoli delle sezioni"
+        type: object
+        description: "I titoli fissi e le frasi che compaiono quando una sezione e ancora vuota."
+        fields:
+          - name: story
+            label: "Titolo: la mia storia"
+            type: string
+          - name: certs
+            label: "Titolo: certificazioni"
+            type: string
+          - name: faq
+            label: "Titolo: domande frequenti"
+            type: string
+          - name: forWho
+            label: "Etichetta: per chi e"
+            type: string
+          - name: includes
+            label: "Titolo: cosa comprende"
+            type: string
+          - name: how
+            label: "Titolo: come funziona"
+            type: string
+          - name: followMe
+            label: "Titolo sopra le icone dei social"
+            type: string
+          - name: meanwhile
+            label: "Titolo: nel frattempo scrivimi"
+            type: string
+          - name: serviceFallback
+            label: "Frase se un servizio non ha ancora la scheda"
+            type: text
+          - name: pending
+            label: "Frase se una sezione e ancora vuota"
+            type: text
+      - name: prossimamente
+        label: "Prenotazione, modulo e Prossimamente"
+        type: object
+        description: "Le scritte dei due riquadri della pagina Consulenza gratuita. Quali riquadri siano ancora Prossimamente si decide in **Prossimamente e attivazioni**."
+        fields:
+          - name: soon
+            label: "Etichetta Prossimamente"
+            type: string
+            description: "L anno si aggiunge da solo: si imposta in **Prossimamente e attivazioni**."
+          - name: soonEn
+            label: "Etichetta Prossimamente nell altra lingua"
+            type: string
+            description: "Compare in piccolo accanto alla prima."
+          - name: booking
+            label: "Titolo del riquadro prenotazione"
+            type: string
+          - name: soonBooking
+            label: "Nota sotto la prenotazione, quando e Prossimamente"
+            type: text
+          - name: bookNow
+            label: "Pulsante della prenotazione, quando e attiva"
+            type: string
+          - name: bookingOn
+            label: "Nota sotto la prenotazione, quando e attiva"
+            type: text
+          - name: form
+            label: "Titolo del riquadro modulo"
+            type: string
+          - name: soonForm
+            label: "Nota sotto il modulo, quando e Prossimamente"
+            type: text
+          - name: openForm
+            label: "Pulsante del questionario, quando e attivo"
+            type: string
+          - name: formOn
+            label: "Nota sotto il questionario, quando e attivo"
+            type: text
+      - name: modulo
+        label: "Campi del modulo"
+        type: object
+        description: "Le etichette dei campi. Il modulo e spento finche non si attiva il questionario."
+        fields:
+          - name: f
+            label: "Etichette del modulo"
+            type: object
+            fields:
+              - name: name
+                label: "Campo: nome e cognome"
+                type: string
+              - name: contact
+                label: "Campo: email o telefono"
+                type: string
+              - name: goal
+                label: "Campo: obiettivo"
+                type: string
+              - name: goalOpts
+                label: "Obiettivi fra cui scegliere"
+                type: string
+                list: true
+                description: "La prima voce e il testo del menu chiuso, per esempio Scegli un obiettivo."
+              - name: avail
+                label: "Campo: quando essere ricontattato"
+                type: string
+              - name: availOpts
+                label: "Fasce orarie fra cui scegliere"
+                type: string
+                list: true
+              - name: msg
+                label: "Campo: messaggio libero"
+                type: string
+              - name: privacy
+                label: "Frase del consenso privacy"
+                type: text
+              - name: privacyLink
+                label: "Parole che portano all informativa"
+                type: string
+              - name: send
+                label: "Pulsante di invio"
+                type: string
+      - name: calendario
+        label: "Calendario di esempio"
+        type: object
+        description: "Giorni e orari mostrati nell anteprima della prenotazione."
+        fields:
+          - name: weekdays
+            label: "Giorni della settimana"
+            type: string
+            list: true
+            description: "Sette voci, da lunedi a domenica, abbreviate."
+          - name: times
+            label: "Orari di esempio"
+            type: string
+            list: true
+      - name: canali
+        label: "Nomi dei canali"
+        type: object
+        description: "Come si chiamano i contatti nella pagina Contatti."
+        fields:
+          - name: channels
+            label: "Nomi dei canali di contatto"
+            type: object
+            fields:
+              - name: whatsapp
+                label: "WhatsApp"
+                type: string
+              - name: telegram
+                label: "Telegram"
+                type: string
+              - name: telefono
+                label: "Telefono"
+                type: string
+              - name: email
+                label: "Email"
+                type: string
+              - name: instagram
+                label: "Instagram"
+                type: string
+              - name: facebook
+                label: "Facebook"
+                type: string
+              - name: youtube
+                label: "YouTube"
+                type: string
+      - name: pie_pagina
+        label: "Fondo pagina"
+        type: object
+        description: "Le scritte in fondo a ogni pagina."
+        fields:
+          - name: footerLine
+            label: "Frase sotto il tuo nome"
+            type: string
+          - name: pagesTitle
+            label: "Titolo dell elenco delle pagine"
+            type: string
+            description: "Letto dai lettori di schermo, non si vede."
+          - name: vat
+            label: "Dicitura della partita IVA"
+            type: string
+            description: "Per esempio P. IVA. Il numero si scrive in **Contatti e social**."
+          - name: noCookies
+            label: "Frase sui cookie"
+            type: text
+      - name: privacy
+        label: "Pagina Privacy"
+        type: object
+        description: "Il testo dell informativa, da completare prima di attivare modulo e prenotazione."
+        fields:
+          - name: privacyTitle
+            label: "Titolo"
+            type: string
+          - name: privacyIntro
+            label: "Frase sotto il titolo"
+            type: text
+          - name: privacyNow
+            label: "Che cosa vale oggi"
+            type: text
+          - name: privacyTodo
+            label: "Titolo: voci da completare"
+            type: string
+          - name: privacyItems
+            label: "Voci da completare"
+            type: string
+            list: true
+          - name: privacyUpdated
+            label: "Dicitura ultimo aggiornamento"
+            type: string
+            description: "La data si aggiorna da sola a ogni pubblicazione."
+      - name: errore
+        label: "Pagina non trovata"
+        type: object
+        description: "Compare a chi apre un indirizzo sbagliato."
+        fields:
+          - name: notFound
+            label: "Titolo"
+            type: string
+          - name: notFoundText
+            label: "Testo"
+            type: text
+      - name: accessibilita
+        label: "Accessibilita"
+        type: object
+        description: "Scritte lette solo dai lettori di schermo."
+        fields:
+          - name: newTab
+            label: "Avviso: si apre in una nuova scheda"
+            type: string
+
+  # ------------------------------------------------------------------
+  - name: scritte_en
+    label: "Scritte del sito (inglese)"
+    type: file
+    path: content/interfaccia-en.json
+    format: json
+    description: "Le scritte fisse del sito in inglese: menu, pulsanti, titoli delle sezioni, etichette del modulo. Svuota un campo per rimettere la scritta di partenza."
+    fields:
+      - name: navigazione
+        label: "Menu e navigazione"
+        type: object
+        description: "Le voci del menu in alto e le scritte di servizio."
+        fields:
+          - name: nav
+            label: "Voci del menu"
+            type: object
+            fields:
+              - name: home
+                label: "Home"
+                type: string
+              - name: chi_sono
+                label: "Chi sono"
+                type: string
+              - name: servizi
+                label: "Servizi"
+                type: string
+              - name: consulenza
+                label: "Consulenza gratuita"
+                type: string
+              - name: contatti
+                label: "Contatti"
+                type: string
+              - name: privacy
+                label: "Privacy"
+                type: string
+          - name: menu
+            label: "Pulsante del menu sul telefono"
+            type: string
+          - name: switchTo
+            label: "Cambio lingua: frase completa"
+            type: string
+            description: "Per esempio Read in English."
+          - name: switchShort
+            label: "Cambio lingua: sigla"
+            type: string
+            description: "Due lettere, per esempio EN."
+          - name: skip
+            label: "Salta al contenuto"
+            type: string
+            description: "Serve a chi naviga da tastiera o con il lettore di schermo."
+          - name: mainNav
+            label: "Nome della navigazione principale"
+            type: string
+            description: "Letto dai lettori di schermo, non si vede."
+      - name: pulsanti
+        label: "Pulsanti e link"
+        type: object
+        description: "Le scritte dei pulsanti che si ripetono in tutto il sito."
+        fields:
+          - name: bookCall
+            label: "Pulsante grande: prenota la consulenza"
+            type: string
+          - name: bookShort
+            label: "Pulsante in alto a destra"
+            type: string
+            description: "Corto: ci sta poco spazio."
+          - name: writeMe
+            label: "Scrivimi su WhatsApp"
+            type: string
+            description: "Usato quando il numero WhatsApp e compilato."
+          - name: writeTg
+            label: "Scrivimi su Telegram"
+            type: string
+            description: "Usato quando Telegram e compilato e non c e WhatsApp."
+          - name: writeMail
+            label: "Scrivimi una email"
+            type: string
+            description: "Usato quando restano solo email o telefono."
+          - name: contactCta
+            label: "Scrivimi (generico)"
+            type: string
+          - name: contactFloat
+            label: "Pulsante tondo in basso"
+            type: string
+            description: "Corto: due parole al massimo."
+          - name: readStory
+            label: "Leggi la mia storia"
+            type: string
+          - name: seeServices
+            label: "Vedi i servizi"
+            type: string
+          - name: seeDetails
+            label: "Dettagli del servizio"
+            type: string
+          - name: backHome
+            label: "Torna alla home"
+            type: string
+      - name: nastro
+        label: "Nastro scorrevole"
+        type: object
+        description: "Le parole che scorrono sotto il titolo della Home, oltre ai nomi dei servizi."
+        fields:
+          - name: firstFree
+            label: "Prima frase"
+            type: string
+          - name: where
+            label: "Seconda frase"
+            type: string
+          - name: tickerPause
+            label: "Pulsante: ferma il nastro"
+            type: string
+          - name: tickerPlay
+            label: "Pulsante: fai ripartire il nastro"
+            type: string
+      - name: scheda_coach
+        label: "Scheda del coach"
+        type: object
+        description: "La scheda con le tue righe, nella Home e in Chi sono."
+        fields:
+          - name: idCard
+            label: "Titolo della scheda"
+            type: string
+          - name: idRoleValue
+            label: "Il tuo ruolo"
+            type: string
+            description: "Compare sopra il titolo grande e nei dati per Google."
+          - name: idRows
+            label: "Righe della scheda del coach"
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{fields.voce}: {fields.dettaglio}"
+            description: "Le righe della scheda che compare nella Home e in Chi sono. Un dettaglio lasciato vuoto mostra il tuo nome e cognome."
+            fields:
+              - name: voce
+                label: "Voce"
+                type: string
+              - name: dettaglio
+                label: "Dettaglio"
+                type: string
+          - name: set
+            label: "Parola Serie"
+            type: string
+            description: "Numera i passaggi e i motivi, per esempio Serie 1, Serie 2."
+      - name: sezioni
+        label: "Titoli delle sezioni"
+        type: object
+        description: "I titoli fissi e le frasi che compaiono quando una sezione e ancora vuota."
+        fields:
+          - name: story
+            label: "Titolo: la mia storia"
+            type: string
+          - name: certs
+            label: "Titolo: certificazioni"
+            type: string
+          - name: faq
+            label: "Titolo: domande frequenti"
+            type: string
+          - name: forWho
+            label: "Etichetta: per chi e"
+            type: string
+          - name: includes
+            label: "Titolo: cosa comprende"
+            type: string
+          - name: how
+            label: "Titolo: come funziona"
+            type: string
+          - name: followMe
+            label: "Titolo sopra le icone dei social"
+            type: string
+          - name: meanwhile
+            label: "Titolo: nel frattempo scrivimi"
+            type: string
+          - name: serviceFallback
+            label: "Frase se un servizio non ha ancora la scheda"
+            type: text
+          - name: pending
+            label: "Frase se una sezione e ancora vuota"
+            type: text
+      - name: prossimamente
+        label: "Prenotazione, modulo e Prossimamente"
+        type: object
+        description: "Le scritte dei due riquadri della pagina Consulenza gratuita. Quali riquadri siano ancora Prossimamente si decide in **Prossimamente e attivazioni**."
+        fields:
+          - name: soon
+            label: "Etichetta Prossimamente"
+            type: string
+            description: "L anno si aggiunge da solo: si imposta in **Prossimamente e attivazioni**."
+          - name: soonEn
+            label: "Etichetta Prossimamente nell altra lingua"
+            type: string
+            description: "Compare in piccolo accanto alla prima."
+          - name: booking
+            label: "Titolo del riquadro prenotazione"
+            type: string
+          - name: soonBooking
+            label: "Nota sotto la prenotazione, quando e Prossimamente"
+            type: text
+          - name: bookNow
+            label: "Pulsante della prenotazione, quando e attiva"
+            type: string
+          - name: bookingOn
+            label: "Nota sotto la prenotazione, quando e attiva"
+            type: text
+          - name: form
+            label: "Titolo del riquadro modulo"
+            type: string
+          - name: soonForm
+            label: "Nota sotto il modulo, quando e Prossimamente"
+            type: text
+          - name: openForm
+            label: "Pulsante del questionario, quando e attivo"
+            type: string
+          - name: formOn
+            label: "Nota sotto il questionario, quando e attivo"
+            type: text
+      - name: modulo
+        label: "Campi del modulo"
+        type: object
+        description: "Le etichette dei campi. Il modulo e spento finche non si attiva il questionario."
+        fields:
+          - name: f
+            label: "Etichette del modulo"
+            type: object
+            fields:
+              - name: name
+                label: "Campo: nome e cognome"
+                type: string
+              - name: contact
+                label: "Campo: email o telefono"
+                type: string
+              - name: goal
+                label: "Campo: obiettivo"
+                type: string
+              - name: goalOpts
+                label: "Obiettivi fra cui scegliere"
+                type: string
+                list: true
+                description: "La prima voce e il testo del menu chiuso, per esempio Scegli un obiettivo."
+              - name: avail
+                label: "Campo: quando essere ricontattato"
+                type: string
+              - name: availOpts
+                label: "Fasce orarie fra cui scegliere"
+                type: string
+                list: true
+              - name: msg
+                label: "Campo: messaggio libero"
+                type: string
+              - name: privacy
+                label: "Frase del consenso privacy"
+                type: text
+              - name: privacyLink
+                label: "Parole che portano all informativa"
+                type: string
+              - name: send
+                label: "Pulsante di invio"
+                type: string
+      - name: calendario
+        label: "Calendario di esempio"
+        type: object
+        description: "Giorni e orari mostrati nell anteprima della prenotazione."
+        fields:
+          - name: weekdays
+            label: "Giorni della settimana"
+            type: string
+            list: true
+            description: "Sette voci, da lunedi a domenica, abbreviate."
+          - name: times
+            label: "Orari di esempio"
+            type: string
+            list: true
+      - name: canali
+        label: "Nomi dei canali"
+        type: object
+        description: "Come si chiamano i contatti nella pagina Contatti."
+        fields:
+          - name: channels
+            label: "Nomi dei canali di contatto"
+            type: object
+            fields:
+              - name: whatsapp
+                label: "WhatsApp"
+                type: string
+              - name: telegram
+                label: "Telegram"
+                type: string
+              - name: telefono
+                label: "Telefono"
+                type: string
+              - name: email
+                label: "Email"
+                type: string
+              - name: instagram
+                label: "Instagram"
+                type: string
+              - name: facebook
+                label: "Facebook"
+                type: string
+              - name: youtube
+                label: "YouTube"
+                type: string
+      - name: pie_pagina
+        label: "Fondo pagina"
+        type: object
+        description: "Le scritte in fondo a ogni pagina."
+        fields:
+          - name: footerLine
+            label: "Frase sotto il tuo nome"
+            type: string
+          - name: pagesTitle
+            label: "Titolo dell elenco delle pagine"
+            type: string
+            description: "Letto dai lettori di schermo, non si vede."
+          - name: vat
+            label: "Dicitura della partita IVA"
+            type: string
+            description: "Per esempio P. IVA. Il numero si scrive in **Contatti e social**."
+          - name: noCookies
+            label: "Frase sui cookie"
+            type: text
+      - name: privacy
+        label: "Pagina Privacy"
+        type: object
+        description: "Il testo dell informativa, da completare prima di attivare modulo e prenotazione."
+        fields:
+          - name: privacyTitle
+            label: "Titolo"
+            type: string
+          - name: privacyIntro
+            label: "Frase sotto il titolo"
+            type: text
+          - name: privacyNow
+            label: "Che cosa vale oggi"
+            type: text
+          - name: privacyTodo
+            label: "Titolo: voci da completare"
+            type: string
+          - name: privacyItems
+            label: "Voci da completare"
+            type: string
+            list: true
+          - name: privacyUpdated
+            label: "Dicitura ultimo aggiornamento"
+            type: string
+            description: "La data si aggiorna da sola a ogni pubblicazione."
+      - name: errore
+        label: "Pagina non trovata"
+        type: object
+        description: "Compare a chi apre un indirizzo sbagliato."
+        fields:
+          - name: notFound
+            label: "Titolo"
+            type: string
+          - name: notFoundText
+            label: "Testo"
+            type: text
+      - name: accessibilita
+        label: "Accessibilita"
+        type: object
+        description: "Scritte lette solo dai lettori di schermo."
+        fields:
+          - name: newTab
+            label: "Avviso: si apre in una nuova scheda"
+            type: string

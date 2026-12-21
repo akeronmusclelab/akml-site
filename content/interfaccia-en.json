@@ -1,0 +1,167 @@
+{
+  "navigazione": {
+    "skip": "Skip to content",
+    "nav": {
+      "home": "Home",
+      "chi_sono": "About",
+      "servizi": "Services",
+      "consulenza": "Free consultation",
+      "contatti": "Contact",
+      "privacy": "Privacy"
+    },
+    "menu": "Menu",
+    "mainNav": "Main navigation",
+    "switchTo": "Leggi in italiano",
+    "switchShort": "IT"
+  },
+  "pulsanti": {
+    "bookCall": "Book your free consultation",
+    "bookShort": "Free consultation",
+    "writeMe": "Message me on WhatsApp",
+    "writeTg": "Message me on Telegram",
+    "writeMail": "Send me an email",
+    "contactCta": "Get in touch",
+    "contactFloat": "Message me",
+    "readStory": "Read my story",
+    "seeServices": "See the services",
+    "seeDetails": "Service details",
+    "backHome": "Back to home"
+  },
+  "nastro": {
+    "firstFree": "First consultation free",
+    "where": "In person and online",
+    "tickerPause": "Pause the scrolling ticker",
+    "tickerPlay": "Play the scrolling ticker"
+  },
+  "scheda_coach": {
+    "idCard": "Coach card",
+    "idRoleValue": "Personal trainer and online coach",
+    "idRows": [
+      {
+        "voce": "Name",
+        "dettaglio": ""
+      },
+      {
+        "voce": "Specialty",
+        "dettaglio": "Making you love the weight room"
+      },
+      {
+        "voce": "Favourite workout",
+        "dettaglio": "The one you don't skip"
+      },
+      {
+        "voce": "Catchphrase",
+        "dettaglio": "\"One more, I've got you\""
+      },
+      {
+        "voce": "Fuel",
+        "dettaglio": "Monster and protein"
+      }
+    ],
+    "set": "Set"
+  },
+  "sezioni": {
+    "story": "My story",
+    "certs": "Certifications",
+    "faq": "Questions",
+    "forWho": "Who it's for",
+    "includes": "What's included",
+    "how": "How it works",
+    "followMe": "Follow me on social",
+    "meanwhile": "In the meantime, message me",
+    "serviceFallback": "We go through the details, length and cost together on the free call.",
+    "pending": "This section is on its way."
+  },
+  "prossimamente": {
+    "soon": "Coming soon",
+    "soonEn": "Prossimamente",
+    "booking": "Book the call",
+    "soonBooking": "Online booking is on its way. In the meantime, message me and we'll set up the call together.",
+    "bookNow": "Pick a day and time",
+    "bookingOn": "Open the calendar and pick the time that suits you: the request comes straight to me.",
+    "form": "Tell me about yourself",
+    "soonForm": "The form will be live soon. For now, you can write to me directly.",
+    "openForm": "Fill in the questionnaire",
+    "formOn": "A few questions on goals, experience and availability, so the call gets straight to the point."
+  },
+  "modulo": {
+    "f": {
+      "name": "Full name",
+      "contact": "Email or phone",
+      "goal": "Your goal",
+      "goalOpts": [
+        "Choose a goal",
+        "Lose weight",
+        "Build muscle",
+        "Get stronger and perform better",
+        "Get back into training",
+        "Something else"
+      ],
+      "avail": "When would you like me to get back to you",
+      "availOpts": [
+        "Morning",
+        "Afternoon",
+        "Evening"
+      ],
+      "msg": "Anything else to add?",
+      "privacy": "I have read the privacy notice and agree to my data being used to get back to me.",
+      "privacyLink": "privacy notice",
+      "send": "Send request"
+    }
+  },
+  "calendario": {
+    "weekdays": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "times": [
+      "09:00",
+      "12:30",
+      "18:00",
+      "19:30"
+    ]
+  },
+  "canali": {
+    "channels": {
+      "whatsapp": "WhatsApp",
+      "telegram": "Telegram",
+      "telefono": "Phone",
+      "email": "Email",
+      "instagram": "Instagram",
+      "facebook": "Facebook",
+      "youtube": "YouTube"
+    }
+  },
+  "pie_pagina": {
+    "footerLine": "Personal training and online coaching",
+    "pagesTitle": "Pages",
+    "vat": "VAT no.",
+    "noCookies": "This site uses no cookies and no tracking."
+  },
+  "privacy": {
+    "privacyTitle": "Privacy notice",
+    "privacyIntro": "This page will be completed before the contact form and online booking go live.",
+    "privacyNow": "Right now the site collects no personal data: no cookies, no analytics or tracking, and the fonts are served from the site itself with no outside services. If you write to me by email or WhatsApp, your details stay in that conversation and are only used to reply to you.",
+    "privacyTodo": "Still to be added",
+    "privacyItems": [
+      "Data controller and contact details",
+      "What data the form collects and why",
+      "Legal basis and how long data is kept",
+      "Outside services used (booking, questionnaire)",
+      "Your rights and how to exercise them"
+    ],
+    "privacyUpdated": "Last updated"
+  },
+  "errore": {
+    "notFound": "Page not found",
+    "notFoundText": "The address may have changed. Head back home or get in touch."
+  },
+  "accessibilita": {
+    "newTab": "(opens in a new tab)"
+  }
+}

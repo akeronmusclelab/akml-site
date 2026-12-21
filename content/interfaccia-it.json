@@ -1,0 +1,167 @@
+{
+  "navigazione": {
+    "skip": "Vai al contenuto",
+    "nav": {
+      "home": "Home",
+      "chi_sono": "Chi sono",
+      "servizi": "Servizi",
+      "consulenza": "Consulenza gratuita",
+      "contatti": "Contatti",
+      "privacy": "Privacy"
+    },
+    "menu": "Menu",
+    "mainNav": "Navigazione principale",
+    "switchTo": "Read in English",
+    "switchShort": "EN"
+  },
+  "pulsanti": {
+    "bookCall": "Prenota la consulenza gratuita",
+    "bookShort": "Consulenza gratuita",
+    "writeMe": "Scrivimi su WhatsApp",
+    "writeTg": "Scrivimi su Telegram",
+    "writeMail": "Scrivimi una email",
+    "contactCta": "Scrivimi",
+    "contactFloat": "Scrivimi",
+    "readStory": "Leggi la mia storia",
+    "seeServices": "Vedi i servizi",
+    "seeDetails": "Dettagli del servizio",
+    "backHome": "Torna alla home"
+  },
+  "nastro": {
+    "firstFree": "Prima consulenza gratuita",
+    "where": "Di persona e online",
+    "tickerPause": "Ferma il nastro scorrevole",
+    "tickerPlay": "Fai ripartire il nastro scorrevole"
+  },
+  "scheda_coach": {
+    "idCard": "Scheda del coach",
+    "idRoleValue": "Personal trainer e coach online",
+    "idRows": [
+      {
+        "voce": "Nome",
+        "dettaglio": ""
+      },
+      {
+        "voce": "Specialità",
+        "dettaglio": "Far amare la sala pesi"
+      },
+      {
+        "voce": "Allenamento preferito",
+        "dettaglio": "Quello che non salti"
+      },
+      {
+        "voce": "Frase tipica",
+        "dettaglio": "«Ancora una, ti guardo io»"
+      },
+      {
+        "voce": "Carburante",
+        "dettaglio": "Monster e proteine"
+      }
+    ],
+    "set": "Serie"
+  },
+  "sezioni": {
+    "story": "La mia storia",
+    "certs": "Certificazioni",
+    "faq": "Domande frequenti",
+    "forWho": "Per chi è",
+    "includes": "Cosa comprende",
+    "how": "Come funziona",
+    "followMe": "Seguimi sui social",
+    "meanwhile": "Nel frattempo, scrivimi",
+    "serviceFallback": "Dettagli, durata e costi li vediamo insieme nella chiamata gratuita.",
+    "pending": "Sezione in preparazione: sarà online a breve."
+  },
+  "prossimamente": {
+    "soon": "Prossimamente",
+    "soonEn": "Coming soon",
+    "booking": "Prenota la chiamata",
+    "soonBooking": "La prenotazione online sarà attiva a breve. Nel frattempo scrivimi e fissiamo la chiamata insieme.",
+    "bookNow": "Scegli giorno e ora",
+    "bookingOn": "Apri il calendario e scegli l'orario che preferisci: la richiesta arriva direttamente a me.",
+    "form": "Raccontami di te",
+    "soonForm": "Il modulo sarà attivo a breve. Per ora puoi scrivermi direttamente.",
+    "openForm": "Compila il questionario",
+    "formOn": "Poche domande su obiettivi, esperienza e disponibilità, così la chiamata parte già dal concreto."
+  },
+  "modulo": {
+    "f": {
+      "name": "Nome e cognome",
+      "contact": "Email o telefono",
+      "goal": "Il tuo obiettivo",
+      "goalOpts": [
+        "Scegli un obiettivo",
+        "Perdere peso",
+        "Aumentare la massa muscolare",
+        "Migliorare forza e prestazioni",
+        "Ricominciare ad allenarmi",
+        "Altro"
+      ],
+      "avail": "Quando preferisci essere contattato",
+      "availOpts": [
+        "Mattina",
+        "Pomeriggio",
+        "Sera"
+      ],
+      "msg": "Vuoi aggiungere qualcosa?",
+      "privacy": "Ho letto l'informativa privacy e acconsento al trattamento dei dati per essere ricontattato.",
+      "privacyLink": "informativa privacy",
+      "send": "Invia la richiesta"
+    }
+  },
+  "calendario": {
+    "weekdays": [
+      "Lun",
+      "Mar",
+      "Mer",
+      "Gio",
+      "Ven",
+      "Sab",
+      "Dom"
+    ],
+    "times": [
+      "09:00",
+      "12:30",
+      "18:00",
+      "19:30"
+    ]
+  },
+  "canali": {
+    "channels": {
+      "whatsapp": "WhatsApp",
+      "telegram": "Telegram",
+      "telefono": "Telefono",
+      "email": "Email",
+      "instagram": "Instagram",
+      "facebook": "Facebook",
+      "youtube": "YouTube"
+    }
+  },
+  "pie_pagina": {
+    "footerLine": "Personal trainer e coaching online",
+    "pagesTitle": "Pagine",
+    "vat": "P. IVA",
+    "noCookies": "Questo sito non usa cookie né strumenti di tracciamento."
+  },
+  "privacy": {
+    "privacyTitle": "Informativa privacy",
+    "privacyIntro": "Questa pagina sarà completata prima dell'attivazione del modulo di contatto e della prenotazione online.",
+    "privacyNow": "Oggi il sito non raccoglie dati personali: non usa cookie, non usa strumenti di statistica o tracciamento e carica i caratteri tipografici dal sito stesso, senza servizi esterni. Se mi scrivi via email o WhatsApp, i tuoi dati restano in quella conversazione e servono solo a risponderti.",
+    "privacyTodo": "Voci che verranno completate",
+    "privacyItems": [
+      "Titolare del trattamento e dati di contatto",
+      "Quali dati vengono raccolti dal modulo e perché",
+      "Base giuridica e tempi di conservazione",
+      "Servizi esterni utilizzati (prenotazione, questionario)",
+      "Diritti dell'interessato e come esercitarli"
+    ],
+    "privacyUpdated": "Ultimo aggiornamento"
+  },
+  "errore": {
+    "notFound": "Pagina non trovata",
+    "notFoundText": "L'indirizzo potrebbe essere cambiato. Torna alla home o scrivimi."
+  },
+  "accessibilita": {
+    "newTab": "(si apre in una nuova scheda)"
+  }
+}

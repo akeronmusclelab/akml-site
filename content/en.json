@@ -100,7 +100,8 @@
   "contatti": {
     "titolo": "Write to me.",
     "intro": "Questions, information, or ready to book your free call? Message me wherever suits you.",
-    "messaggio_whatsapp": "Hi Alessandro, I found you through your website."
+    "messaggio_whatsapp": "Hi Alessandro, I found you through your website.",
+    "messaggio_telegram": "Hi Alessandro, I'm getting in touch through the AKML site. "
   },
   "seo": {
     "home_titolo": "Alessandro Porcari · Personal trainer and online coach",
