@@ -110,7 +110,9 @@
       "Mar",
       "Mer",
       "Gio",
-      "Ven"
+      "Ven",
+      "Sab",
+      "Dom"
     ],
     "times": [
       "11:00",
