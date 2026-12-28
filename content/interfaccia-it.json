@@ -1,6 +1,5 @@
 {
   "navigazione": {
-    "skip": "Vai al contenuto",
     "nav": {
       "home": "Home",
       "chi_sono": "Chi sono",
@@ -10,9 +9,10 @@
       "privacy": "Privacy"
     },
     "menu": "Menu",
-    "mainNav": "Navigazione principale",
     "switchTo": "Read in English",
-    "switchShort": "EN"
+    "switchShort": "EN",
+    "skip": "Vai al contenuto",
+    "mainNav": "Navigazione principale"
   },
   "pulsanti": {
     "bookCall": "Prenota la consulenza gratuita",
@@ -35,8 +35,7 @@
     "idRoleValue": "Personal trainer e coach online",
     "idRows": [
       {
-        "voce": "Nome",
-        "dettaglio": ""
+        "voce": "Nome"
       },
       {
         "voce": "Specialità",
@@ -48,7 +47,7 @@
       },
       {
         "voce": "Frase tipica",
-        "dettaglio": "«Ancora una, ti guardo io»"
+        "dettaglio": "«Lo dicono gli studi, lo confermano i muscoli»"
       },
       {
         "voce": "Carburante",
