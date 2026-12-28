@@ -1,6 +1,5 @@
 {
   "navigazione": {
-    "skip": "Skip to content",
     "nav": {
       "home": "Home",
       "chi_sono": "About",
@@ -10,9 +9,10 @@
       "privacy": "Privacy"
     },
     "menu": "Menu",
-    "mainNav": "Main navigation",
     "switchTo": "Leggi in italiano",
-    "switchShort": "IT"
+    "switchShort": "IT",
+    "skip": "Skip to content",
+    "mainNav": "Main navigation"
   },
   "pulsanti": {
     "bookCall": "Book your free consultation",
@@ -35,8 +35,7 @@
     "idRoleValue": "Personal trainer and online coach",
     "idRows": [
       {
-        "voce": "Name",
-        "dettaglio": ""
+        "voce": "Name"
       },
       {
         "voce": "Specialty",
@@ -48,7 +47,7 @@
       },
       {
         "voce": "Catchphrase",
-        "dettaglio": "\"One more, I've got you\""
+        "dettaglio": "\"Studies tell, muscles confirm\""
       },
       {
         "voce": "Fuel",
